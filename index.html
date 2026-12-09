@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eBasketball Analytics · eSportsBattle + Bettrails</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #111827;
+      --card2: #1a2332;
+      --border: #1e2a3a;
+      --text: #e8eef7;
+      --muted: #8b9bb4;
+      --accent: #3b82f6;
+      --green: #22c55e;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+      --purple: #8b5cf6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(180deg, #0f172a 0%, #0a101f 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo h1 { font-size: 1.25rem; font-weight: 700; }
+    .logo span { font-size: 0.72rem; color: var(--muted); display: block; }
+    .search-wrap {
+      flex: 1;
+      min-width: 260px;
+      max-width: 480px;
+      position: relative;
+    }
+    .search-wrap input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.7rem 1rem 0.7rem 2.6rem;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .search-wrap input:focus { border-color: var(--accent); }
+    .search-wrap::before {
+      content: "⌕";
+      position: absolute;
+      left: 0.95rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+    #suggestions {
+      position: absolute;
+      top: 110%;
+      left: 0; right: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-height: 320px;
+      overflow-y: auto;
+      z-index: 50;
+      display: none;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+    #suggestions div {
+      padding: 0.65rem 1rem;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #suggestions div:hover { background: rgba(59,130,246,0.12); }
+    #suggestions div:last-child { border-bottom: none; }
+    .league-tag {
+      font-size: 0.65rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .tag-nba { background: rgba(59,130,246,0.2); color: #60a5fa; }
+    .tag-euro { background: rgba(139,92,246,0.2); color: #a78bfa; }
+    .tag-ggl { background: rgba(34,197,94,0.2); color: #4ade80; }
+
+    main { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1.25rem; }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem;
+    }
+    .hero-card h3 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.3rem; }
+    .hero-card .val { font-size: 1.6rem; font-weight: 700; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .panel h2 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .player-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .player-name-big {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .player-meta { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
+    .player-meta a { color: var(--accent); }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat-box {
+      background: var(--card2);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .stat-box .label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-box .number { font-size: 1.55rem; font-weight: 700; margin-top: 0.2rem; }
+    .stat-box .number.green { color: var(--green); }
+    .stat-box .number.red { color: var(--red); }
+    .stat-box .number.yellow { color: var(--yellow); }
+    .stat-box .sub { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+
+    .form-row {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin: 0.75rem 0 1.25rem;
+    }
+    .form-pill {
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700;
+    }
+    .form-pill.W { background: rgba(34,197,94,0.2); color: var(--green); }
+    .form-pill.L { background: rgba(239,68,68,0.2); color: var(--red); }
+
+    .section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+    }
+
+    .games-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .game-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--card2);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.9rem;
+    }
+    .game-result {
+      width: 26px; height: 26px;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+    .game-result.W { background: rgba(34,197,94,0.2); color: var(--green); }
+    .game-result.L { background: rgba(239,68,68,0.2); color: var(--red); }
+    .game-score { font-weight: 600; min-width: 70px; }
+    .game-opp { flex: 1; color: var(--muted); }
+    .game-date { font-size: 0.8rem; color: var(--muted); }
+
+    .opponents {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .opp-chip {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.85rem;
+    }
+    .opp-chip span { color: var(--muted); font-size: 0.75rem; margin-left: 0.35rem; }
+
+    .insight {
+      background: rgba(59,130,246,0.08);
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      font-size: 0.9rem;
+      margin-top: 1.25rem;
+      line-height: 1.55;
+    }
+    .insight strong { color: #93c5fd; }
+
+    .note-bar {
+      background: rgba(245,158,11,0.08);
+      border: 1px solid rgba(245,158,11,0.25);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .tab {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: white; }
+
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.5rem;
+    }
+    .player-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.8rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s;
+      text-align: left;
+      color: var(--text);
+    }
+    .player-chip:hover {
+      border-color: var(--accent);
+      background: rgba(59,130,246,0.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    footer a { color: var(--accent); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <h1>eBasketball Analytics</h1>
+        <span>eSportsBattle · Bettrails · Dados públicos</span>
+      </div>
+      <div class="search-wrap">
+        <input type="text" id="search" placeholder="Digite o nome do jogador..." autocomplete="off" />
+        <div id="suggestions"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="note-bar">
+      <strong style="color:var(--yellow)">Limitação importante:</strong> 
+      O histórico completo de partidas (centenas/milhares de jogos) fica atrás de conta no Bettrails. 
+      Aqui você tem as estatísticas públicas dos últimos 30 dias, forma recente, jogos recentes e médias. 
+      Clique no link do jogador para ver o histórico completo no Bettrails (conta gratuita).
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-card">
+        <h3>eSportsBattle NBA</h3>
+        <div class="val">~102</div>
+        <div style="font-size:0.8rem;color:var(--muted)">jogos/dia · 133.1 pts médios</div>
+      </div>
+      <div class="hero-card">
+        <h3>eSportsBattle Euro</h3>
+        <div class="val">~70</div>
+        <div style="font-size:0.8rem;color:var(--muted)">jogos/dia · 129.8 pts médios</div>
+      </div>
+      <div class="hero-card">
+        <h3>GG League</h3>
+        <div class="val">~198</div>
+        <div style="font-size:0.8rem;color:var(--muted)">jogos/dia · 110.4 pts médios</div>
+      </div>
+    </div>
+
+    <div id="player-detail" class="panel hidden">
+      <div class="player-header">
+        <div>
+          <button onclick="goHome()" style="background:transparent;border:1px solid var(--border);color:var(--muted);padding:0.35rem 0.75rem;border-radius:8px;cursor:pointer;font-size:0.8rem;margin-bottom:0.6rem;">← Voltar</button>
+          <div class="player-name-big" id="p-name">—</div>
+          <div class="player-meta" id="p-meta">—</div>
+        </div>
+        <a id="p-link" href="#" target="_blank" style="background:var(--accent);color:white;padding:0.55rem 1rem;border-radius:10px;text-decoration:none;font-size:0.85rem;font-weight:600;">
+          Ver no Bettrails →
+        </a>
+      </div>
+
+      <div class="stats-row" id="p-stats"></div>
+
+      <div class="section-label">Forma recente (últimos 10)</div>
+      <div class="form-row" id="p-form"></div>
+
+      <div class="section-label">Jogos recentes</div>
+      <div class="games-list" id="p-games"></div>
+
+      <div class="section-label" style="margin-top:1.25rem">Oponentes mais frequentes</div>
+      <div class="opponents" id="p-opps"></div>
+
+      <div class="insight" id="p-insight"></div>
+    </div>
+
+    <div id="list-view">
+      <div class="panel" style="text-align:center;padding:2.5rem 1.5rem;">
+        <h2 style="font-size:1.35rem;margin-bottom:0.5rem;">Busque um jogador</h2>
+        <p style="color:var(--muted);font-size:0.95rem;margin-bottom:1.5rem;max-width:420px;margin-left:auto;margin-right:auto;">
+          Digite o nome na barra acima para ver estatísticas, média de pontos, diferença de placar, forma e jogos recentes.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;margin-bottom:1.75rem;">
+          <button class="player-chip" onclick="selectPlayer('HenCoc')" style="border-color:rgba(59,130,246,0.4)">HenCoc</button>
+          <button class="player-chip" onclick="selectPlayer('CHIEFKEEF')" style="border-color:rgba(59,130,246,0.4)">CHIEFKEEF</button>
+          <button class="player-chip" onclick="selectPlayer('Thanos')" style="border-color:rgba(139,92,246,0.4)">Thanos</button>
+          <button class="player-chip" onclick="selectPlayer('kouroukou')" style="border-color:rgba(139,92,246,0.4)">kouroukou</button>
+          <button class="player-chip" onclick="selectPlayer('TAAPZ')" style="border-color:rgba(34,197,94,0.4)">TAAPZ</button>
+          <button class="player-chip" onclick="selectPlayer('Jovke')">Jovke</button>
+          <button class="player-chip" onclick="selectPlayer('Pakapaka')">Pakapaka</button>
+          <button class="player-chip" onclick="selectPlayer('Dzojo')">Dzojo</button>
+        </div>
+        <p style="color:var(--muted);font-size:0.8rem;">Sugestões rápidas · ou digite qualquer nome na busca</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Dados públicos de <a href="https://bettrails.com/basket/?lang=en" target="_blank">Bettrails</a> 
+    (agrega resultados oficiais da <a href="https://basketball.esportsbattle.com/en/" target="_blank">eSportsBattle</a> e GG League)<br>
+    Atualizado em 08/12/2026 · App local · Não afiliado
+  </footer>
+
+  <script>
+    const PLAYERS = {
+      "HenCoc": {
+        league: "nba", team: "Philadelphia 76ers", total_games: 1128,
+        win_pct: 84, scores: 68.5, concedes: 58.0, pace: 126.5, gp30: 224, rank: "1/32",
+        form: ["W","W","L","W","W","L","W","W","W","W"],
+        recent: [
+          {r:"W", score:"65-62", opp:"MaaaS1K", date:"07/12"},
+          {r:"W", score:"89-60", opp:"NSHT", date:"07/12"},
+          {r:"W", score:"75-69", opp:"J4M", date:"07/12"},
+          {r:"W", score:"76-69", opp:"Jerowxme", date:"07/12"},
+          {r:"L", score:"55-61", opp:"zer0", date:"06/12"}
+        ],
+        top_opp: [{name:"J4M", meetings:255}],
+        note: "Líder de win rate da NBA. Média de margem +10.5 pontos. Jogos relativamente baixo scoring (126.5 vs média da liga 133.1)."
+      },
+      "CHIEFKEEF": {
+        league: "nba", team: "Brooklyn Nets", total_games: 1097,
+        win_pct: 82, scores: 74.6, concedes: 66.4, pace: 141.0, gp30: 258, rank: "2/32",
+        form: ["W","L","L","W","W","W","W","W","W","L"],
+        recent: [
+          {r:"L", score:"70-109", opp:"faLcOn", date:"07/12"},
+          {r:"W", score:"90-66", opp:"OldJhin", date:"07/12"},
+          {r:"W", score:"72-64", opp:"lucker", date:"07/12"},
+          {r:"W", score:"73-71", opp:"Barmaley", date:"07/12"},
+          {r:"W", score:"86-80", opp:"faLcOn", date:"07/12"}
+        ],
+        top_opp: [{name:"lucker", meetings:219},{name:"faLcOn", meetings:173},{name:"Lalkoff", meetings:153}],
+        note: "Alto volume ofensivo (74.6 pts). Pace elevado (141). Um dos mais ativos (258 jogos em 30 dias)."
+      },
+      "Chime": {
+        league: "nba", team: "—", total_games: null,
+        win_pct: 81, scores: 69.2, concedes: 60.5, pace: 129.8, gp30: 122, rank: "3/32",
+        form: ["W","W","L","L","W"],
+        recent: [], top_opp: [],
+        note: "Excelente win rate com margem sólida (+8.7)."
+      },
+      "Sakaido": {
+        league: "nba", team: "—", total_games: null,
+        win_pct: 76, scores: 64.4, concedes: 56.1, pace: 120.5, gp30: 203, rank: "4/32",
+        form: ["W","W","W","W","L"],
+        recent: [], top_opp: [],
+        note: "Estilo mais controlado (pace baixo 120.5). Defesa forte (concede só 56.1)."
+      },
+      "HunkY": {
+        league: "nba", team: "—", total_games: null,
+        win_pct: 75, scores: 73.0, concedes: 66.5, pace: 139.5, gp30: 111, rank: "5/32",
+        form: ["W","W","W","W","L"],
+        recent: [], top_opp: [],
+        note: "Alto scoring (73.0). Pace elevado."
+      },
+      "Jovke": {
+        league: "nba", team: "Utah Jazz", total_games: 973,
+        win_pct: 27, scores: 65.8, concedes: 70.8, pace: 136.6, gp30: 179, rank: "27/32",
+        form: ["W","L","L","L","L","L","L","L","W","L"],
+        recent: [
+          {r:"L", score:"68-72", opp:"Pakapaka", date:"07/12"},
+          {r:"W", score:"73-69", opp:"Lucashin", date:"07/12"},
+          {r:"L", score:"57-83", opp:"Koja", date:"07/12"},
+          {r:"L", score:"72-77", opp:"Djoks", date:"07/12"},
+          {r:"L", score:"74-77", opp:"Pakapaka", date:"07/12"}
+        ],
+        top_opp: [{name:"Pakapaka", meetings:153}],
+        note: "Fase ruim (27% win). Concede mais do que marca (margem -5.0)."
+      },
+      "Pakapaka": {
+        league: "nba", team: "Philadelphia 76ers", total_games: 973,
+        win_pct: 54, scores: 69.1, concedes: 68.1, pace: 137.3, gp30: 167, rank: "15/32",
+        form: ["L","W","L","W","W","W","W","W","W","W"],
+        recent: [
+          {r:"W", score:"72-68", opp:"Jovke", date:"07/12"},
+          {r:"W", score:"66-62", opp:"Koja", date:"07/12"},
+          {r:"W", score:"69-60", opp:"Djoks", date:"07/12"},
+          {r:"W", score:"74-70", opp:"Lucashin", date:"07/12"},
+          {r:"W", score:"77-74", opp:"Jovke", date:"07/12"}
+        ],
+        top_opp: [{name:"Bazuka", meetings:156}],
+        note: "Equilibrado. Margem quase zero (+1.0). Forma recente boa."
+      },
+      "Dzojo": {
+        league: "nba", team: "Atlanta Hawks", total_games: 969,
+        win_pct: 39, scores: 70.3, concedes: 71.8, pace: 142.1, gp30: 188, rank: "22/33",
+        form: ["W","W","L","L","W","W","L","L","L","L"],
+        recent: [
+          {r:"L", score:"69-78", opp:"Lucashin", date:"06/12"},
+          {r:"L", score:"70-72", opp:"Djoks", date:"06/12"},
+          {r:"L", score:"69-75", opp:"Bazuka", date:"06/12"},
+          {r:"L", score:"84-100", opp:"Koja", date:"06/12"},
+          {r:"W", score:"81-59", opp:"Lucashin", date:"06/12"}
+        ],
+        top_opp: [{name:"Bazuka", meetings:153}],
+        note: "Alto pace (142.1). Margem levemente negativa (-1.5)."
+      },
+      "Thanos": {
+        league: "euro", team: "Virtus Bologna", total_games: 407, level: 1954,
+        win_pct: 88, scores: 81.8, concedes: 61.8, pace: 143.6, gp30: 227, rank: "1/24",
+        form: ["W","W","W","W","W","W","W","W","W","W"],
+        recent: [
+          {r:"W", score:"87-58", opp:"HolyPurp", date:"07/12"},
+          {r:"W", score:"89-76", opp:"Malenkiy", date:"07/12"},
+          {r:"W", score:"94-61", opp:"AirMayo", date:"07/12"},
+          {r:"W", score:"96-60", opp:"tapachan", date:"07/12"},
+          {r:"W", score:"75-72", opp:"Plinter", date:"07/12"}
+        ],
+        top_opp: [{name:"kouroukou", meetings:77}],
+        note: "Dominante. Level 1954 (1º). Margem enorme (+20.0). Scoring altíssimo (81.8)."
+      },
+      "kouroukou": {
+        league: "euro", team: "Olympiacos", total_games: 407, level: 1812,
+        win_pct: 74, scores: 69.5, concedes: 59.6, pace: 129.1, gp30: 225, rank: "2/24",
+        form: ["W","L","W","L","L","W","W","W","W","W"],
+        recent: [
+          {r:"W", score:"76-54", opp:"CRAMON", date:"07/12"},
+          {r:"W", score:"55-53", opp:"Plinter", date:"04/12"},
+          {r:"W", score:"79-50", opp:"AirMayo", date:"04/12"},
+          {r:"W", score:"67-48", opp:"Malenkiy", date:"04/12"},
+          {r:"W", score:"78-73", opp:"Thanos", date:"04/12"}
+        ],
+        top_opp: [{name:"Thanos", meetings:77}],
+        note: "2º no ranking por level. Margem +9.9. Pace próximo da média da liga."
+      },
+      "Shustryak": {
+        league: "euro", team: "—", total_games: null, level: 1731,
+        win_pct: 79, scores: 65.4, concedes: 56.0, pace: 121.4, gp30: 205, rank: "3/24",
+        form: ["W","W","W","W","L"],
+        recent: [], top_opp: [],
+        note: "Defesa excelente (concede 56.0). Pace baixo."
+      },
+      "JoKeR": {
+        league: "euro", team: "—", total_games: null, level: 1691,
+        win_pct: 72, scores: 61.4, concedes: 56.3, pace: 117.7, gp30: 185, rank: "4/24",
+        form: ["W","L","L","W","W"],
+        recent: [], top_opp: [],
+        note: "Estilo controlado, margem positiva (+5.1)."
+      },
+      "AirMayo": {
+        league: "euro", team: "—", total_games: null, level: 1646,
+        win_pct: 48, scores: 65.8, concedes: 70.5, pace: 136.3, gp30: 187, rank: "5/24",
+        form: ["W","W","W","L","W"],
+        recent: [], top_opp: [],
+        note: "Level alto apesar de win rate próximo de 50%. Jogos de alto scoring."
+      },
+      "TAAPZ": {
+        league: "ggl", team: "—", total_games: null, level: 1896,
+        win_pct: 67, scores: 60.1, concedes: 56.1, pace: 116.2, gp30: 187, rank: "1/108+",
+        form: ["W","W","W","W","W"],
+        recent: [], top_opp: [],
+        note: "Líder da GG League por level. Margem +4.0."
+      },
+      "BULLSEYE": {
+        league: "ggl", team: "—", total_games: null, level: 1758,
+        win_pct: 54, scores: 58.9, concedes: 58.6, pace: 117.6, gp30: 151, rank: "2/108+",
+        form: ["W","L","L","W","L"],
+        recent: [], top_opp: [],
+        note: "Equilibrado. Margem quase zero."
+      }
+    };
+
+    const LISTS = {
+      nba: ["Abuba","Barmaley","Bazuka","CHIEFKEEF","Chime","Djoks","Dzojo","faLcOn","HenCoc","HunkY","J4M","Jerowxme","Jovke","Kiborg","Knez","Koja","Lalkoff","Losmi","Lucashin","lucker","MaaaS1K","Master","McLovin","NSHT","OldJhin","Pakapaka","Pex","Rale","rema","Sakaido","Satamor","veljouni","zarla","zer0"],
+      euro: ["Aiger","AirMayo","CRAMON","Erik","HolyPurp","iksvel","JoKeR","Josh","Kefa","Kotkata","kouroukou","LeviDunk","Malenkiy","MP12JM","MrKrab","MrMike","Plinter","Riodan","Satamor","Shustryak","SnoopCat","tapachan","Thanos","Tomstar","Z1K0"],
+      ggl: ["ABYSS","ACCORD","ADMIRAL","AIRFORCE","ALUCARD","AQUA","ARACHNE","ARCHER","ARCHITECT","AXE","AZURE","BLADE","BLAZER","BOT","BRAZEN","BREAKER","BULLSEYE","BURST","CARNAGE","CARNIVORE","CASCADE","CHARM","CHIEF","CLAW","COMBO","COMMANDER","CONQUEST","CROCODILE","CURSE","CYPHER","DAGGER","DECOY","DEFIANT","DIAMOND","DIMES","DISTORTION","DOC","DOMAIN","DOUBLEFOUR","EXO","FRENZY","GENERAL","GODFATHER","GRAVITY","HARLEM","HAWK","HOGGY","HOLLOW","HORNET","HORROR","HUNCHO","HYPER","INVINCIBLE","JD","JETT","JUGGERNAUT","KARMA","KNIGHT","KOBOLD","KOBRA","LANCE","LANES","LAW","LEGACY","LION","MACHINE","MALICE","MARINE","MECHANIC","MIST","MYTH","NIGHTHAWK","OCEAN","OMEN","ORDER","OREZ","OUTLAW","PATIENCE","PHARAOH","PIRATE","PRODIGY","PROWLER","PROXY","PUNISHER","QUAZAR","QUEEN","RADIANT","RAMZ","RAPTOR","RAY","RIDER","SAINT JR","SATURN","SHELL","SILVER","SKIPPER","SPARKZ","SPECTER","SPOOKY","STARFIRE","STING","STRIKE","SURGEON","TAAPZ","TD24","THIEF","THOR","TOKYO","TRANQUILITY","TRICKSTER","ULTIMATE","UNBREAKABLE","UNDERRATED","UNDERTAKER","UNFORGIVEN","VANDAL","VANITY","VULTURE","WAVE","WOLVERINE","ZENITH","ZION"]
+    };
+
+    const URLS = {
+      nba: "https://bettrails.com/basket/nba/jugador/",
+      euro: "https://bettrails.com/basket/euro/jugador/",
+      ggl: "https://bettrails.com/basket/ggl/jugador/"
+    };
+
+    function slug(n) { return n.toLowerCase().replace(/\s+/g, '-'); }
+
+    function getLeague(name) {
+      if (PLAYERS[name]) return PLAYERS[name].league;
+      if (LISTS.nba.includes(name)) return "nba";
+      if (LISTS.euro.includes(name)) return "euro";
+      if (LISTS.ggl.includes(name)) return "ggl";
+      return "nba";
+    }
+
+    function allNames() {
+      const set = new Set([...LISTS.nba, ...LISTS.euro, ...LISTS.ggl, ...Object.keys(PLAYERS)]);
+      return [...set].sort((a,b) => a.localeCompare(b));
+    }
+
+    function showPlayer(name) {
+      const data = PLAYERS[name];
+      const league = data ? data.league : getLeague(name);
+      const detail = document.getElementById("player-detail");
+      const listView = document.getElementById("list-view");
+
+      detail.classList.remove("hidden");
+      listView.classList.add("hidden");
+
+      document.getElementById("p-name").textContent = name;
+      const team = data?.team || "—";
+      const total = data?.total_games ? data.total_games.toLocaleString("pt-BR") + " jogos na carreira" : "Dados parciais";
+      document.getElementById("p-meta").innerHTML = league.toUpperCase() + " · " + team + " · " + total + ' · <a href="' + URLS[league] + slug(name) + '?lang=en" target="_blank">perfil completo</a>';
+      document.getElementById("p-link").href = URLS[league] + slug(name) + "?lang=en";
+
+      const margin = data ? (data.scores - data.concedes).toFixed(1) : "—";
+      const marginClass = data ? (data.scores - data.concedes > 0 ? "green" : data.scores - data.concedes < 0 ? "red" : "yellow") : "";
+      const winClass = data ? (data.win_pct >= 60 ? "green" : data.win_pct >= 45 ? "yellow" : "red") : "";
+
+      let statsHtml = "";
+      if (data) {
+        statsHtml = '<div class="stat-box"><div class="label">Win %</div><div class="number ' + winClass + '">' + data.win_pct + '%</div><div class="sub">' + data.gp30 + ' jogos (30d)</div></div>' +
+          '<div class="stat-box"><div class="label">Pts marcados</div><div class="number">' + data.scores + '</div><div class="sub">média por jogo</div></div>' +
+          '<div class="stat-box"><div class="label">Pts sofridos</div><div class="number">' + data.concedes + '</div><div class="sub">média por jogo</div></div>' +
+          '<div class="stat-box"><div class="label">Diferença (margem)</div><div class="number ' + marginClass + '">' + (margin > 0 ? "+" : "") + margin + '</div><div class="sub">pts por jogo</div></div>' +
+          '<div class="stat-box"><div class="label">Pace (total)</div><div class="number">' + data.pace + '</div><div class="sub">pts combinados</div></div>' +
+          '<div class="stat-box"><div class="label">Ranking</div><div class="number" style="font-size:1.2rem">' + (data.rank || "—") + '</div><div class="sub">' + (data.level ? "Level " + data.level : "últimos 30 dias") + '</div></div>';
+      } else {
+        statsHtml = '<div class="stat-box" style="grid-column:1/-1"><div class="label">Dados detalhados</div><div class="number" style="font-size:1rem;margin-top:0.5rem">Estatísticas completas deste jogador ainda não embutidas</div><div class="sub" style="margin-top:0.5rem">Clique em "Ver no Bettrails" para abrir o perfil oficial com win %, médias, forma e histórico.</div></div>';
+      }
+      document.getElementById("p-stats").innerHTML = statsHtml;
+
+      const formEl = document.getElementById("p-form");
+      if (data?.form?.length) {
+        formEl.innerHTML = data.form.map(r => '<div class="form-pill ' + r + '">' + r + '</div>').join("");
+      } else {
+        formEl.innerHTML = '<span style="color:var(--muted);font-size:0.9rem">Forma disponível no Bettrails</span>';
+      }
+
+      const gamesEl = document.getElementById("p-games");
+      if (data?.recent?.length) {
+        gamesEl.innerHTML = data.recent.map(g => '<div class="game-row"><div class="game-result ' + g.r + '">' + g.r + '</div><div class="game-score">' + g.score + '</div><div class="game-opp">vs ' + g.opp + '</div><div class="game-date">' + g.date + '</div></div>').join("");
+      } else {
+        gamesEl.innerHTML = '<div style="color:var(--muted);font-size:0.9rem">Jogos recentes disponíveis no perfil do Bettrails</div>';
+      }
+
+      const oppsEl = document.getElementById("p-opps");
+      if (data?.top_opp?.length) {
+        oppsEl.innerHTML = data.top_opp.map(o => '<div class="opp-chip">' + o.name + '<span>' + o.meetings + ' jogos</span></div>').join("");
+      } else {
+        oppsEl.innerHTML = '<span style="color:var(--muted);font-size:0.9rem">Oponentes no Bettrails</span>';
+      }
+
+      const insight = document.getElementById("p-insight");
+      if (data?.note) {
+        insight.innerHTML = '<strong>Análise rápida:</strong> ' + data.note + '<br><br><strong>Média de placar:</strong> ' + data.scores + ' × ' + data.concedes + ' (total ' + data.pace + '). Margem média de <strong>' + (margin > 0 ? "+" : "") + margin + '</strong> pontos por jogo.';
+        insight.classList.remove("hidden");
+      } else {
+        insight.classList.add("hidden");
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showList(league) {
+      document.getElementById("player-detail").classList.add("hidden");
+      document.getElementById("list-view").classList.remove("hidden");
+    }
+
+    const searchInput = document.getElementById("search");
+    const suggestions = document.getElementById("suggestions");
+    const names = allNames();
+
+    searchInput.addEventListener("input", function() {
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) { suggestions.style.display = "none"; return; }
+      const matches = names.filter(n => n.toLowerCase().includes(q)).slice(0, 12);
+      if (!matches.length) { suggestions.style.display = "none"; return; }
+      suggestions.innerHTML = matches.map(n => {
+        const lg = getLeague(n);
+        return `<div onclick="selectPlayer('${n}')"><span>${n}</span><span class="league-tag tag-${lg}">${lg}</span></div>`;
+      }).join("");
+      suggestions.style.display = "block";
+    });
+
+    searchInput.addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        const q = searchInput.value.trim();
+        const match = names.find(n => n.toLowerCase() === q.toLowerCase()) || names.find(n => n.toLowerCase().includes(q.toLowerCase()));
+        if (match) selectPlayer(match);
+      }
+    });
+
+    window.selectPlayer = function(name) {
+      searchInput.value = name;
+      suggestions.style.display = "none";
+      showPlayer(name);
+    };
+
+    window.showPlayer = showPlayer;
+
+    document.addEventListener("click", function(e) {
+      if (!e.target.closest(".search-wrap")) suggestions.style.display = "none";
+    });
+
+    document.querySelectorAll(".tab").forEach(function(tab) {
+      tab.addEventListener("click", function() {
+        document.querySelectorAll(".tab").forEach(function(t) { t.classList.remove("active"); });
+        tab.classList.add("active");
+        showList(tab.dataset.league);
+      });
+    });
+    // back button support when viewing a player
+    window.goHome = function() { showList(); searchInput.value = ""; };
+
+    showList("all");
+  </script>
+</body>
+</html>
