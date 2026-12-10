@@ -3,39 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>eBasketball Analytics · eSportsBattle + Bettrails</title>
+  <title>eBasketball Analytics · Virtual Court</title>
   <style>
     :root {
-      --bg: #070b14;
-      --card: #111827;
-      --card2: #1a2332;
-      --border: #1e2a3a;
-      --text: #e8eef7;
-      --muted: #8b9bb4;
-      --accent: #3b82f6;
-      --green: #22c55e;
-      --yellow: #f59e0b;
-      --red: #ef4444;
-      --purple: #8b5cf6;
+      --bg: #12141a;
+      --bg2: #171a21;
+      --card: #1c2029;
+      --card2: #232833;
+      --border: #2e3644;
+      --text: #e6eaf0;
+      --muted: #8b95a8;
+      --accent: #4ade80;
+      --accent-soft: rgba(74, 222, 128, 0.12);
+      --accent-border: rgba(74, 222, 128, 0.28);
+      --green: #4ade80;
+      --yellow: #eab308;
+      --red: #f87171;
+      --blue: #60a5fa;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       min-height: 100vh;
     }
+
     header {
-      background: linear-gradient(180deg, #0f172a 0%, #0a101f 100%);
+      background: var(--bg2);
       border-bottom: 1px solid var(--border);
-      padding: 1rem 1.25rem;
+      padding: 0.9rem 1.25rem;
       position: sticky;
       top: 0;
       z-index: 100;
     }
+
     .header-inner {
-      max-width: 1200px;
+      max-width: 1140px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -43,252 +50,810 @@
       align-items: center;
       justify-content: space-between;
     }
-    .logo h1 { font-size: 1.25rem; font-weight: 700; }
-    .logo span { font-size: 0.72rem; color: var(--muted); display: block; }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--accent-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      background: var(--accent-soft);
+    }
+
+    .logo h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+    .logo span {
+      font-size: 0.65rem;
+      color: var(--muted);
+      display: block;
+      letter-spacing: 0.05em;
+    }
+
     .search-wrap {
       flex: 1;
-      min-width: 260px;
-      max-width: 480px;
+      min-width: 240px;
+      max-width: 420px;
       position: relative;
     }
+
     .search-wrap input {
       width: 100%;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.7rem 1rem 0.7rem 2.6rem;
+      border-radius: 10px;
+      padding: 0.65rem 1rem 0.65rem 2.5rem;
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       outline: none;
+      transition: 0.2s;
     }
-    .search-wrap input:focus { border-color: var(--accent); }
+    .search-wrap input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .search-wrap input::placeholder { color: var(--muted); }
+
     .search-wrap::before {
       content: "⌕";
       position: absolute;
-      left: 0.95rem;
+      left: 0.9rem;
       top: 50%;
       transform: translateY(-50%);
       color: var(--muted);
-      font-size: 1.15rem;
+      font-size: 1.05rem;
     }
+
     #suggestions {
       position: absolute;
-      top: 110%;
+      top: 108%;
       left: 0; right: 0;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      max-height: 320px;
+      border-radius: 10px;
+      max-height: 300px;
       overflow-y: auto;
       z-index: 50;
       display: none;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
     }
     #suggestions div {
-      padding: 0.65rem 1rem;
+      padding: 0.6rem 1rem;
       cursor: pointer;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      color: var(--text);
+      transition: 0.15s;
     }
-    #suggestions div:hover { background: rgba(59,130,246,0.12); }
+    #suggestions div:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
     #suggestions div:last-child { border-bottom: none; }
-    .league-tag {
-      font-size: 0.65rem;
-      padding: 0.15rem 0.45rem;
-      border-radius: 6px;
-      font-weight: 600;
-      text-transform: uppercase;
-    }
-    .tag-nba { background: rgba(59,130,246,0.2); color: #60a5fa; }
-    .tag-euro { background: rgba(139,92,246,0.2); color: #a78bfa; }
-    .tag-ggl { background: rgba(34,197,94,0.2); color: #4ade80; }
 
-    main { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1.25rem; }
+    .league-tag {
+      font-size: 0.6rem;
+      padding: 0.12rem 0.4rem;
+      border-radius: 4px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .tag-nba { background: rgba(74,222,128,0.12); color: var(--accent); border: 1px solid var(--accent-border); }
+    .tag-euro { background: rgba(96,165,250,0.12); color: var(--blue); border: 1px solid rgba(96,165,250,0.25); }
+    .tag-ggl { background: rgba(234,179,8,0.12); color: var(--yellow); border: 1px solid rgba(234,179,8,0.25); }
+
+    main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 1.35rem 1.15rem 2.5rem;
+    }
+
+    .note-bar {
+      background: rgba(234,179,8,0.07);
+      border: 1px solid rgba(234,179,8,0.2);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-size: 0.82rem;
+      color: #c9a84a;
+      margin-bottom: 1.35rem;
+    }
 
     .hero-stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 0.85rem;
-      margin-bottom: 1.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
     }
     .hero-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.1rem;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
     }
-    .hero-card h3 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.3rem; }
-    .hero-card .val { font-size: 1.6rem; font-weight: 700; }
+    .hero-card h3 {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+    .hero-card .val {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .hero-card .sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
 
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
+      border-radius: 14px;
+      padding: 1.35rem;
+      margin-bottom: 1.25rem;
     }
-    .panel h2 {
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .section-title span {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .rec-card {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      cursor: pointer;
+      transition: 0.18s;
+      position: relative;
+    }
+    .rec-card:hover {
+      border-color: var(--accent-border);
+      background: rgba(74,222,128,0.04);
+    }
+    .rec-card.negative:hover {
+      border-color: rgba(248,113,113,0.35);
+      background: rgba(248,113,113,0.04);
+    }
+
+    .rec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.55rem;
+      gap: 0.5rem;
+    }
+    .rec-name {
       font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .rec-card.negative .rec-name { color: var(--red); }
+    .rec-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.2rem 0.45rem;
+      border-radius: 5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge-good {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .badge-bad {
+      background: rgba(248,113,113,0.12);
+      color: var(--red);
+      border: 1px solid rgba(248,113,113,0.28);
+    }
+
+    .rec-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .rec-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.55rem;
+      font-size: 0.82rem;
+    }
+    .rec-stats strong { color: var(--text); }
+    .rec-reason {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+      border-top: 1px solid var(--border);
+      padding-top: 0.55rem;
+      margin-top: 0.35rem;
+    }
+    .rec-form {
+      display: flex;
+      gap: 4px;
+      margin-top: 0.55rem;
+    }
+    .form-mini {
+      width: 22px; height: 22px;
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 700;
+    }
+    .form-mini.W {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .form-mini.L {
+      background: rgba(248,113,113,0.12);
+      color: var(--red);
+      border: 1px solid rgba(248,113,113,0.25);
+    }
+
+    /* Favorites */
+    .fav-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.15rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+    .fav-btn:hover { border-color: var(--yellow); color: var(--yellow); }
+    .fav-btn.active {
+      background: rgba(234,179,8,0.12);
+      border-color: rgba(234,179,8,0.4);
+      color: var(--yellow);
+    }
+
+    .fav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .fav-chip:hover { border-color: var(--accent-border); color: var(--accent); }
+    .fav-chip .star { color: var(--yellow); }
+
+    .alert-banner {
+      background: rgba(96,165,250,0.1);
+      border: 1px solid rgba(96,165,250,0.3);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
       margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+    .alert-banner strong { color: var(--blue); }
+    .alert-banner .soon {
+      background: rgba(96,165,250,0.15);
+      color: var(--blue);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    /* Strengths / Weaknesses */
+    .sw-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 560px) {
+      .sw-grid { grid-template-columns: 1fr; }
+    }
+    .sw-box {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+    }
+    .sw-box h4 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .sw-box.strong h4 { color: var(--accent); }
+    .sw-box.weak h4 { color: var(--red); }
+    .sw-list {
+      list-style: none;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .sw-list li {
+      padding: 0.28rem 0;
+      border-bottom: 1px solid rgba(46,54,68,0.6);
+      display: flex;
+      gap: 0.4rem;
+    }
+    .sw-list li:last-child { border-bottom: none; }
+    .sw-list li::before {
+      content: "•";
+      font-weight: 700;
+    }
+    .sw-box.strong .sw-list li::before { color: var(--accent); }
+    .sw-box.weak .sw-list li::before { color: var(--red); }
+
+    /* Team factor */
+    .team-factor {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+    .team-factor h4 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+      margin-bottom: 0.5rem;
+    }
+    .team-factor .team-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+    .team-factor .team-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    .team-factor .team-stats strong { color: var(--text); }
+    .team-factor .team-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Next game box */
+    .next-game-box {
+      background: rgba(96,165,250,0.08);
+      border: 1px solid rgba(96,165,250,0.28);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+    .next-game-box .label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .next-game-box .match {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .next-game-box .when {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+    .next-game-box .actions {
+      margin-top: 0.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Games today */
+    .games-today {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 720px) {
+      .games-today { grid-template-columns: 1fr; }
+    }
+
+    .league-block h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .game-item {
       display: flex;
       align-items: center;
       gap: 0.6rem;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.86rem;
+      margin-bottom: 0.4rem;
+      transition: 0.15s;
+    }
+    .game-item:hover { border-color: var(--accent-border); }
+    .game-item.highlight {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+    .game-item.fav-highlight {
+      border-color: rgba(234,179,8,0.4);
+      background: rgba(234,179,8,0.08);
+    }
+    .game-time {
+      font-size: 0.72rem;
+      color: var(--muted);
+      min-width: 42px;
+    }
+    .game-match {
+      flex: 1;
+      font-weight: 600;
+    }
+    .game-tag {
+      font-size: 0.62rem;
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .game-tag.fav {
+      background: rgba(234,179,8,0.15);
+      color: var(--yellow);
     }
 
+    .best-picks {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+    .best-picks h5 {
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Player detail */
     .player-header {
       display: flex;
       flex-wrap: wrap;
       gap: 1rem;
       align-items: flex-start;
       justify-content: space-between;
-      margin-bottom: 1.5rem;
-      padding-bottom: 1.25rem;
+      margin-bottom: 1.35rem;
+      padding-bottom: 1.1rem;
       border-bottom: 1px solid var(--border);
     }
-    .player-name-big {
-      font-size: 1.8rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
+    .player-name-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
     }
-    .player-meta { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
-    .player-meta a { color: var(--accent); }
+    .player-name-big {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+    }
+    .player-meta {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 0.25rem;
+    }
+    .player-meta a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.7rem 0 0.2rem;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .status-badge:hover { background: rgba(74,222,128,0.18); }
+
+    .style-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+    .style-box .title {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .style-box .value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .style-box .desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
 
     .stats-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.35rem;
     }
     .stat-box {
       background: var(--card2);
-      border-radius: 12px;
-      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 0.7rem;
       text-align: center;
+      transition: 0.15s;
     }
-    .stat-box .label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .stat-box .number { font-size: 1.55rem; font-weight: 700; margin-top: 0.2rem; }
-    .stat-box .number.green { color: var(--green); }
+    .stat-box:hover { border-color: var(--accent-border); }
+    .stat-box .label {
+      font-size: 0.65rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+    .stat-box .number {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      color: var(--text);
+    }
+    .stat-box .number.green { color: var(--accent); }
     .stat-box .number.red { color: var(--red); }
     .stat-box .number.yellow { color: var(--yellow); }
-    .stat-box .sub { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+    .stat-box .sub { font-size: 0.7rem; color: var(--muted); margin-top: 0.1rem; }
+
+    .section-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .section-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
 
     .form-row {
       display: flex;
-      gap: 4px;
+      gap: 5px;
       flex-wrap: wrap;
-      margin: 0.75rem 0 1.25rem;
+      margin: 0.55rem 0 1.1rem;
     }
     .form-pill {
-      width: 28px; height: 28px;
-      border-radius: 6px;
+      width: 26px; height: 26px;
+      border-radius: 5px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 0.75rem; font-weight: 700;
+      font-size: 0.7rem; font-weight: 700;
     }
-    .form-pill.W { background: rgba(34,197,94,0.2); color: var(--green); }
-    .form-pill.L { background: rgba(239,68,68,0.2); color: var(--red); }
+    .form-pill.W {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .form-pill.L {
+      background: rgba(248,113,113,0.12);
+      color: var(--red);
+      border: 1px solid rgba(248,113,113,0.25);
+    }
 
-    .section-label {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      margin-bottom: 0.6rem;
-      font-weight: 600;
-    }
-
-    .games-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
+    .games-list { display: flex; flex-direction: column; gap: 0.35rem; }
     .game-row {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      background: var(--card2);
-      border-radius: 10px;
-      padding: 0.65rem 0.9rem;
-      font-size: 0.9rem;
-    }
-    .game-result {
-      width: 26px; height: 26px;
-      border-radius: 6px;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 0.75rem;
-      flex-shrink: 0;
-    }
-    .game-result.W { background: rgba(34,197,94,0.2); color: var(--green); }
-    .game-result.L { background: rgba(239,68,68,0.2); color: var(--red); }
-    .game-score { font-weight: 600; min-width: 70px; }
-    .game-opp { flex: 1; color: var(--muted); }
-    .game-date { font-size: 0.8rem; color: var(--muted); }
-
-    .opponents {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    .opp-chip {
+      gap: 0.7rem;
       background: var(--card2);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.4rem 0.75rem;
-      font-size: 0.85rem;
+      padding: 0.55rem 0.8rem;
+      font-size: 0.88rem;
+      transition: 0.15s;
     }
-    .opp-chip span { color: var(--muted); font-size: 0.75rem; margin-left: 0.35rem; }
+    .game-row:hover { border-color: var(--accent-border); }
+    .game-result {
+      width: 24px; height: 24px;
+      border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+    .game-result.W {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .game-result.L {
+      background: rgba(248,113,113,0.12);
+      color: var(--red);
+      border: 1px solid rgba(248,113,113,0.25);
+    }
+    .game-score { font-weight: 600; min-width: 68px; }
+    .game-opp { flex: 1; color: var(--muted); }
+    .game-date { font-size: 0.75rem; color: var(--muted); }
+
+    .opponents { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .opp-chip {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.82rem;
+      transition: 0.15s;
+    }
+    .opp-chip:hover { border-color: var(--accent-border); color: var(--accent); }
+    .opp-chip span { color: var(--muted); font-size: 0.7rem; margin-left: 0.3rem; }
 
     .insight {
-      background: rgba(59,130,246,0.08);
-      border: 1px solid rgba(59,130,246,0.2);
-      border-radius: 12px;
-      padding: 1rem 1.15rem;
-      font-size: 0.9rem;
-      margin-top: 1.25rem;
-      line-height: 1.55;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+      font-size: 0.88rem;
+      margin-top: 1.15rem;
+      line-height: 1.5;
     }
-    .insight strong { color: #93c5fd; }
+    .insight strong { color: var(--accent); }
 
-    .note-bar {
-      background: rgba(245,158,11,0.08);
-      border: 1px solid rgba(245,158,11,0.25);
-      border-radius: 12px;
-      padding: 0.9rem 1.1rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 1.5rem;
+    .btn-primary {
+      background: transparent;
+      color: var(--accent);
+      padding: 0.5rem 1.05rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: 0.2s;
     }
+    .btn-primary:hover { background: var(--accent-soft); }
 
-    .tabs {
-      display: flex;
-      gap: 0.4rem;
-      margin-bottom: 1.25rem;
-      flex-wrap: wrap;
-    }
-    .tab {
-      background: var(--card);
+    .btn-secondary {
+      background: transparent;
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 0.5rem 1rem;
-      border-radius: 999px;
+      padding: 0.38rem 0.8rem;
+      border-radius: 6px;
       cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 500;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: 0.2s;
     }
-    .tab.active { background: var(--accent); border-color: var(--accent); color: white; }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
 
-    .players-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 0.5rem;
+    .btn-notify {
+      background: transparent;
+      border: 1px solid rgba(96,165,250,0.4);
+      color: var(--blue);
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: 0.2s;
     }
+    .btn-notify:hover {
+      background: rgba(96,165,250,0.12);
+    }
+    .btn-notify.done {
+      border-color: var(--border);
+      color: var(--muted);
+      cursor: default;
+    }
+
     .player-chip {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.55rem 0.8rem;
-      font-size: 0.88rem;
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.85rem;
       font-weight: 500;
       cursor: pointer;
       transition: 0.15s;
@@ -297,31 +862,50 @@
     }
     .player-chip:hover {
       border-color: var(--accent);
-      background: rgba(59,130,246,0.1);
+      color: var(--accent);
+      background: var(--accent-soft);
     }
 
     footer {
       text-align: center;
-      padding: 2rem 1rem;
+      padding: 1.75rem 1rem;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       border-top: 1px solid var(--border);
-      margin-top: 2rem;
+      margin-top: 1.5rem;
+      background: var(--bg2);
     }
-    footer a { color: var(--accent); }
+    footer a { color: var(--accent); font-weight: 600; text-decoration: none; }
 
     .hidden { display: none !important; }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      justify-content: center;
+      margin-top: 1.1rem;
+    }
+
+    .empty-fav {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding: 0.5rem 0;
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <div class="logo">
-        <h1>eBasketball Analytics</h1>
-        <span>eSportsBattle · Bettrails · Dados públicos</span>
-      </div>
+      <a class="logo" href="#" onclick="goHome(); return false;">
+        <div class="logo-icon">🏀</div>
+        <div>
+          <h1>eBasketball Analytics</h1>
+          <span>VIRTUAL COURT · ESPORTSBATTLE</span>
+        </div>
+      </a>
       <div class="search-wrap">
-        <input type="text" id="search" placeholder="Digite o nome do jogador..." autocomplete="off" />
+        <input type="text" id="search" placeholder="Buscar jogador..." autocomplete="off" />
         <div id="suggestions"></div>
       </div>
     </div>
@@ -329,103 +913,205 @@
 
   <main>
     <div class="note-bar">
-      <strong style="color:var(--yellow)">Limitação importante:</strong> 
-      O histórico completo de partidas (centenas/milhares de jogos) fica atrás de conta no Bettrails. 
-      Aqui você tem as estatísticas públicas dos últimos 30 dias, forma recente, jogos recentes e médias. 
-      Clique no link do jogador para ver o histórico completo no Bettrails (conta gratuita).
+      <strong>Aviso:</strong>
+      Histórico completo e jogos ao vivo ficam no Bettrails.
+      Aqui: estatísticas públicas (30 dias), favoritos, pontos fortes/fracos, fator do time e avisos de próximos jogos.
     </div>
 
-    <div class="hero-stats">
-      <div class="hero-card">
-        <h3>eSportsBattle NBA</h3>
-        <div class="val">~102</div>
-        <div style="font-size:0.8rem;color:var(--muted)">jogos/dia · 133.1 pts médios</div>
+    <!-- HOME VIEW -->
+    <div id="home-view">
+      <div class="hero-stats">
+        <div class="hero-card">
+          <h3>eSportsBattle NBA</h3>
+          <div class="val">~102</div>
+          <div class="sub">jogos/dia · 133.2 pts médios</div>
+        </div>
+        <div class="hero-card">
+          <h3>eSportsBattle Euro</h3>
+          <div class="val">~70</div>
+          <div class="sub">jogos/dia · 129.8 pts médios</div>
+        </div>
+        <div class="hero-card">
+          <h3>GG League</h3>
+          <div class="val">~199</div>
+          <div class="sub">jogos/dia · 110.5 pts médios</div>
+        </div>
       </div>
-      <div class="hero-card">
-        <h3>eSportsBattle Euro</h3>
-        <div class="val">~70</div>
-        <div style="font-size:0.8rem;color:var(--muted)">jogos/dia · 129.8 pts médios</div>
+
+      <!-- Favoritos + alertas -->
+      <div class="panel" id="fav-panel">
+        <div class="section-title">
+          ⭐ Seus favoritos
+          <span>salvos neste dispositivo</span>
+        </div>
+        <div id="fav-alerts"></div>
+        <div id="fav-list" style="display:flex;flex-wrap:wrap;gap:0.5rem;"></div>
       </div>
-      <div class="hero-card">
-        <h3>GG League</h3>
-        <div class="val">~198</div>
-        <div style="font-size:0.8rem;color:var(--muted)">jogos/dia · 110.4 pts médios</div>
+
+      <!-- Recomendações favoráveis -->
+      <div class="panel">
+        <div class="section-title">
+          🔥 Placar elástico favorável
+          <span>maior margem + ritmo alto ou controle</span>
+        </div>
+        <div class="rec-grid" id="rec-good"></div>
+      </div>
+
+      <!-- Recomendações desfavoráveis -->
+      <div class="panel">
+        <div class="section-title">
+          ⚠️ Placar elástico alto, mas desfavorável
+          <span>ritmo alto + margem negativa ou win rate baixo</span>
+        </div>
+        <div class="rec-grid" id="rec-bad"></div>
+      </div>
+
+      <!-- Jogos de hoje -->
+      <div class="panel">
+        <div class="section-title">
+          📅 Jogos de hoje e madrugada
+          <span>NBA + Euro · snapshot 09/12</span>
+        </div>
+        <div class="games-today">
+          <div class="league-block">
+            <h4><span class="league-tag tag-nba">NBA</span> eSportsBattle NBA</h4>
+            <div id="games-nba"></div>
+            <div class="best-picks">
+              <h5>Melhores jogos (NBA)</h5>
+              <div id="best-nba"></div>
+            </div>
+          </div>
+          <div class="league-block">
+            <h4><span class="league-tag tag-euro">EURO</span> eSportsBattle Euro</h4>
+            <div id="games-euro"></div>
+            <div class="best-picks">
+              <h5>Melhores jogos (Euro)</h5>
+              <div id="best-euro"></div>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:0.9rem;">
+          Dados de referência do dia. Para lista completa e ao vivo:
+          <a href="https://bettrails.com/basket/hoy?lang=pt" target="_blank" style="color:var(--accent);font-weight:600;">Bettrails · Hoje</a>
+        </p>
+      </div>
+
+      <!-- Atalhos -->
+      <div class="panel" style="text-align:center;padding:1.8rem 1.3rem;">
+        <div style="font-size:1.9rem;margin-bottom:0.6rem;">🏀</div>
+        <h2 style="font-size:1.2rem;margin-bottom:0.4rem;color:var(--accent);">Busque qualquer jogador</h2>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:1.2rem;max-width:400px;margin-left:auto;margin-right:auto;">
+          Digite o nome ou use os atalhos. Marque ⭐ para favoritar e receber destaque quando estiver perto de jogar.
+        </p>
+        <div class="quick-links">
+          <button class="player-chip" onclick="selectPlayer('HenCoc')">HenCoc</button>
+          <button class="player-chip" onclick="selectPlayer('Thanos')">Thanos</button>
+          <button class="player-chip" onclick="selectPlayer('kouroukou')">kouroukou</button>
+          <button class="player-chip" onclick="selectPlayer('Tomstar')">Tomstar</button>
+          <button class="player-chip" onclick="selectPlayer('CHIEFKEEF')">CHIEFKEEF</button>
+          <button class="player-chip" onclick="selectPlayer('Sakaido')">Sakaido</button>
+          <button class="player-chip" onclick="selectPlayer('AirMayo')">AirMayo</button>
+          <button class="player-chip" onclick="selectPlayer('TAAPZ')">TAAPZ</button>
+        </div>
       </div>
     </div>
 
+    <!-- PLAYER DETAIL VIEW -->
     <div id="player-detail" class="panel hidden">
       <div class="player-header">
         <div>
-          <button onclick="goHome()" style="background:transparent;border:1px solid var(--border);color:var(--muted);padding:0.35rem 0.75rem;border-radius:8px;cursor:pointer;font-size:0.8rem;margin-bottom:0.6rem;">← Voltar</button>
-          <div class="player-name-big" id="p-name">—</div>
+          <button class="btn-secondary" onclick="goHome()" style="margin-bottom:0.55rem;">← Voltar</button>
+          <div class="player-name-row">
+            <div class="player-name-big" id="p-name">—</div>
+            <button class="fav-btn" id="p-fav-btn" title="Favoritar" onclick="toggleFavorite(currentPlayer)">☆</button>
+          </div>
           <div class="player-meta" id="p-meta">—</div>
+          <div class="status-bar" id="p-status"></div>
         </div>
-        <a id="p-link" href="#" target="_blank" style="background:var(--accent);color:white;padding:0.55rem 1rem;border-radius:10px;text-decoration:none;font-size:0.85rem;font-weight:600;">
+        <a id="p-link" href="#" target="_blank" class="btn-primary">
           Ver no Bettrails →
         </a>
       </div>
 
+      <!-- Próximo jogo -->
+      <div class="next-game-box hidden" id="p-next-game">
+        <div class="label">Próximo jogo</div>
+        <div class="match" id="p-next-match">—</div>
+        <div class="when" id="p-next-when">—</div>
+        <div class="actions">
+          <button class="btn-notify" id="p-notify-btn" onclick="requestNotifyForPlayer()">🔔 Avisar quando estiver próximo</button>
+          <a id="p-next-link" href="#" target="_blank" class="btn-secondary" style="text-decoration:none;">Ver no Bettrails</a>
+        </div>
+      </div>
+
+      <div class="style-box" id="p-style">
+        <div class="title">Estilo de jogo</div>
+        <div class="value" id="p-style-value">—</div>
+        <div class="desc" id="p-style-desc">—</div>
+      </div>
+
+      <!-- Pontos fortes / fracos -->
+      <div class="sw-grid" id="p-sw">
+        <div class="sw-box strong">
+          <h4>✅ Pontos fortes</h4>
+          <ul class="sw-list" id="p-strengths"></ul>
+        </div>
+        <div class="sw-box weak">
+          <h4>⚠️ Pontos fracos</h4>
+          <ul class="sw-list" id="p-weaknesses"></ul>
+        </div>
+      </div>
+
+      <!-- Fator do time -->
+      <div class="team-factor hidden" id="p-team-factor">
+        <h4>🏀 Fator do time</h4>
+        <div class="team-name" id="p-team-name">—</div>
+        <div class="team-stats" id="p-team-stats"></div>
+        <div class="team-note" id="p-team-note"></div>
+      </div>
+
       <div class="stats-row" id="p-stats"></div>
 
-      <div class="section-label">Forma recente (últimos 10)</div>
+      <div class="section-label">Forma recente</div>
       <div class="form-row" id="p-form"></div>
 
       <div class="section-label">Jogos recentes</div>
       <div class="games-list" id="p-games"></div>
 
-      <div class="section-label" style="margin-top:1.25rem">Oponentes mais frequentes</div>
+      <div class="section-label" style="margin-top:1.2rem">Oponentes frequentes</div>
       <div class="opponents" id="p-opps"></div>
 
       <div class="insight" id="p-insight"></div>
     </div>
-
-    <div id="list-view">
-      <div class="panel" style="text-align:center;padding:2.5rem 1.5rem;">
-        <h2 style="font-size:1.35rem;margin-bottom:0.5rem;">Busque um jogador</h2>
-        <p style="color:var(--muted);font-size:0.95rem;margin-bottom:1.5rem;max-width:420px;margin-left:auto;margin-right:auto;">
-          Digite o nome na barra acima para ver estatísticas, média de pontos, diferença de placar, forma e jogos recentes.
-        </p>
-        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;margin-bottom:1.75rem;">
-          <button class="player-chip" onclick="selectPlayer('HenCoc')" style="border-color:rgba(59,130,246,0.4)">HenCoc</button>
-          <button class="player-chip" onclick="selectPlayer('CHIEFKEEF')" style="border-color:rgba(59,130,246,0.4)">CHIEFKEEF</button>
-          <button class="player-chip" onclick="selectPlayer('Thanos')" style="border-color:rgba(139,92,246,0.4)">Thanos</button>
-          <button class="player-chip" onclick="selectPlayer('kouroukou')" style="border-color:rgba(139,92,246,0.4)">kouroukou</button>
-          <button class="player-chip" onclick="selectPlayer('TAAPZ')" style="border-color:rgba(34,197,94,0.4)">TAAPZ</button>
-          <button class="player-chip" onclick="selectPlayer('Jovke')">Jovke</button>
-          <button class="player-chip" onclick="selectPlayer('Pakapaka')">Pakapaka</button>
-          <button class="player-chip" onclick="selectPlayer('Dzojo')">Dzojo</button>
-        </div>
-        <p style="color:var(--muted);font-size:0.8rem;">Sugestões rápidas · ou digite qualquer nome na busca</p>
-      </div>
-    </div>
   </main>
 
   <footer>
-    Dados públicos de <a href="https://bettrails.com/basket/?lang=en" target="_blank">Bettrails</a> 
-    (agrega resultados oficiais da <a href="https://basketball.esportsbattle.com/en/" target="_blank">eSportsBattle</a> e GG League)<br>
-    Atualizado em 08/12/2026 · App local · Não afiliado
+    Dados públicos de <a href="https://bettrails.com/basket/?lang=pt" target="_blank">Bettrails</a>
+    · eSportsBattle + GG League<br>
+    Virtual Court · 09/12/2026 · Não afiliado · Favoritos salvos só neste navegador
   </footer>
 
   <script>
     const PLAYERS = {
       "HenCoc": {
         league: "nba", team: "Philadelphia 76ers", total_games: 1128,
-        win_pct: 84, scores: 68.5, concedes: 58.0, pace: 126.5, gp30: 224, rank: "1/32",
-        form: ["W","W","L","W","W","L","W","W","W","W"],
+        win_pct: 85, scores: 68.4, concedes: 58.0, pace: 126.4, gp30: 237, rank: "1/32",
+        form: ["W","W","W","W","W","W","W","W","W","W"],
         recent: [
+          {r:"W", score:"58-39", opp:"MaaaS1K", date:"09/12"},
+          {r:"W", score:"69-54", opp:"Sakaido", date:"09/12"},
+          {r:"W", score:"79-70", opp:"Sakaido", date:"08/12"},
           {r:"W", score:"65-62", opp:"MaaaS1K", date:"07/12"},
-          {r:"W", score:"89-60", opp:"NSHT", date:"07/12"},
-          {r:"W", score:"75-69", opp:"J4M", date:"07/12"},
-          {r:"W", score:"76-69", opp:"Jerowxme", date:"07/12"},
-          {r:"L", score:"55-61", opp:"zer0", date:"06/12"}
+          {r:"W", score:"89-60", opp:"NSHT", date:"07/12"}
         ],
-        top_opp: [{name:"J4M", meetings:255}],
-        note: "Líder de win rate da NBA. Média de margem +10.5 pontos. Jogos relativamente baixo scoring (126.5 vs média da liga 133.1)."
+        top_opp: [{name:"J4M", meetings:255}, {name:"zer0", meetings:54}],
+        next: { match: "HenCoc vs zer0", when: "10/12 · 00:15 (madrugada)", link: "https://bettrails.com/basket/nba/h2h/hencoc-vs-zer0?lang=pt" },
+        note: "Líder de win rate da NBA. Margem excelente (+10.4). Pace abaixo da média da liga — controla o ritmo e vence com folga."
       },
       "CHIEFKEEF": {
         league: "nba", team: "Brooklyn Nets", total_games: 1097,
-        win_pct: 82, scores: 74.6, concedes: 66.4, pace: 141.0, gp30: 258, rank: "2/32",
-        form: ["W","L","L","W","W","W","W","W","W","L"],
+        win_pct: 80, scores: 74.1, concedes: 66.6, pace: 140.7, gp30: 267, rank: "3/32",
+        form: ["L","W","L","W","W","W","W","W","W","L"],
         recent: [
           {r:"L", score:"70-109", opp:"faLcOn", date:"07/12"},
           {r:"W", score:"90-66", opp:"OldJhin", date:"07/12"},
@@ -434,75 +1120,77 @@
           {r:"W", score:"86-80", opp:"faLcOn", date:"07/12"}
         ],
         top_opp: [{name:"lucker", meetings:219},{name:"faLcOn", meetings:173},{name:"Lalkoff", meetings:153}],
-        note: "Alto volume ofensivo (74.6 pts). Pace elevado (141). Um dos mais ativos (258 jogos em 30 dias)."
+        next: null,
+        note: "Alto volume ofensivo (74.1 pts). Pace elevado (140.7). Um dos mais ativos da liga — jogos costumam passar dos 140 pontos."
       },
       "Chime": {
         league: "nba", team: "—", total_games: null,
-        win_pct: 81, scores: 69.2, concedes: 60.5, pace: 129.8, gp30: 122, rank: "3/32",
-        form: ["W","W","L","L","W"],
-        recent: [], top_opp: [],
-        note: "Excelente win rate com margem sólida (+8.7)."
+        win_pct: 81, scores: 69.7, concedes: 60.8, pace: 130.6, gp30: 123, rank: "2/32",
+        form: ["W","W","W","W","W"],
+        recent: [], top_opp: [], next: null,
+        note: "Excelente win rate com margem sólida (+8.9). Equilíbrio entre ataque e defesa."
       },
       "Sakaido": {
         league: "nba", team: "—", total_games: null,
-        win_pct: 76, scores: 64.4, concedes: 56.1, pace: 120.5, gp30: 203, rank: "4/32",
-        form: ["W","W","W","W","L"],
+        win_pct: 76, scores: 64.2, concedes: 56.5, pace: 120.7, gp30: 204, rank: "4/32",
+        form: ["W","L","W","W","W"],
         recent: [], top_opp: [],
-        note: "Estilo mais controlado (pace baixo 120.5). Defesa forte (concede só 56.1)."
+        next: { match: "MaaaS1K vs Sakaido", when: "09/12 · 23:40", link: "https://bettrails.com/basket/nba/h2h/maaas1k-vs-sakaido?lang=pt" },
+        note: "Estilo controlado (pace baixo). Defesa forte (concede só 56.5). Bom para under em muitos confrontos."
       },
       "HunkY": {
         league: "nba", team: "—", total_games: null,
-        win_pct: 75, scores: 73.0, concedes: 66.5, pace: 139.5, gp30: 111, rank: "5/32",
-        form: ["W","W","W","W","L"],
-        recent: [], top_opp: [],
-        note: "Alto scoring (73.0). Pace elevado."
+        win_pct: 76, scores: 73.3, concedes: 66.5, pace: 139.8, gp30: 119, rank: "5/32",
+        form: ["W","W","W","L","W"],
+        recent: [], top_opp: [], next: null,
+        note: "Alto scoring e pace elevado. Jogos costumam ser abertos."
       },
       "Jovke": {
         league: "nba", team: "Utah Jazz", total_games: 973,
         win_pct: 27, scores: 65.8, concedes: 70.8, pace: 136.6, gp30: 179, rank: "27/32",
         form: ["W","L","L","L","L","L","L","L","W","L"],
         recent: [
+          {r:"L", score:"66-63", opp:"Pakapaka", date:"08/12"},
           {r:"L", score:"68-72", opp:"Pakapaka", date:"07/12"},
           {r:"W", score:"73-69", opp:"Lucashin", date:"07/12"},
           {r:"L", score:"57-83", opp:"Koja", date:"07/12"},
-          {r:"L", score:"72-77", opp:"Djoks", date:"07/12"},
-          {r:"L", score:"74-77", opp:"Pakapaka", date:"07/12"}
+          {r:"L", score:"72-77", opp:"Djoks", date:"07/12"}
         ],
-        top_opp: [{name:"Pakapaka", meetings:153}],
-        note: "Fase ruim (27% win). Concede mais do que marca (margem -5.0)."
+        top_opp: [{name:"Pakapaka", meetings:153}], next: null,
+        note: "Fase ruim. Concede mais do que marca (margem negativa). Pace alto aumenta a volatilidade."
       },
       "Pakapaka": {
         league: "nba", team: "Philadelphia 76ers", total_games: 973,
         win_pct: 54, scores: 69.1, concedes: 68.1, pace: 137.3, gp30: 167, rank: "15/32",
         form: ["L","W","L","W","W","W","W","W","W","W"],
         recent: [
+          {r:"W", score:"65-55", opp:"Bazuka", date:"09/12"},
+          {r:"W", score:"63-66", opp:"Jovke", date:"08/12"},
           {r:"W", score:"72-68", opp:"Jovke", date:"07/12"},
           {r:"W", score:"66-62", opp:"Koja", date:"07/12"},
-          {r:"W", score:"69-60", opp:"Djoks", date:"07/12"},
-          {r:"W", score:"74-70", opp:"Lucashin", date:"07/12"},
-          {r:"W", score:"77-74", opp:"Jovke", date:"07/12"}
+          {r:"W", score:"69-60", opp:"Djoks", date:"07/12"}
         ],
-        top_opp: [{name:"Bazuka", meetings:156}],
-        note: "Equilibrado. Margem quase zero (+1.0). Forma recente boa."
+        top_opp: [{name:"Bazuka", meetings:156}], next: null,
+        note: "Equilibrado. Margem quase zero. Forma recente boa. Pace alto."
       },
       "Dzojo": {
         league: "nba", team: "Atlanta Hawks", total_games: 969,
         win_pct: 39, scores: 70.3, concedes: 71.8, pace: 142.1, gp30: 188, rank: "22/33",
         form: ["W","W","L","L","W","W","L","L","L","L"],
         recent: [
+          {r:"L", score:"69-73", opp:"Pakapaka", date:"09/12"},
+          {r:"L", score:"62-73", opp:"Bazuka", date:"08/12"},
+          {r:"L", score:"65-74", opp:"Lucashin", date:"08/12"},
           {r:"L", score:"69-78", opp:"Lucashin", date:"06/12"},
-          {r:"L", score:"70-72", opp:"Djoks", date:"06/12"},
-          {r:"L", score:"69-75", opp:"Bazuka", date:"06/12"},
-          {r:"L", score:"84-100", opp:"Koja", date:"06/12"},
-          {r:"W", score:"81-59", opp:"Lucashin", date:"06/12"}
+          {r:"L", score:"70-72", opp:"Djoks", date:"06/12"}
         ],
-        top_opp: [{name:"Bazuka", meetings:153}],
-        note: "Alto pace (142.1). Margem levemente negativa (-1.5)."
+        top_opp: [{name:"Bazuka", meetings:153}], next: null,
+        note: "Alto pace (142.1). Margem levemente negativa. Jogos costumam passar dos 140 pontos."
       },
       "Thanos": {
-        league: "euro", team: "Virtus Bologna", total_games: 407, level: 1954,
-        win_pct: 88, scores: 81.8, concedes: 61.8, pace: 143.6, gp30: 227, rank: "1/24",
-        form: ["W","W","W","W","W","W","W","W","W","W"],
+        league: "euro", team: "Virtus Bologna", total_games: 407, level: 1945,
+        win_pct: 87, scores: 81.7, concedes: 61.9, pace: 143.6, gp30: 238, rank: "1/24",
+        form: ["W","L","W","W","W","W","W","W","W","W"],
         recent: [
           {r:"W", score:"87-58", opp:"HolyPurp", date:"07/12"},
           {r:"W", score:"89-76", opp:"Malenkiy", date:"07/12"},
@@ -510,58 +1198,91 @@
           {r:"W", score:"96-60", opp:"tapachan", date:"07/12"},
           {r:"W", score:"75-72", opp:"Plinter", date:"07/12"}
         ],
-        top_opp: [{name:"kouroukou", meetings:77}],
-        note: "Dominante. Level 1954 (1º). Margem enorme (+20.0). Scoring altíssimo (81.8)."
+        top_opp: [{name:"kouroukou", meetings:77}, {name:"tapachan", meetings:41}],
+        next: null,
+        note: "Dominante. Level 1945 (1º). Margem enorme (+19.8). Scoring altíssimo e ritmo alto — placar elástico quase sempre a favor dele."
       },
       "kouroukou": {
-        league: "euro", team: "Olympiacos", total_games: 407, level: 1812,
-        win_pct: 74, scores: 69.5, concedes: 59.6, pace: 129.1, gp30: 225, rank: "2/24",
-        form: ["W","L","W","L","L","W","W","W","W","W"],
+        league: "euro", team: "Olympiacos", total_games: 407, level: 1846,
+        win_pct: 76, scores: 69.8, concedes: 58.7, pace: 128.6, gp30: 226, rank: "2/24",
+        form: ["L","W","W","W","W","W","W","W","W","W"],
         recent: [
+          {r:"L", score:"68-71", opp:"HolyPurp", date:"09/12"},
+          {r:"L", score:"63-72", opp:"CRAMON", date:"09/12"},
           {r:"W", score:"76-54", opp:"CRAMON", date:"07/12"},
           {r:"W", score:"55-53", opp:"Plinter", date:"04/12"},
-          {r:"W", score:"79-50", opp:"AirMayo", date:"04/12"},
-          {r:"W", score:"67-48", opp:"Malenkiy", date:"04/12"},
-          {r:"W", score:"78-73", opp:"Thanos", date:"04/12"}
+          {r:"W", score:"79-50", opp:"AirMayo", date:"04/12"}
         ],
         top_opp: [{name:"Thanos", meetings:77}],
-        note: "2º no ranking por level. Margem +9.9. Pace próximo da média da liga."
+        next: { match: "kouroukou vs Plinter", when: "09/12 · 23:40", link: "https://bettrails.com/basket/euro/h2h/kouroukou-vs-plinter?lang=pt" },
+        note: "2º no ranking por level. Margem +11.1. Pace próximo da média da liga. Muito sólido."
       },
       "Shustryak": {
-        league: "euro", team: "—", total_games: null, level: 1731,
-        win_pct: 79, scores: 65.4, concedes: 56.0, pace: 121.4, gp30: 205, rank: "3/24",
-        form: ["W","W","W","W","L"],
-        recent: [], top_opp: [],
-        note: "Defesa excelente (concede 56.0). Pace baixo."
+        league: "euro", team: "—", total_games: null, level: 1743,
+        win_pct: 79, scores: 65.2, concedes: 55.9, pace: 121.2, gp30: 208, rank: "3/24",
+        form: ["W","W","W","W","W"],
+        recent: [], top_opp: [], next: null,
+        note: "Defesa excelente. Pace baixo. Muito sólido — controle + eficiência."
       },
       "JoKeR": {
-        league: "euro", team: "—", total_games: null, level: 1691,
-        win_pct: 72, scores: 61.4, concedes: 56.3, pace: 117.7, gp30: 185, rank: "4/24",
-        form: ["W","L","L","W","W"],
-        recent: [], top_opp: [],
-        note: "Estilo controlado, margem positiva (+5.1)."
+        league: "euro", team: "—", total_games: null, level: 1654,
+        win_pct: 69, scores: 61.3, concedes: 56.7, pace: 118.0, gp30: 188, rank: "5/24",
+        form: ["L","L","W","L","W"],
+        recent: [], top_opp: [], next: null,
+        note: "Estilo controlado, margem positiva. Pace baixo."
       },
       "AirMayo": {
-        league: "euro", team: "—", total_games: null, level: 1646,
-        win_pct: 48, scores: 65.8, concedes: 70.5, pace: 136.3, gp30: 187, rank: "5/24",
-        form: ["W","W","W","L","W"],
-        recent: [], top_opp: [],
-        note: "Level alto apesar de win rate próximo de 50%. Jogos de alto scoring."
+        league: "euro", team: "—", total_games: null, level: 1677,
+        win_pct: 49, scores: 66.1, concedes: 70.4, pace: 136.4, gp30: 197, rank: "4/24",
+        form: ["L","L","W","W","L"],
+        recent: [
+          {r:"W", score:"74-66", opp:"Plinter", date:"09/12"}
+        ],
+        top_opp: [],
+        next: { match: "CRAMON vs AirMayo", when: "09/12 · 23:40", link: "https://bettrails.com/basket/euro/h2h/airmayo-vs-cramon?lang=pt" },
+        note: "Level alto apesar de win rate próximo de 50%. Jogos de alto scoring (pace 136.4). Margem negativa — elástico alto, mas não a favor dele."
+      },
+      "Tomstar": {
+        league: "euro", team: "Bayern Munich", total_games: 868, level: 1143,
+        win_pct: 14, scores: 61.7, concedes: 76.7, pace: 138.4, gp30: 135, rank: "24/24",
+        form: ["L","L","L","L","L","L","L","W","L","L"],
+        recent: [
+          {r:"L", score:"56-83", opp:"MrMike", date:"08/12"},
+          {r:"L", score:"56-84", opp:"Kotkata", date:"08/12"},
+          {r:"W", score:"82-78", opp:"Erik", date:"08/12"},
+          {r:"L", score:"54-87", opp:"Josh", date:"08/12"},
+          {r:"L", score:"58-76", opp:"MrMike", date:"08/12"}
+        ],
+        top_opp: [{name:"Erik", meetings:165}, {name:"Kotkata", meetings:98}, {name:"MrMike", meetings:95}],
+        next: { match: "Tomstar vs Josh", when: "10/12 · 13:45", link: "https://bettrails.com/basket/euro/h2h/josh-vs-tomstar?lang=pt" },
+        note: "Placar elástico alto (138.4) mas fortemente desfavorável. Marca 61.7 e sofre 76.7 (margem -15). Win rate 14%. Ideal para over de pontos, mas raramente vence."
       },
       "TAAPZ": {
-        league: "ggl", team: "—", total_games: null, level: 1896,
-        win_pct: 67, scores: 60.1, concedes: 56.1, pace: 116.2, gp30: 187, rank: "1/108+",
-        form: ["W","W","W","W","W"],
+        league: "ggl", team: "—", total_games: null, level: 1911,
+        win_pct: 67, scores: 59.9, concedes: 55.9, pace: 115.8, gp30: 190, rank: "1/108+",
+        form: ["W","W","L","W","L"],
         recent: [], top_opp: [],
-        note: "Líder da GG League por level. Margem +4.0."
+        next: { match: "CURSE vs TAAPZ", when: "09/12 · ~23:39", link: "https://bettrails.com/basket/ggl/h2h/curse-vs-taapz?lang=pt" },
+        note: "Líder da GG League por level. Margem +4.0. Muito consistente em um ambiente de menor scoring."
       },
       "BULLSEYE": {
-        league: "ggl", team: "—", total_games: null, level: 1758,
-        win_pct: 54, scores: 58.9, concedes: 58.6, pace: 117.6, gp30: 151, rank: "2/108+",
-        form: ["W","L","L","W","L"],
-        recent: [], top_opp: [],
+        league: "ggl", team: "—", total_games: null, level: 1778,
+        win_pct: 56, scores: 58.9, concedes: 58.0, pace: 116.8, gp30: 144, rank: "2/108+",
+        form: ["L","W","W","W","W"],
+        recent: [], top_opp: [], next: null,
         note: "Equilibrado. Margem quase zero."
       }
+    };
+
+    // Team strength data (30d approximate from Bettrails public pages)
+    const TEAMS = {
+      "Philadelphia 76ers": { league: "nba", win_pct: 68, scores: 69.7, players: 3, note: "Time forte na NBA virtual. Três jogadores ativos; boa taxa de vitórias. Jogar com 76ers costuma ajudar o win rate." },
+      "Brooklyn Nets": { league: "nba", win_pct: 80, scores: 74.1, players: 1, note: "Melhor win % entre times NBA com volume. CHIEFKEEF carrega o time com scoring alto." },
+      "Utah Jazz": { league: "nba", win_pct: 48, scores: 68.9, players: 2, note: "Time mediano. Não dá grande vantagem; resultado depende mais do jogador." },
+      "Atlanta Hawks": { league: "nba", win_pct: 39, scores: 70.5, players: 1, note: "Time fraco no ranking. Fator negativo: win % baixo do time pesa contra." },
+      "Virtus Bologna": { league: "euro", win_pct: 87, scores: 81.7, players: 1, note: "Melhor time da Euro neste período. Thanos praticamente define o ranking do time — fator extremamente positivo." },
+      "Olympiacos": { league: "euro", win_pct: 53, scores: 65.2, players: 3, note: "Time sólido no meio da tabela. kouroukou se destaca dentro do elenco." },
+      "Bayern Munich": { league: "euro", win_pct: 14, scores: 61.7, players: 1, note: "Pior time da Euro neste recorte. Fator fortemente negativo — o time sofre muito e raramente vence." }
     };
 
     const LISTS = {
@@ -575,6 +1296,147 @@
       euro: "https://bettrails.com/basket/euro/jugador/",
       ggl: "https://bettrails.com/basket/ggl/jugador/"
     };
+
+    const LEAGUE_AVG_PACE = { nba: 133.2, euro: 129.8, ggl: 110.5 };
+
+    const TODAY_GAMES = {
+      nba: {
+        upcoming: [
+          { time: "23:40", match: "MaaaS1K vs Sakaido", players: ["MaaaS1K","Sakaido"], note: "próximo" },
+          { time: "00:15", match: "Sakaido vs J4M", players: ["Sakaido","J4M"], note: "madrugada" },
+          { time: "00:15", match: "HenCoc vs zer0", players: ["HenCoc","zer0"], note: "destaque" },
+          { time: "00:50", match: "Sakaido vs zer0", players: ["Sakaido","zer0"], note: "" },
+          { time: "00:50", match: "MaaaS1K vs J4M", players: ["MaaaS1K","J4M"], note: "" }
+        ],
+        recent: [
+          { score: "zer0 71-68 J4M", date: "09/12" },
+          { score: "HenCoc 58-39 MaaaS1K", date: "09/12" },
+          { score: "Sakaido 54-69 HenCoc", date: "09/12" },
+          { score: "MaaaS1K 47-51 zer0", date: "09/12" },
+          { score: "Pakapaka 65-55 Bazuka", date: "09/12" }
+        ],
+        best: [
+          { match: "HenCoc vs zer0", reason: "HenCoc dominante (+10 margem) vs oponente frequente — bom para vitória e under controlado." },
+          { match: "MaaaS1K vs Sakaido", reason: "Sakaido estilo baixo pace; confronto pode ficar abaixo da média da NBA." }
+        ]
+      },
+      euro: {
+        upcoming: [
+          { time: "23:40", match: "kouroukou vs Plinter", players: ["kouroukou","Plinter"], note: "próximo" },
+          { time: "23:40", match: "CRAMON vs AirMayo", players: ["CRAMON","AirMayo"], note: "alto pace" },
+          { time: "00:15", match: "Plinter vs CRAMON", players: ["Plinter","CRAMON"], note: "madrugada" },
+          { time: "00:30", match: "AirMayo vs HolyPurp", players: ["AirMayo","HolyPurp"], note: "" },
+          { time: "01:05", match: "Plinter vs HolyPurp", players: ["Plinter","HolyPurp"], note: "" }
+        ],
+        recent: [
+          { score: "Plinter 66-74 AirMayo", date: "09/12" },
+          { score: "kouroukou 68-71 HolyPurp", date: "09/12" },
+          { score: "CRAMON 72-63 kouroukou", date: "09/12" },
+          { score: "HolyPurp 67-70 Plinter", date: "09/12" },
+          { score: "MP12JM 52-70 Kotkata", date: "09/12" }
+        ],
+        best: [
+          { match: "kouroukou vs Plinter", reason: "kouroukou margem +11 e estilo sólido. Bom candidato a vitória com controle." },
+          { match: "CRAMON vs AirMayo", reason: "AirMayo tem pace alto (136+). Expectativa de placar elástico elevado." }
+        ]
+      }
+    };
+
+    let currentPlayer = null;
+    const FAV_KEY = "ebasket_favs_v1";
+    const NOTIFY_KEY = "ebasket_notify_v1";
+
+    function getFavorites() {
+      try {
+        return JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+      } catch { return []; }
+    }
+
+    function setFavorites(list) {
+      localStorage.setItem(FAV_KEY, JSON.stringify(list));
+    }
+
+    function isFavorite(name) {
+      return getFavorites().includes(name);
+    }
+
+    function toggleFavorite(name) {
+      if (!name) return;
+      let favs = getFavorites();
+      if (favs.includes(name)) {
+        favs = favs.filter(n => n !== name);
+      } else {
+        favs.push(name);
+      }
+      setFavorites(favs);
+      updateFavButton(name);
+      renderFavorites();
+      renderTodayGames(); // re-highlight
+    }
+
+    function updateFavButton(name) {
+      const btn = document.getElementById("p-fav-btn");
+      if (!btn) return;
+      if (isFavorite(name)) {
+        btn.classList.add("active");
+        btn.textContent = "★";
+        btn.title = "Remover dos favoritos";
+      } else {
+        btn.classList.remove("active");
+        btn.textContent = "☆";
+        btn.title = "Favoritar";
+      }
+    }
+
+    function getNotified() {
+      try {
+        return JSON.parse(localStorage.getItem(NOTIFY_KEY) || "[]");
+      } catch { return []; }
+    }
+
+    function setNotified(list) {
+      localStorage.setItem(NOTIFY_KEY, JSON.stringify(list));
+    }
+
+    function requestNotifyForPlayer() {
+      const name = currentPlayer;
+      if (!name) return;
+      const data = PLAYERS[name];
+      const next = data?.next;
+      const btn = document.getElementById("p-notify-btn");
+
+      if (!("Notification" in window)) {
+        alert("Seu navegador não suporta notificações. Use o Bettrails para alertas ao vivo.");
+        return;
+      }
+
+      Notification.requestPermission().then(perm => {
+        if (perm === "granted") {
+          let list = getNotified();
+          if (!list.includes(name)) {
+            list.push(name);
+            setNotified(list);
+          }
+          if (btn) {
+            btn.textContent = "✓ Aviso ativado neste navegador";
+            btn.classList.add("done");
+          }
+          // Demo notification
+          if (next) {
+            new Notification("eBasketball · " + name, {
+              body: "Próximo: " + next.match + " — " + next.when + ". Acompanhe no Bettrails para horário exato.",
+              icon: undefined
+            });
+          } else {
+            new Notification("eBasketball · " + name, {
+              body: "Você será avisado quando houver jogo próximo nos dados locais. Para alertas em tempo real, use Bettrails."
+            });
+          }
+        } else {
+          alert("Permissão de notificação negada. Você ainda verá o destaque dos favoritos na tela inicial.");
+        }
+      });
+    }
 
     function slug(n) { return n.toLowerCase().replace(/\s+/g, '-'); }
 
@@ -591,20 +1453,333 @@
       return [...set].sort((a,b) => a.localeCompare(b));
     }
 
+    function getPlayStyle(data, league) {
+      if (!data || data.scores == null) {
+        return { title: "Dados parciais", desc: "Estatísticas completas disponíveis no Bettrails." };
+      }
+      const margin = data.scores - data.concedes;
+      const pace = data.pace;
+      const avgPace = LEAGUE_AVG_PACE[league] || 130;
+
+      if (margin >= 8 && pace < avgPace - 5) {
+        return { title: "Controle + Eficiência", desc: "Ganha com margem alta e jogos de scoring mais baixo. Estilo de controle e defesa sólida." };
+      } else if (margin >= 8 && pace >= avgPace + 5) {
+        return { title: "Dominante Ofensivo", desc: "Marca muitos pontos, vence com folga e joga em ritmo alto. Estilo agressivo e dominante." };
+      } else if (margin >= 4) {
+        return { title: "Vencedor Consistente", desc: "Mantém margem positiva de forma consistente. Bom equilíbrio entre ataque e defesa." };
+      } else if (margin > -2 && margin < 4) {
+        return { title: "Equilibrado", desc: "Jogos apertados. Diferença pequena entre pontos marcados e sofridos." };
+      } else if (margin <= -4 && pace > avgPace) {
+        return { title: "Alto Scoring / Volátil", desc: "Jogos de muitos pontos, mas sofre bastante. Estilo aberto e de alto risco." };
+      } else if (data.concedes < (avgPace / 2 - 5)) {
+        return { title: "Defensivo", desc: "Foco em limitar o ataque adversário. Concede poucos pontos." };
+      }
+      return { title: "Em desenvolvimento", desc: "Números ainda em construção ou fase irregular." };
+    }
+
+    function getStrengthsWeaknesses(data, league) {
+      const strengths = [];
+      const weaknesses = [];
+      if (!data || data.scores == null) {
+        return {
+          strengths: ["Dados parciais — veja o perfil completo no Bettrails"],
+          weaknesses: ["Estatísticas detalhadas ainda não embutidas"]
+        };
+      }
+      const margin = data.scores - data.concedes;
+      const avgPace = LEAGUE_AVG_PACE[league] || 130;
+
+      if (data.win_pct >= 70) strengths.push("Win rate alto (" + data.win_pct + "%) — vence com frequência");
+      else if (data.win_pct >= 55) strengths.push("Win rate sólido (" + data.win_pct + "%)");
+      else if (data.win_pct < 40) weaknesses.push("Win rate baixo (" + data.win_pct + "%) — perde a maioria");
+
+      if (margin >= 8) strengths.push("Margem forte (+" + margin.toFixed(1) + ") — costuma vencer com folga");
+      else if (margin >= 3) strengths.push("Margem positiva (+" + margin.toFixed(1) + ")");
+      else if (margin <= -5) weaknesses.push("Margem negativa (" + margin.toFixed(1) + ") — sofre mais do que marca");
+      else if (margin < 0) weaknesses.push("Margem levemente negativa");
+
+      if (data.concedes <= avgPace / 2 - 3) strengths.push("Defesa forte — concede poucos pontos (" + data.concedes + ")");
+      else if (data.concedes >= avgPace / 2 + 5) weaknesses.push("Defesa frágil — concede muitos pontos (" + data.concedes + ")");
+
+      if (data.scores >= (avgPace / 2 + 8)) strengths.push("Alto poder de scoring (" + data.scores + " pts/jogo)");
+      else if (data.scores <= avgPace / 2 - 5) weaknesses.push("Scoring baixo para a média da liga");
+
+      if (data.pace >= avgPace + 8) {
+        strengths.push("Pace alto (" + data.pace + ") — jogos elásticos / over");
+        if (margin < 2) weaknesses.push("Ritmo alto sem margem — volatilidade contra ele");
+      } else if (data.pace <= avgPace - 8) {
+        strengths.push("Pace baixo (" + data.pace + ") — controle e under possível");
+      }
+
+      if (data.level && data.level >= 1800) strengths.push("Level alto (" + data.level + ") no ranking da liga");
+      if (data.rank && (data.rank.startsWith("1/") || data.rank.startsWith("2/") || data.rank.startsWith("3/"))) {
+        strengths.push("Top do ranking (" + data.rank + ")");
+      }
+      if (data.rank && (data.rank.includes("/24") || data.rank.includes("/32")) && parseInt(data.rank) >= 20) {
+        weaknesses.push("Ranking baixo (" + data.rank + ")");
+      }
+
+      const recentL = (data.form || []).filter(r => r === "L").length;
+      if (recentL >= 6) weaknesses.push("Forma recente ruim (" + recentL + " derrotas nos últimos jogos)");
+      else if ((data.form || []).slice(0,5).every(r => r === "W")) strengths.push("Sequência recente de vitórias");
+
+      if (!strengths.length) strengths.push("Perfil equilibrado — sem destaque extremo");
+      if (!weaknesses.length) weaknesses.push("Sem ponto fraco claro nos números atuais");
+
+      return { strengths, weaknesses };
+    }
+
+    function marginOf(p) {
+      if (!p || p.scores == null) return 0;
+      return +(p.scores - p.concedes).toFixed(1);
+    }
+
+    function renderFavorites() {
+      const favs = getFavorites();
+      const listEl = document.getElementById("fav-list");
+      const alertsEl = document.getElementById("fav-alerts");
+
+      if (!favs.length) {
+        listEl.innerHTML = '<p class="empty-fav">Nenhum favorito ainda. Abra um jogador e toque em ☆ para salvar.</p>';
+        alertsEl.innerHTML = "";
+        return;
+      }
+
+      listEl.innerHTML = favs.map(name => {
+        return `<div class="fav-chip" onclick="selectPlayer('${name}')"><span class="star">★</span> ${name}</div>`;
+      }).join("");
+
+      // Alerts for favorites with next games
+      const alerts = [];
+      favs.forEach(name => {
+        const p = PLAYERS[name];
+        if (p?.next) {
+          alerts.push({
+            name,
+            match: p.next.match,
+            when: p.next.when
+          });
+        }
+      });
+
+      if (alerts.length) {
+        alertsEl.innerHTML = alerts.map(a => `
+          <div class="alert-banner">
+            <span class="soon">Próximo</span>
+            <strong>${a.name}</strong>
+            <span>${a.match}</span>
+            <span style="color:var(--muted)">${a.when}</span>
+            <button class="btn-secondary" style="margin-left:auto" onclick="selectPlayer('${a.name}')">Ver perfil</button>
+          </div>
+        `).join("");
+      } else {
+        alertsEl.innerHTML = "";
+      }
+    }
+
+    function renderHomeRecs() {
+      const good = [
+        { name: "Thanos", reason: "Margem +19.8 e pace 143.6. Quase sempre vence com placar elástico a favor. Level 1945 (1º Euro)." },
+        { name: "HenCoc", reason: "Win 85% e margem +10.4. Pace controlado (126). Ideal para vitória + under em relação à média da NBA." },
+        { name: "kouroukou", reason: "Margem +11.1, defesa sólida (58.7 sofridos). 2º da Euro. Consistente e eficiente." },
+        { name: "Shustryak", reason: "Win 79%, margem +9.3 e pace baixo (121). Controle + eficiência puro." }
+      ];
+
+      const bad = [
+        { name: "Tomstar", reason: "Pace 138.4 (alto) mas margem -15 e win 14%. Placar elástico quase sempre desfavorável. Bom para over de pontos." },
+        { name: "AirMayo", reason: "Pace 136.4 e level alto, porém margem negativa e win ~49%. Jogos abertos, resultado incerto." },
+        { name: "Dzojo", reason: "Pace 142.1 (muito alto) com margem levemente negativa. Volatilidade alta, pouco favorável a ele." },
+        { name: "Jovke", reason: "Pace 136+ e fase ruim (win baixo). Concede mais do que marca. Elástico alto e desfavorável." }
+      ];
+
+      const goodEl = document.getElementById("rec-good");
+      goodEl.innerHTML = good.map(item => {
+        const p = PLAYERS[item.name];
+        if (!p) return "";
+        const m = marginOf(p);
+        const formHtml = (p.form || []).slice(0,5).map(r => `<div class="form-mini ${r}">${r}</div>`).join("");
+        return `
+          <div class="rec-card" onclick="selectPlayer('${item.name}')">
+            <div class="rec-head">
+              <div class="rec-name">${item.name}</div>
+              <span class="rec-badge badge-good">Favorável</span>
+            </div>
+            <div class="rec-meta">${p.league.toUpperCase()} · ${p.team || "—"} · Rank ${p.rank || "—"}</div>
+            <div class="rec-stats">
+              <span>Win <strong>${p.win_pct}%</strong></span>
+              <span>Margem <strong style="color:var(--accent)">+${m}</strong></span>
+              <span>Pace <strong>${p.pace}</strong></span>
+            </div>
+            <div class="rec-reason">${item.reason}</div>
+            <div class="rec-form">${formHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      const badEl = document.getElementById("rec-bad");
+      badEl.innerHTML = bad.map(item => {
+        const p = PLAYERS[item.name];
+        if (!p) return "";
+        const m = marginOf(p);
+        const formHtml = (p.form || []).slice(0,5).map(r => `<div class="form-mini ${r}">${r}</div>`).join("");
+        return `
+          <div class="rec-card negative" onclick="selectPlayer('${item.name}')">
+            <div class="rec-head">
+              <div class="rec-name">${item.name}</div>
+              <span class="rec-badge badge-bad">Desfavorável</span>
+            </div>
+            <div class="rec-meta">${p.league.toUpperCase()} · ${p.team || "—"} · Rank ${p.rank || "—"}</div>
+            <div class="rec-stats">
+              <span>Win <strong>${p.win_pct}%</strong></span>
+              <span>Margem <strong style="color:var(--red)">${m > 0 ? "+" : ""}${m}</strong></span>
+              <span>Pace <strong>${p.pace}</strong></span>
+            </div>
+            <div class="rec-reason">${item.reason}</div>
+            <div class="rec-form">${formHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTodayGames() {
+      const favs = getFavorites();
+
+      function isFavGame(players) {
+        return players && players.some(p => favs.includes(p));
+      }
+
+      // NBA
+      const nbaUp = TODAY_GAMES.nba.upcoming.map(g => {
+        const fav = isFavGame(g.players);
+        return `
+        <div class="game-item ${g.note === 'destaque' || g.note === 'próximo' ? 'highlight' : ''} ${fav ? 'fav-highlight' : ''}">
+          <span class="game-time">${g.time}</span>
+          <span class="game-match">${g.match}</span>
+          ${fav ? '<span class="game-tag fav">★ fav</span>' : (g.note ? `<span class="game-tag">${g.note}</span>` : "")}
+        </div>
+      `;
+      }).join("");
+      const nbaRec = TODAY_GAMES.nba.recent.slice(0,3).map(g => `
+        <div class="game-item">
+          <span class="game-time">${g.date}</span>
+          <span class="game-match" style="font-weight:500;color:var(--muted)">${g.score}</span>
+        </div>
+      `).join("");
+      document.getElementById("games-nba").innerHTML = `
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.35rem;">Próximos / madrugada</div>
+        ${nbaUp}
+        <div style="font-size:0.75rem;color:var(--muted);margin:0.6rem 0 0.35rem;">Últimos resultados</div>
+        ${nbaRec}
+      `;
+      document.getElementById("best-nba").innerHTML = TODAY_GAMES.nba.best.map(b => `
+        <div class="game-item highlight">
+          <span class="game-match">${b.match}</span>
+        </div>
+        <div style="font-size:0.78rem;color:var(--muted);margin:-0.15rem 0 0.45rem 0.2rem;">${b.reason}</div>
+      `).join("");
+
+      // Euro
+      const euroUp = TODAY_GAMES.euro.upcoming.map(g => {
+        const fav = isFavGame(g.players);
+        return `
+        <div class="game-item ${g.note === 'próximo' || g.note === 'alto pace' ? 'highlight' : ''} ${fav ? 'fav-highlight' : ''}">
+          <span class="game-time">${g.time}</span>
+          <span class="game-match">${g.match}</span>
+          ${fav ? '<span class="game-tag fav">★ fav</span>' : (g.note ? `<span class="game-tag">${g.note}</span>` : "")}
+        </div>
+      `;
+      }).join("");
+      const euroRec = TODAY_GAMES.euro.recent.slice(0,3).map(g => `
+        <div class="game-item">
+          <span class="game-time">${g.date}</span>
+          <span class="game-match" style="font-weight:500;color:var(--muted)">${g.score}</span>
+        </div>
+      `).join("");
+      document.getElementById("games-euro").innerHTML = `
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.35rem;">Próximos / madrugada</div>
+        ${euroUp}
+        <div style="font-size:0.75rem;color:var(--muted);margin:0.6rem 0 0.35rem;">Últimos resultados</div>
+        ${euroRec}
+      `;
+      document.getElementById("best-euro").innerHTML = TODAY_GAMES.euro.best.map(b => `
+        <div class="game-item highlight">
+          <span class="game-match">${b.match}</span>
+        </div>
+        <div style="font-size:0.78rem;color:var(--muted);margin:-0.15rem 0 0.45rem 0.2rem;">${b.reason}</div>
+      `).join("");
+    }
+
     function showPlayer(name) {
+      currentPlayer = name;
       const data = PLAYERS[name];
       const league = data ? data.league : getLeague(name);
       const detail = document.getElementById("player-detail");
-      const listView = document.getElementById("list-view");
+      const homeView = document.getElementById("home-view");
 
       detail.classList.remove("hidden");
-      listView.classList.add("hidden");
+      homeView.classList.add("hidden");
+
+      history.pushState({ player: name }, "", "#player=" + encodeURIComponent(name));
 
       document.getElementById("p-name").textContent = name;
+      updateFavButton(name);
+
       const team = data?.team || "—";
-      const total = data?.total_games ? data.total_games.toLocaleString("pt-BR") + " jogos na carreira" : "Dados parciais";
-      document.getElementById("p-meta").innerHTML = league.toUpperCase() + " · " + team + " · " + total + ' · <a href="' + URLS[league] + slug(name) + '?lang=en" target="_blank">perfil completo</a>';
-      document.getElementById("p-link").href = URLS[league] + slug(name) + "?lang=en";
+      const total = data?.total_games ? data.total_games.toLocaleString("pt-BR") + " jogos na carreira" : "Dados parciais (últimos 30 dias)";
+      document.getElementById("p-meta").innerHTML = league.toUpperCase() + " · " + team + " · " + total + ' · <a href="' + URLS[league] + slug(name) + '?lang=pt" target="_blank">perfil completo</a>';
+      document.getElementById("p-link").href = URLS[league] + slug(name) + "?lang=pt";
+
+      document.getElementById("p-status").innerHTML = `
+        <span class="status-badge">📊 Últimos 30 dias</span>
+        <a href="https://bettrails.com/basket/hoy?lang=pt" target="_blank" class="status-badge">
+          🔴 Jogos ao vivo / próximos
+        </a>
+      `;
+
+      // Next game
+      const nextBox = document.getElementById("p-next-game");
+      const notifyBtn = document.getElementById("p-notify-btn");
+      if (data?.next) {
+        nextBox.classList.remove("hidden");
+        document.getElementById("p-next-match").textContent = data.next.match;
+        document.getElementById("p-next-when").textContent = data.next.when;
+        document.getElementById("p-next-link").href = data.next.link || (URLS[league] + slug(name) + "?lang=pt");
+        const notified = getNotified().includes(name);
+        if (notified) {
+          notifyBtn.textContent = "✓ Aviso ativado neste navegador";
+          notifyBtn.classList.add("done");
+        } else {
+          notifyBtn.textContent = "🔔 Avisar quando estiver próximo";
+          notifyBtn.classList.remove("done");
+        }
+      } else {
+        nextBox.classList.add("hidden");
+      }
+
+      const style = getPlayStyle(data, league);
+      document.getElementById("p-style-value").textContent = style.title;
+      document.getElementById("p-style-desc").textContent = style.desc;
+
+      // Strengths / Weaknesses
+      const sw = getStrengthsWeaknesses(data, league);
+      document.getElementById("p-strengths").innerHTML = sw.strengths.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("p-weaknesses").innerHTML = sw.weaknesses.map(w => `<li>${w}</li>`).join("");
+
+      // Team factor
+      const teamFactor = document.getElementById("p-team-factor");
+      if (data?.team && data.team !== "—" && TEAMS[data.team]) {
+        const t = TEAMS[data.team];
+        teamFactor.classList.remove("hidden");
+        document.getElementById("p-team-name").textContent = data.team;
+        document.getElementById("p-team-stats").innerHTML = `
+          <span>Win time <strong>${t.win_pct}%</strong></span>
+          <span>Pts médios <strong>${t.scores}</strong></span>
+          <span>Jogadores ativos <strong>${t.players}</strong></span>
+        `;
+        document.getElementById("p-team-note").textContent = t.note;
+      } else {
+        teamFactor.classList.add("hidden");
+      }
 
       const margin = data ? (data.scores - data.concedes).toFixed(1) : "—";
       const marginClass = data ? (data.scores - data.concedes > 0 ? "green" : data.scores - data.concedes < 0 ? "red" : "yellow") : "";
@@ -612,52 +1787,76 @@
 
       let statsHtml = "";
       if (data) {
-        statsHtml = '<div class="stat-box"><div class="label">Win %</div><div class="number ' + winClass + '">' + data.win_pct + '%</div><div class="sub">' + data.gp30 + ' jogos (30d)</div></div>' +
-          '<div class="stat-box"><div class="label">Pts marcados</div><div class="number">' + data.scores + '</div><div class="sub">média por jogo</div></div>' +
-          '<div class="stat-box"><div class="label">Pts sofridos</div><div class="number">' + data.concedes + '</div><div class="sub">média por jogo</div></div>' +
-          '<div class="stat-box"><div class="label">Diferença (margem)</div><div class="number ' + marginClass + '">' + (margin > 0 ? "+" : "") + margin + '</div><div class="sub">pts por jogo</div></div>' +
-          '<div class="stat-box"><div class="label">Pace (total)</div><div class="number">' + data.pace + '</div><div class="sub">pts combinados</div></div>' +
-          '<div class="stat-box"><div class="label">Ranking</div><div class="number" style="font-size:1.2rem">' + (data.rank || "—") + '</div><div class="sub">' + (data.level ? "Level " + data.level : "últimos 30 dias") + '</div></div>';
+        statsHtml = `
+          <div class="stat-box"><div class="label">Win %</div><div class="number ${winClass}">${data.win_pct}%</div><div class="sub">${data.gp30} jogos (30d)</div></div>
+          <div class="stat-box"><div class="label">Pts marcados</div><div class="number">${data.scores}</div><div class="sub">média por jogo</div></div>
+          <div class="stat-box"><div class="label">Pts sofridos</div><div class="number">${data.concedes}</div><div class="sub">média por jogo</div></div>
+          <div class="stat-box"><div class="label">Margem</div><div class="number ${marginClass}">${margin > 0 ? "+" : ""}${margin}</div><div class="sub">pts por jogo</div></div>
+          <div class="stat-box"><div class="label">Pace</div><div class="number">${data.pace}</div><div class="sub">placar elástico</div></div>
+          <div class="stat-box"><div class="label">Ranking</div><div class="number" style="font-size:1.1rem">${data.rank || "—"}</div><div class="sub">${data.level ? "Level " + data.level : "últimos 30 dias"}</div></div>
+        `;
       } else {
-        statsHtml = '<div class="stat-box" style="grid-column:1/-1"><div class="label">Dados detalhados</div><div class="number" style="font-size:1rem;margin-top:0.5rem">Estatísticas completas deste jogador ainda não embutidas</div><div class="sub" style="margin-top:0.5rem">Clique em "Ver no Bettrails" para abrir o perfil oficial com win %, médias, forma e histórico.</div></div>';
+        statsHtml = `
+          <div class="stat-box" style="grid-column:1/-1">
+            <div class="label">Dados detalhados</div>
+            <div class="number" style="font-size:1rem;margin-top:0.5rem;color:var(--muted)">Estatísticas completas no Bettrails</div>
+            <div class="sub" style="margin-top:0.5rem">Clique em "Ver no Bettrails" para win %, médias, forma e histórico.</div>
+          </div>
+        `;
       }
       document.getElementById("p-stats").innerHTML = statsHtml;
 
       const formEl = document.getElementById("p-form");
       if (data?.form?.length) {
-        formEl.innerHTML = data.form.map(r => '<div class="form-pill ' + r + '">' + r + '</div>').join("");
+        formEl.innerHTML = data.form.map(r => `<div class="form-pill ${r}">${r}</div>`).join("");
       } else {
-        formEl.innerHTML = '<span style="color:var(--muted);font-size:0.9rem">Forma disponível no Bettrails</span>';
+        formEl.innerHTML = '<span style="color:var(--muted);font-size:0.88rem">Forma no Bettrails</span>';
       }
 
       const gamesEl = document.getElementById("p-games");
       if (data?.recent?.length) {
-        gamesEl.innerHTML = data.recent.map(g => '<div class="game-row"><div class="game-result ' + g.r + '">' + g.r + '</div><div class="game-score">' + g.score + '</div><div class="game-opp">vs ' + g.opp + '</div><div class="game-date">' + g.date + '</div></div>').join("");
+        gamesEl.innerHTML = data.recent.map(g => `
+          <div class="game-row">
+            <div class="game-result ${g.r}">${g.r}</div>
+            <div class="game-score">${g.score}</div>
+            <div class="game-opp">vs ${g.opp}</div>
+            <div class="game-date">${g.date}</div>
+          </div>
+        `).join("");
       } else {
-        gamesEl.innerHTML = '<div style="color:var(--muted);font-size:0.9rem">Jogos recentes disponíveis no perfil do Bettrails</div>';
+        gamesEl.innerHTML = '<div style="color:var(--muted);font-size:0.88rem">Jogos recentes no Bettrails</div>';
       }
 
       const oppsEl = document.getElementById("p-opps");
       if (data?.top_opp?.length) {
-        oppsEl.innerHTML = data.top_opp.map(o => '<div class="opp-chip">' + o.name + '<span>' + o.meetings + ' jogos</span></div>').join("");
+        oppsEl.innerHTML = data.top_opp.map(o => `<div class="opp-chip">${o.name}<span>${o.meetings} jogos</span></div>`).join("");
       } else {
-        oppsEl.innerHTML = '<span style="color:var(--muted);font-size:0.9rem">Oponentes no Bettrails</span>';
+        oppsEl.innerHTML = '<span style="color:var(--muted);font-size:0.88rem">Oponentes no Bettrails</span>';
       }
 
       const insight = document.getElementById("p-insight");
       if (data?.note) {
-        insight.innerHTML = '<strong>Análise rápida:</strong> ' + data.note + '<br><br><strong>Média de placar:</strong> ' + data.scores + ' × ' + data.concedes + ' (total ' + data.pace + '). Margem média de <strong>' + (margin > 0 ? "+" : "") + margin + '</strong> pontos por jogo.';
-        insight.classList.remove("hidden");
+        insight.innerHTML = `
+          <strong>Análise:</strong> ${data.note}<br><br>
+          <strong>Placar médio:</strong> ${data.scores} × ${data.concedes}
+          (total ${data.pace}). Margem de <strong>${margin > 0 ? "+" : ""}${margin}</strong> pts por jogo.
+        `;
       } else {
-        insight.classList.add("hidden");
+        insight.innerHTML = `
+          <strong>Perfil parcial:</strong> Dados completos ainda não embutidos.
+          Use <strong>Ver no Bettrails</strong> para estatísticas oficiais, forma e próximos jogos.
+        `;
       }
 
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function showList(league) {
+    function showHome() {
+      currentPlayer = null;
       document.getElementById("player-detail").classList.add("hidden");
-      document.getElementById("list-view").classList.remove("hidden");
+      document.getElementById("home-view").classList.remove("hidden");
+      history.pushState({}, "", location.pathname + location.search);
+      renderFavorites();
     }
 
     const searchInput = document.getElementById("search");
@@ -671,7 +1870,8 @@
       if (!matches.length) { suggestions.style.display = "none"; return; }
       suggestions.innerHTML = matches.map(n => {
         const lg = getLeague(n);
-        return `<div onclick="selectPlayer('${n}')"><span>${n}</span><span class="league-tag tag-${lg}">${lg}</span></div>`;
+        const star = isFavorite(n) ? " ★" : "";
+        return `<div onclick="selectPlayer('${n}')"><span>${n}${star}</span><span class="league-tag tag-${lg}">${lg}</span></div>`;
       }).join("");
       suggestions.style.display = "block";
     });
@@ -690,23 +1890,41 @@
       showPlayer(name);
     };
 
-    window.showPlayer = showPlayer;
+    window.goHome = function() {
+      showHome();
+      searchInput.value = "";
+    };
+
+    window.toggleFavorite = toggleFavorite;
+    window.requestNotifyForPlayer = requestNotifyForPlayer;
 
     document.addEventListener("click", function(e) {
       if (!e.target.closest(".search-wrap")) suggestions.style.display = "none";
     });
 
-    document.querySelectorAll(".tab").forEach(function(tab) {
-      tab.addEventListener("click", function() {
-        document.querySelectorAll(".tab").forEach(function(t) { t.classList.remove("active"); });
-        tab.classList.add("active");
-        showList(tab.dataset.league);
-      });
+    window.addEventListener("popstate", function() {
+      const hash = location.hash;
+      if (hash.startsWith("#player=")) {
+        const name = decodeURIComponent(hash.replace("#player=", ""));
+        if (name) showPlayer(name);
+        else showHome();
+      } else {
+        showHome();
+      }
     });
-    // back button support when viewing a player
-    window.goHome = function() { showList(); searchInput.value = ""; };
 
-    showList("all");
+    // Init
+    renderHomeRecs();
+    renderTodayGames();
+    renderFavorites();
+
+    if (location.hash.startsWith("#player=")) {
+      const name = decodeURIComponent(location.hash.replace("#player=", ""));
+      if (name) showPlayer(name);
+      else showHome();
+    } else {
+      showHome();
+    }
   </script>
 </body>
 </html>
