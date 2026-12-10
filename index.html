@@ -20,6 +20,7 @@
       --yellow: #eab308;
       --red: #f87171;
       --blue: #60a5fa;
+      --orange: #fb923c;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -85,10 +86,17 @@
       letter-spacing: 0.05em;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
     .search-wrap {
       flex: 1;
-      min-width: 240px;
-      max-width: 420px;
+      min-width: 200px;
+      max-width: 360px;
       position: relative;
     }
 
@@ -159,6 +167,23 @@
     .tag-nba { background: rgba(74,222,128,0.12); color: var(--accent); border: 1px solid var(--accent-border); }
     .tag-euro { background: rgba(96,165,250,0.12); color: var(--blue); border: 1px solid rgba(96,165,250,0.25); }
     .tag-ggl { background: rgba(234,179,8,0.12); color: var(--yellow); border: 1px solid rgba(234,179,8,0.25); }
+
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.15rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .icon-btn.active { border-color: var(--yellow); color: var(--yellow); background: rgba(234,179,8,0.1); }
 
     main {
       max-width: 1140px;
@@ -285,6 +310,16 @@
       color: var(--red);
       border: 1px solid rgba(248,113,113,0.28);
     }
+    .badge-hot {
+      background: rgba(251,146,60,0.15);
+      color: var(--orange);
+      border: 1px solid rgba(251,146,60,0.35);
+    }
+    .badge-blowout {
+      background: rgba(74,222,128,0.15);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
 
     .rec-meta {
       font-size: 0.8rem;
@@ -329,7 +364,6 @@
       border: 1px solid rgba(248,113,113,0.25);
     }
 
-    /* Favorites */
     .fav-btn {
       background: transparent;
       border: 1px solid var(--border);
@@ -390,7 +424,30 @@
       text-transform: uppercase;
     }
 
-    /* Strengths / Weaknesses */
+    .hot-banner {
+      background: rgba(251,146,60,0.1);
+      border: 1px solid rgba(251,146,60,0.35);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+    .hot-banner.losing {
+      background: rgba(248,113,113,0.1);
+      border-color: rgba(248,113,113,0.35);
+    }
+    .hot-banner.blowout {
+      background: rgba(74,222,128,0.1);
+      border-color: rgba(74,222,128,0.35);
+    }
+    .hot-banner strong { color: var(--orange); }
+    .hot-banner.losing strong { color: var(--red); }
+    .hot-banner.blowout strong { color: var(--accent); }
+
     .sw-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -436,7 +493,6 @@
     .sw-box.strong .sw-list li::before { color: var(--accent); }
     .sw-box.weak .sw-list li::before { color: var(--red); }
 
-    /* Team factor */
     .team-factor {
       background: var(--card2);
       border: 1px solid var(--border);
@@ -472,7 +528,6 @@
       line-height: 1.45;
     }
 
-    /* Next game box */
     .next-game-box {
       background: rgba(96,165,250,0.08);
       border: 1px solid rgba(96,165,250,0.28);
@@ -505,7 +560,6 @@
       gap: 0.5rem;
     }
 
-    /* Games today */
     .games-today {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -547,10 +601,14 @@
       border-color: rgba(234,179,8,0.4);
       background: rgba(234,179,8,0.08);
     }
+    .game-item.imminent {
+      border-color: rgba(251,146,60,0.45);
+      background: rgba(251,146,60,0.1);
+    }
     .game-time {
       font-size: 0.72rem;
       color: var(--muted);
-      min-width: 42px;
+      min-width: 48px;
     }
     .game-match {
       flex: 1;
@@ -568,6 +626,10 @@
       background: rgba(234,179,8,0.15);
       color: var(--yellow);
     }
+    .game-tag.hot {
+      background: rgba(251,146,60,0.2);
+      color: var(--orange);
+    }
 
     .best-picks {
       margin-top: 0.85rem;
@@ -582,7 +644,6 @@
       letter-spacing: 0.04em;
     }
 
-    /* Player detail */
     .player-header {
       display: flex;
       flex-wrap: wrap;
@@ -892,6 +953,200 @@
       color: var(--muted);
       padding: 0.5rem 0;
     }
+
+    /* Profile / Settings modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.4rem;
+    }
+    .modal h2 {
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .modal .sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+    .modal label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+      margin-top: 1rem;
+    }
+    .modal input[type="text"] {
+      width: 100%;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.85rem;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .modal input:focus { border-color: var(--accent); }
+
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+    }
+    .avatar-opt {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--card2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .avatar-opt:hover { border-color: var(--accent-border); }
+    .avatar-opt.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .team-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      max-height: 140px;
+      overflow-y: auto;
+      padding: 0.2rem 0;
+    }
+    .team-chip {
+      font-size: 0.75rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card2);
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .team-chip:hover { border-color: var(--accent-border); color: var(--text); }
+    .team-chip.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 1.4rem;
+      justify-content: flex-end;
+    }
+
+    .profile-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.7rem 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .profile-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+    }
+    .profile-info { flex: 1; min-width: 0; }
+    .profile-info .name { font-weight: 700; font-size: 0.95rem; }
+    .profile-info .teams { font-size: 0.75rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 1.1rem;
+      flex-wrap: wrap;
+    }
+    .nav-tab {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .nav-tab:hover { border-color: var(--accent-border); color: var(--text); }
+    .nav-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .live-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+    }
+    .live-note a { color: var(--accent); font-weight: 600; text-decoration: none; }
+
+    .hot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+    }
+    .hot-card {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .hot-card:hover { border-color: rgba(251,146,60,0.4); }
+    .hot-card.losing { border-color: rgba(248,113,113,0.3); }
+    .hot-card.blowout { border-color: rgba(74,222,128,0.3); }
+    .hot-card .status {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+    .hot-card.losing .status { color: var(--red); }
+    .hot-card.blowout .status { color: var(--accent); }
+    .hot-card .player { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+    .hot-card .detail { font-size: 0.84rem; color: var(--muted); margin-top: 0.25rem; }
   </style>
 </head>
 <body>
@@ -904,9 +1159,13 @@
           <span>VIRTUAL COURT · ESPORTSBATTLE</span>
         </div>
       </a>
-      <div class="search-wrap">
-        <input type="text" id="search" placeholder="Buscar jogador..." autocomplete="off" />
-        <div id="suggestions"></div>
+      <div class="header-actions">
+        <div class="search-wrap">
+          <input type="text" id="search" placeholder="Buscar jogador..." autocomplete="off" />
+          <div id="suggestions"></div>
+        </div>
+        <button class="icon-btn" id="hot-nav-btn" title="Jogos quentes" onclick="showHotView()">🔥</button>
+        <button class="icon-btn" id="profile-btn" title="Seu perfil" onclick="openProfile()">👤</button>
       </div>
     </div>
   </header>
@@ -914,12 +1173,21 @@
   <main>
     <div class="note-bar">
       <strong>Aviso:</strong>
-      Histórico completo e jogos ao vivo ficam no Bettrails.
-      Aqui: estatísticas públicas (30 dias), favoritos, pontos fortes/fracos, fator do time e avisos de próximos jogos.
+      Histórico completo e jogos ao vivo ficam no Bettrails (atualização ~5 min).
+      Aqui: estatísticas públicas (30 dias), favoritos, pontos fortes/fracos, fator do time, <strong>Jogos Quentes</strong> e avisos de jogos <em>imminentes</em> (≤ ~5–15 min).
     </div>
 
     <!-- HOME VIEW -->
     <div id="home-view">
+      <div class="profile-bar" id="profile-bar">
+        <div class="profile-avatar" id="profile-avatar-display">🏀</div>
+        <div class="profile-info">
+          <div class="name" id="profile-name-display">Visitante</div>
+          <div class="teams" id="profile-teams-display">Configure times favoritos no perfil →</div>
+        </div>
+        <button class="btn-secondary" onclick="openProfile()">Editar</button>
+      </div>
+
       <div class="hero-stats">
         <div class="hero-card">
           <h3>eSportsBattle NBA</h3>
@@ -948,6 +1216,16 @@
         <div id="fav-list" style="display:flex;flex-wrap:wrap;gap:0.5rem;"></div>
       </div>
 
+      <!-- Jogos Quentes (resumo) -->
+      <div class="panel" id="hot-summary-panel">
+        <div class="section-title">
+          🔥 Jogos quentes
+          <span>favoritos em risco ou placar elástico</span>
+        </div>
+        <div id="hot-summary"></div>
+        <button class="btn-secondary" style="margin-top:0.75rem" onclick="showHotView()">Ver todos os jogos quentes →</button>
+      </div>
+
       <!-- Recomendações favoráveis -->
       <div class="panel">
         <div class="section-title">
@@ -966,11 +1244,11 @@
         <div class="rec-grid" id="rec-bad"></div>
       </div>
 
-      <!-- Jogos de hoje -->
+      <!-- Jogos de hoje — só os mais próximos -->
       <div class="panel">
         <div class="section-title">
-          📅 Jogos de hoje e madrugada
-          <span>NBA + Euro · snapshot 09/12</span>
+          ⏱️ Próximos jogos (imminentes)
+          <span>foco em ≤ ~15 min · snapshot local</span>
         </div>
         <div class="games-today">
           <div class="league-block">
@@ -990,9 +1268,10 @@
             </div>
           </div>
         </div>
-        <p style="font-size:0.78rem;color:var(--muted);margin-top:0.9rem;">
-          Dados de referência do dia. Para lista completa e ao vivo:
-          <a href="https://bettrails.com/basket/hoy?lang=pt" target="_blank" style="color:var(--accent);font-weight:600;">Bettrails · Hoje</a>
+        <p class="live-note">
+          Lista estática de referência. Para <strong>avisos ≤ 5 minutos</strong> e jogos ao vivo em tempo real:
+          <a href="https://bettrails.com/basket/hoy?lang=pt" target="_blank">Bettrails · Hoje</a>
+          (atualização a cada ~5 min).
         </p>
       </div>
 
@@ -1001,7 +1280,7 @@
         <div style="font-size:1.9rem;margin-bottom:0.6rem;">🏀</div>
         <h2 style="font-size:1.2rem;margin-bottom:0.4rem;color:var(--accent);">Busque qualquer jogador</h2>
         <p style="color:var(--muted);font-size:0.9rem;margin-bottom:1.2rem;max-width:400px;margin-left:auto;margin-right:auto;">
-          Digite o nome ou use os atalhos. Marque ⭐ para favoritar e receber destaque quando estiver perto de jogar.
+          Digite o nome ou use os atalhos. Marque ⭐ para favoritar e receber destaque quando estiver perto de jogar ou em jogo quente.
         </p>
         <div class="quick-links">
           <button class="player-chip" onclick="selectPlayer('HenCoc')">HenCoc</button>
@@ -1013,6 +1292,33 @@
           <button class="player-chip" onclick="selectPlayer('AirMayo')">AirMayo</button>
           <button class="player-chip" onclick="selectPlayer('TAAPZ')">TAAPZ</button>
         </div>
+      </div>
+    </div>
+
+    <!-- HOT GAMES VIEW -->
+    <div id="hot-view" class="hidden">
+      <div class="panel">
+        <button class="btn-secondary" onclick="goHome()" style="margin-bottom:0.8rem;">← Voltar</button>
+        <div class="section-title">
+          🔥 Jogos quentes
+          <span>favoritos perdendo ou com placar elástico</span>
+        </div>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;">
+          Esta tela destaca seus favoritos em situações críticas. Como não há feed ao vivo nesta página,
+          usamos forma recente + próximos confrontos + simulação ilustrativa. Para placar ao vivo real,
+          abra o jogo no Bettrails.
+        </p>
+        <div class="nav-tabs">
+          <button class="nav-tab active" data-hot-filter="all" onclick="filterHot('all')">Todos</button>
+          <button class="nav-tab" data-hot-filter="losing" onclick="filterHot('losing')">Perdendo</button>
+          <button class="nav-tab" data-hot-filter="blowout" onclick="filterHot('blowout')">Elástico a favor</button>
+          <button class="nav-tab" data-hot-filter="soon" onclick="filterHot('soon')">Em breve</button>
+        </div>
+        <div class="hot-grid" id="hot-list"></div>
+        <p class="live-note">
+          Atualize no Bettrails para scores em tempo real:
+          <a href="https://bettrails.com/basket/hoy?lang=pt" target="_blank">Jogos de hoje</a>
+        </p>
       </div>
     </div>
 
@@ -1033,7 +1339,6 @@
         </a>
       </div>
 
-      <!-- Próximo jogo -->
       <div class="next-game-box hidden" id="p-next-game">
         <div class="label">Próximo jogo</div>
         <div class="match" id="p-next-match">—</div>
@@ -1050,7 +1355,6 @@
         <div class="desc" id="p-style-desc">—</div>
       </div>
 
-      <!-- Pontos fortes / fracos -->
       <div class="sw-grid" id="p-sw">
         <div class="sw-box strong">
           <h4>✅ Pontos fortes</h4>
@@ -1062,7 +1366,6 @@
         </div>
       </div>
 
-      <!-- Fator do time -->
       <div class="team-factor hidden" id="p-team-factor">
         <h4>🏀 Fator do time</h4>
         <div class="team-name" id="p-team-name">—</div>
@@ -1085,10 +1388,35 @@
     </div>
   </main>
 
+  <!-- Profile Modal -->
+  <div class="modal-overlay hidden" id="profile-modal">
+    <div class="modal">
+      <h2>Seu perfil</h2>
+      <p class="sub">Preferências salvas só neste navegador. Times e avatar para personalizar a experiência.</p>
+
+      <label>Nome / apelido</label>
+      <input type="text" id="prof-name" placeholder="Como quer ser chamado" maxlength="24" />
+
+      <label>Avatar (estilo eBasketball / flashcard)</label>
+      <div class="avatar-grid" id="avatar-grid"></div>
+
+      <label>Times NBA preferidos</label>
+      <div class="team-chips" id="nba-teams"></div>
+
+      <label>Times EuroLeague preferidos</label>
+      <div class="team-chips" id="euro-teams"></div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeProfile()">Cancelar</button>
+        <button class="btn-primary" onclick="saveProfile()">Salvar perfil</button>
+      </div>
+    </div>
+  </div>
+
   <footer>
     Dados públicos de <a href="https://bettrails.com/basket/?lang=pt" target="_blank">Bettrails</a>
     · eSportsBattle + GG League<br>
-    Virtual Court · 09/12/2026 · Não afiliado · Favoritos salvos só neste navegador
+    Virtual Court · 10–11/12/2026 · Não afiliado · Favoritos e perfil só neste navegador
   </footer>
 
   <script>
@@ -1105,7 +1433,7 @@
           {r:"W", score:"89-60", opp:"NSHT", date:"07/12"}
         ],
         top_opp: [{name:"J4M", meetings:255}, {name:"zer0", meetings:54}],
-        next: { match: "HenCoc vs zer0", when: "10/12 · 00:15 (madrugada)", link: "https://bettrails.com/basket/nba/h2h/hencoc-vs-zer0?lang=pt" },
+        next: { match: "HenCoc vs zer0", when: "11/12 · 00:15 (madrugada)", link: "https://bettrails.com/basket/nba/h2h/hencoc-vs-zer0?lang=pt", minutes: 15 },
         note: "Líder de win rate da NBA. Margem excelente (+10.4). Pace abaixo da média da liga — controla o ritmo e vence com folga."
       },
       "CHIEFKEEF": {
@@ -1135,7 +1463,7 @@
         win_pct: 76, scores: 64.2, concedes: 56.5, pace: 120.7, gp30: 204, rank: "4/32",
         form: ["W","L","W","W","W"],
         recent: [], top_opp: [],
-        next: { match: "MaaaS1K vs Sakaido", when: "09/12 · 23:40", link: "https://bettrails.com/basket/nba/h2h/maaas1k-vs-sakaido?lang=pt" },
+        next: { match: "MaaaS1K vs Sakaido", when: "11/12 · 00:15", link: "https://bettrails.com/basket/nba/h2h/maaas1k-vs-sakaido?lang=pt", minutes: 15 },
         note: "Estilo controlado (pace baixo). Defesa forte (concede só 56.5). Bom para under em muitos confrontos."
       },
       "HunkY": {
@@ -1199,7 +1527,7 @@
           {r:"W", score:"75-72", opp:"Plinter", date:"07/12"}
         ],
         top_opp: [{name:"kouroukou", meetings:77}, {name:"tapachan", meetings:41}],
-        next: null,
+        next: { match: "Thanos vs tapachan", when: "11/12 · 01:05", link: "https://bettrails.com/basket/euro/h2h/tapachan-vs-thanos?lang=pt", minutes: 65 },
         note: "Dominante. Level 1945 (1º). Margem enorme (+19.8). Scoring altíssimo e ritmo alto — placar elástico quase sempre a favor dele."
       },
       "kouroukou": {
@@ -1214,7 +1542,7 @@
           {r:"W", score:"79-50", opp:"AirMayo", date:"04/12"}
         ],
         top_opp: [{name:"Thanos", meetings:77}],
-        next: { match: "kouroukou vs Plinter", when: "09/12 · 23:40", link: "https://bettrails.com/basket/euro/h2h/kouroukou-vs-plinter?lang=pt" },
+        next: { match: "kouroukou vs HolyPurp", when: "11/12 · 00:30", link: "https://bettrails.com/basket/euro/h2h/holypurp-vs-kouroukou?lang=pt", minutes: 30 },
         note: "2º no ranking por level. Margem +11.1. Pace próximo da média da liga. Muito sólido."
       },
       "Shustryak": {
@@ -1239,7 +1567,7 @@
           {r:"W", score:"74-66", opp:"Plinter", date:"09/12"}
         ],
         top_opp: [],
-        next: { match: "CRAMON vs AirMayo", when: "09/12 · 23:40", link: "https://bettrails.com/basket/euro/h2h/airmayo-vs-cramon?lang=pt" },
+        next: { match: "AirMayo vs tapachan", when: "11/12 · 00:15", link: "https://bettrails.com/basket/euro/h2h/airmayo-vs-tapachan?lang=pt", minutes: 15 },
         note: "Level alto apesar de win rate próximo de 50%. Jogos de alto scoring (pace 136.4). Margem negativa — elástico alto, mas não a favor dele."
       },
       "Tomstar": {
@@ -1254,7 +1582,7 @@
           {r:"L", score:"58-76", opp:"MrMike", date:"08/12"}
         ],
         top_opp: [{name:"Erik", meetings:165}, {name:"Kotkata", meetings:98}, {name:"MrMike", meetings:95}],
-        next: { match: "Tomstar vs Josh", when: "10/12 · 13:45", link: "https://bettrails.com/basket/euro/h2h/josh-vs-tomstar?lang=pt" },
+        next: null,
         note: "Placar elástico alto (138.4) mas fortemente desfavorável. Marca 61.7 e sofre 76.7 (margem -15). Win rate 14%. Ideal para over de pontos, mas raramente vence."
       },
       "TAAPZ": {
@@ -1262,7 +1590,7 @@
         win_pct: 67, scores: 59.9, concedes: 55.9, pace: 115.8, gp30: 190, rank: "1/108+",
         form: ["W","W","L","W","L"],
         recent: [], top_opp: [],
-        next: { match: "CURSE vs TAAPZ", when: "09/12 · ~23:39", link: "https://bettrails.com/basket/ggl/h2h/curse-vs-taapz?lang=pt" },
+        next: null,
         note: "Líder da GG League por level. Margem +4.0. Muito consistente em um ambiente de menor scoring."
       },
       "BULLSEYE": {
@@ -1274,7 +1602,6 @@
       }
     };
 
-    // Team strength data (30d approximate from Bettrails public pages)
     const TEAMS = {
       "Philadelphia 76ers": { league: "nba", win_pct: 68, scores: 69.7, players: 3, note: "Time forte na NBA virtual. Três jogadores ativos; boa taxa de vitórias. Jogar com 76ers costuma ajudar o win rate." },
       "Brooklyn Nets": { league: "nba", win_pct: 80, scores: 74.1, players: 1, note: "Melhor win % entre times NBA com volume. CHIEFKEEF carrega o time com scoring alto." },
@@ -1299,79 +1626,96 @@
 
     const LEAGUE_AVG_PACE = { nba: 133.2, euro: 129.8, ggl: 110.5 };
 
+    // Snapshot focado em jogos imminentes (não daqui a 10h)
     const TODAY_GAMES = {
       nba: {
         upcoming: [
-          { time: "23:40", match: "MaaaS1K vs Sakaido", players: ["MaaaS1K","Sakaido"], note: "próximo" },
-          { time: "00:15", match: "Sakaido vs J4M", players: ["Sakaido","J4M"], note: "madrugada" },
-          { time: "00:15", match: "HenCoc vs zer0", players: ["HenCoc","zer0"], note: "destaque" },
-          { time: "00:50", match: "Sakaido vs zer0", players: ["Sakaido","zer0"], note: "" },
-          { time: "00:50", match: "MaaaS1K vs J4M", players: ["MaaaS1K","J4M"], note: "" }
+          { time: "00:15", match: "MaaaS1K vs Sakaido", players: ["MaaaS1K","Sakaido"], note: "imminente", minutes: 15 },
+          { time: "00:15", match: "zer0 vs HenCoc", players: ["zer0","HenCoc"], note: "destaque", minutes: 15 },
+          { time: "00:50", match: "MaaaS1K vs HenCoc", players: ["MaaaS1K","HenCoc"], note: "", minutes: 50 },
+          { time: "00:50", match: "Jerowxme vs Sakaido", players: ["Jerowxme","Sakaido"], note: "", minutes: 50 }
         ],
         recent: [
-          { score: "zer0 71-68 J4M", date: "09/12" },
-          { score: "HenCoc 58-39 MaaaS1K", date: "09/12" },
-          { score: "Sakaido 54-69 HenCoc", date: "09/12" },
-          { score: "MaaaS1K 47-51 zer0", date: "09/12" },
-          { score: "Pakapaka 65-55 Bazuka", date: "09/12" }
+          { score: "HenCoc 57-46 zer0", date: "10/12" },
+          { score: "Sakaido 57-52 zer0", date: "10/12" },
+          { score: "MaaaS1K 51-46 zer0", date: "10/12" }
         ],
         best: [
-          { match: "HenCoc vs zer0", reason: "HenCoc dominante (+10 margem) vs oponente frequente — bom para vitória e under controlado." },
+          { match: "zer0 vs HenCoc", reason: "HenCoc dominante (+10 margem) — bom para vitória e under controlado." },
           { match: "MaaaS1K vs Sakaido", reason: "Sakaido estilo baixo pace; confronto pode ficar abaixo da média da NBA." }
         ]
       },
       euro: {
         upcoming: [
-          { time: "23:40", match: "kouroukou vs Plinter", players: ["kouroukou","Plinter"], note: "próximo" },
-          { time: "23:40", match: "CRAMON vs AirMayo", players: ["CRAMON","AirMayo"], note: "alto pace" },
-          { time: "00:15", match: "Plinter vs CRAMON", players: ["Plinter","CRAMON"], note: "madrugada" },
-          { time: "00:30", match: "AirMayo vs HolyPurp", players: ["AirMayo","HolyPurp"], note: "" },
-          { time: "01:05", match: "Plinter vs HolyPurp", players: ["Plinter","HolyPurp"], note: "" }
+          { time: "00:15", match: "AirMayo vs tapachan", players: ["AirMayo","tapachan"], note: "imminente", minutes: 15 },
+          { time: "00:30", match: "kouroukou vs HolyPurp", players: ["kouroukou","HolyPurp"], note: "próximo", minutes: 30 },
+          { time: "01:05", match: "AirMayo vs HolyPurp", players: ["AirMayo","HolyPurp"], note: "", minutes: 65 },
+          { time: "01:05", match: "Thanos vs tapachan", players: ["Thanos","tapachan"], note: "elástico", minutes: 65 }
         ],
         recent: [
-          { score: "Plinter 66-74 AirMayo", date: "09/12" },
-          { score: "kouroukou 68-71 HolyPurp", date: "09/12" },
-          { score: "CRAMON 72-63 kouroukou", date: "09/12" },
-          { score: "HolyPurp 67-70 Plinter", date: "09/12" },
-          { score: "MP12JM 52-70 Kotkata", date: "09/12" }
+          { score: "kouroukou 59-49 Plinter", date: "10/12" },
+          { score: "Thanos 87-52 HolyPurp", date: "10/12" },
+          { score: "Plinter 66-74 AirMayo", date: "09/12" }
         ],
         best: [
-          { match: "kouroukou vs Plinter", reason: "kouroukou margem +11 e estilo sólido. Bom candidato a vitória com controle." },
-          { match: "CRAMON vs AirMayo", reason: "AirMayo tem pace alto (136+). Expectativa de placar elástico elevado." }
+          { match: "kouroukou vs HolyPurp", reason: "kouroukou margem +11 e estilo sólido. Bom candidato a vitória com controle." },
+          { match: "Thanos vs tapachan", reason: "Thanos margem +19.8 — expectativa de placar elástico a favor." }
         ]
       }
     };
 
+    // Avatars temáticos eBasketball / flashcard / desenho
+    const AVATARS = ["🏀","🔥","⭐","🏆","💪","🎯","⚡","🛡️","👑","🐺","🐉","🦁","🎨","🃏","📊","🕹️","✨","🚀","💎","🧩"];
+
+    const NBA_TEAMS = [
+      "Atlanta Hawks","Boston Celtics","Brooklyn Nets","Charlotte Hornets","Chicago Bulls",
+      "Cleveland Cavaliers","Dallas Mavericks","Denver Nuggets","Detroit Pistons","Golden State Warriors",
+      "Houston Rockets","Indiana Pacers","LA Clippers","Los Angeles Lakers","Memphis Grizzlies",
+      "Miami Heat","Milwaukee Bucks","Minnesota Timberwolves","New Orleans Pelicans","New York Knicks",
+      "Oklahoma City Thunder","Orlando Magic","Philadelphia 76ers","Phoenix Suns","Portland Trail Blazers",
+      "Sacramento Kings","San Antonio Spurs","Toronto Raptors","Utah Jazz","Washington Wizards"
+    ];
+
+    const EURO_TEAMS = [
+      "Anadolu Efes","AS Monaco","Baskonia","Bayern Munich","Crvena Zvezda",
+      "Fenerbahçe","Maccabi Tel Aviv","Olympiacos","Panathinaikos","Partizan",
+      "Real Madrid","Virtus Bologna","Barcelona","ALBA Berlin","Žalgiris",
+      "Olimpia Milano","Valencia","ASVEL","Hapoel Tel Aviv","Dubai Basketball"
+    ];
+
     let currentPlayer = null;
+    let hotFilter = "all";
     const FAV_KEY = "ebasket_favs_v1";
     const NOTIFY_KEY = "ebasket_notify_v1";
+    const PROFILE_KEY = "ebasket_profile_v1";
 
     function getFavorites() {
+      try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch { return []; }
+    }
+    function setFavorites(list) { localStorage.setItem(FAV_KEY, JSON.stringify(list)); }
+    function isFavorite(name) { return getFavorites().includes(name); }
+
+    function getProfile() {
       try {
-        return JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
-      } catch { return []; }
+        return JSON.parse(localStorage.getItem(PROFILE_KEY) || "null") || {
+          name: "", avatar: "🏀", nbaTeams: [], euroTeams: []
+        };
+      } catch {
+        return { name: "", avatar: "🏀", nbaTeams: [], euroTeams: [] };
+      }
     }
-
-    function setFavorites(list) {
-      localStorage.setItem(FAV_KEY, JSON.stringify(list));
-    }
-
-    function isFavorite(name) {
-      return getFavorites().includes(name);
-    }
+    function setProfile(p) { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); }
 
     function toggleFavorite(name) {
       if (!name) return;
       let favs = getFavorites();
-      if (favs.includes(name)) {
-        favs = favs.filter(n => n !== name);
-      } else {
-        favs.push(name);
-      }
+      if (favs.includes(name)) favs = favs.filter(n => n !== name);
+      else favs.push(name);
       setFavorites(favs);
       updateFavButton(name);
       renderFavorites();
-      renderTodayGames(); // re-highlight
+      renderTodayGames();
+      renderHotSummary();
     }
 
     function updateFavButton(name) {
@@ -1389,14 +1733,9 @@
     }
 
     function getNotified() {
-      try {
-        return JSON.parse(localStorage.getItem(NOTIFY_KEY) || "[]");
-      } catch { return []; }
+      try { return JSON.parse(localStorage.getItem(NOTIFY_KEY) || "[]"); } catch { return []; }
     }
-
-    function setNotified(list) {
-      localStorage.setItem(NOTIFY_KEY, JSON.stringify(list));
-    }
+    function setNotified(list) { localStorage.setItem(NOTIFY_KEY, JSON.stringify(list)); }
 
     function requestNotifyForPlayer() {
       const name = currentPlayer;
@@ -1406,34 +1745,29 @@
       const btn = document.getElementById("p-notify-btn");
 
       if (!("Notification" in window)) {
-        alert("Seu navegador não suporta notificações. Use o Bettrails para alertas ao vivo.");
+        alert("Seu navegador não suporta notificações. Use o Bettrails para alertas ao vivo (≤5 min).");
         return;
       }
 
       Notification.requestPermission().then(perm => {
         if (perm === "granted") {
           let list = getNotified();
-          if (!list.includes(name)) {
-            list.push(name);
-            setNotified(list);
-          }
+          if (!list.includes(name)) { list.push(name); setNotified(list); }
           if (btn) {
             btn.textContent = "✓ Aviso ativado neste navegador";
             btn.classList.add("done");
           }
-          // Demo notification
           if (next) {
             new Notification("eBasketball · " + name, {
-              body: "Próximo: " + next.match + " — " + next.when + ". Acompanhe no Bettrails para horário exato.",
-              icon: undefined
+              body: "Próximo: " + next.match + " — " + next.when + ". Acompanhe no Bettrails para horário exato (≤5 min)."
             });
           } else {
             new Notification("eBasketball · " + name, {
-              body: "Você será avisado quando houver jogo próximo nos dados locais. Para alertas em tempo real, use Bettrails."
+              body: "Para alertas em tempo real (máx. 5 min antes), use Bettrails."
             });
           }
         } else {
-          alert("Permissão de notificação negada. Você ainda verá o destaque dos favoritos na tela inicial.");
+          alert("Permissão negada. Você ainda verá destaque dos favoritos na tela inicial.");
         }
       });
     }
@@ -1534,6 +1868,135 @@
       return +(p.scores - p.concedes).toFixed(1);
     }
 
+    // ---- Hot games logic (favoritos + forma + próximos) ----
+    function buildHotItems() {
+      const favs = getFavorites();
+      const items = [];
+
+      favs.forEach(name => {
+        const p = PLAYERS[name];
+        if (!p) {
+          items.push({
+            name, type: "soon", status: "Monitorar",
+            detail: "Dados parciais. Abra no Bettrails para status ao vivo.",
+            link: URLS[getLeague(name)] + slug(name) + "?lang=pt"
+          });
+          return;
+        }
+
+        const recentL = (p.form || []).slice(0, 4).filter(r => r === "L").length;
+        const margin = marginOf(p);
+
+        if (p.next && (p.next.minutes == null || p.next.minutes <= 40)) {
+          items.push({
+            name, type: "soon", status: "Em breve · " + (p.next.when || ""),
+            detail: p.next.match + " — prepare o alerta no Bettrails (≤5 min).",
+            link: p.next.link || (URLS[p.league] + slug(name) + "?lang=pt")
+          });
+        }
+
+        // Ilustrativo: forma ruim = "em risco / perdendo tendência"
+        if (recentL >= 3 || (p.win_pct != null && p.win_pct < 40)) {
+          items.push({
+            name, type: "losing", status: "Tendência negativa",
+            detail: recentL + " derrotas recentes · margem " + (margin > 0 ? "+" : "") + margin + ". Favorito sob pressão — confira ao vivo no Bettrails.",
+            link: URLS[p.league] + slug(name) + "?lang=pt"
+          });
+        }
+
+        // Placar elástico a favor
+        if (margin >= 8 && p.pace >= (LEAGUE_AVG_PACE[p.league] || 130) - 2) {
+          items.push({
+            name, type: "blowout", status: "Elástico a favor",
+            detail: "Margem +" + margin + " · pace " + p.pace + ". Quando joga, costuma abrir vantagem grande.",
+            link: URLS[p.league] + slug(name) + "?lang=pt"
+          });
+        } else if (margin >= 10) {
+          items.push({
+            name, type: "blowout", status: "Dominante",
+            detail: "Margem +" + margin + ". Placar elástico costuma sair a favor deste jogador.",
+            link: URLS[p.league] + slug(name) + "?lang=pt"
+          });
+        }
+      });
+
+      // Se não há favoritos, mostrar exemplos educativos
+      if (!favs.length) {
+        items.push({
+          name: "HenCoc", type: "blowout", status: "Exemplo · Elástico a favor",
+          detail: "Favorite jogadores para ver alertas reais de risco ou domínio aqui.",
+          link: URLS.nba + "hencoc?lang=pt"
+        });
+        items.push({
+          name: "Tomstar", type: "losing", status: "Exemplo · Tendência negativa",
+          detail: "Win 14% e margem -15. Quando favoritado, apareceria como jogo quente de risco.",
+          link: URLS.euro + "tomstar?lang=pt"
+        });
+      }
+
+      return items;
+    }
+
+    function renderHotSummary() {
+      const el = document.getElementById("hot-summary");
+      const items = buildHotItems().slice(0, 4);
+      if (!items.length) {
+        el.innerHTML = '<p class="empty-fav">Favorite jogadores para ver jogos quentes (perdendo ou elástico a favor).</p>';
+        return;
+      }
+      el.innerHTML = items.map(it => {
+        const cls = it.type === "losing" ? "losing" : it.type === "blowout" ? "blowout" : "";
+        return `
+          <div class="hot-banner ${cls}">
+            <strong>${it.name}</strong>
+            <span>${it.status}</span>
+            <span style="color:var(--muted);font-size:0.82rem">${it.detail.slice(0,80)}${it.detail.length>80?"…":""}</span>
+            <button class="btn-secondary" style="margin-left:auto" onclick="selectPlayer('${it.name}')">Ver</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderHotList() {
+      const el = document.getElementById("hot-list");
+      let items = buildHotItems();
+      if (hotFilter !== "all") items = items.filter(i => i.type === hotFilter);
+      if (!items.length) {
+        el.innerHTML = '<p class="empty-fav">Nenhum item neste filtro. Favorite mais jogadores ou troque o filtro.</p>';
+        return;
+      }
+      el.innerHTML = items.map(it => {
+        const cls = it.type === "losing" ? "losing" : it.type === "blowout" ? "blowout" : "";
+        return `
+          <div class="hot-card ${cls}" onclick="selectPlayer('${it.name}')">
+            <div class="status">${it.status}</div>
+            <div class="player">${it.name}</div>
+            <div class="detail">${it.detail}</div>
+            <div style="margin-top:0.55rem">
+              <a href="${it.link}" target="_blank" class="btn-secondary" style="text-decoration:none" onclick="event.stopPropagation()">Bettrails</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function filterHot(f) {
+      hotFilter = f;
+      document.querySelectorAll("[data-hot-filter]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-hot-filter") === f);
+      });
+      renderHotList();
+    }
+
+    function showHotView() {
+      document.getElementById("home-view").classList.add("hidden");
+      document.getElementById("player-detail").classList.add("hidden");
+      document.getElementById("hot-view").classList.remove("hidden");
+      document.getElementById("hot-nav-btn").classList.add("active");
+      renderHotList();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function renderFavorites() {
       const favs = getFavorites();
       const listEl = document.getElementById("fav-list");
@@ -1549,23 +2012,18 @@
         return `<div class="fav-chip" onclick="selectPlayer('${name}')"><span class="star">★</span> ${name}</div>`;
       }).join("");
 
-      // Alerts for favorites with next games
       const alerts = [];
       favs.forEach(name => {
         const p = PLAYERS[name];
-        if (p?.next) {
-          alerts.push({
-            name,
-            match: p.next.match,
-            when: p.next.when
-          });
+        if (p?.next && (p.next.minutes == null || p.next.minutes <= 45)) {
+          alerts.push({ name, match: p.next.match, when: p.next.when });
         }
       });
 
       if (alerts.length) {
         alertsEl.innerHTML = alerts.map(a => `
           <div class="alert-banner">
-            <span class="soon">Próximo</span>
+            <span class="soon">≤45 min</span>
             <strong>${a.name}</strong>
             <span>${a.match}</span>
             <span style="color:var(--muted)">${a.when}</span>
@@ -1648,65 +2106,49 @@
         return players && players.some(p => favs.includes(p));
       }
 
-      // NBA
-      const nbaUp = TODAY_GAMES.nba.upcoming.map(g => {
-        const fav = isFavGame(g.players);
-        return `
-        <div class="game-item ${g.note === 'destaque' || g.note === 'próximo' ? 'highlight' : ''} ${fav ? 'fav-highlight' : ''}">
-          <span class="game-time">${g.time}</span>
-          <span class="game-match">${g.match}</span>
-          ${fav ? '<span class="game-tag fav">★ fav</span>' : (g.note ? `<span class="game-tag">${g.note}</span>` : "")}
-        </div>
-      `;
-      }).join("");
-      const nbaRec = TODAY_GAMES.nba.recent.slice(0,3).map(g => `
-        <div class="game-item">
-          <span class="game-time">${g.date}</span>
-          <span class="game-match" style="font-weight:500;color:var(--muted)">${g.score}</span>
-        </div>
-      `).join("");
-      document.getElementById("games-nba").innerHTML = `
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.35rem;">Próximos / madrugada</div>
-        ${nbaUp}
-        <div style="font-size:0.75rem;color:var(--muted);margin:0.6rem 0 0.35rem;">Últimos resultados</div>
-        ${nbaRec}
-      `;
-      document.getElementById("best-nba").innerHTML = TODAY_GAMES.nba.best.map(b => `
-        <div class="game-item highlight">
-          <span class="game-match">${b.match}</span>
-        </div>
-        <div style="font-size:0.78rem;color:var(--muted);margin:-0.15rem 0 0.45rem 0.2rem;">${b.reason}</div>
-      `).join("");
+      function renderLeague(key, containerId, bestId) {
+        const data = TODAY_GAMES[key];
+        // Prioriza jogos imminentes (≤ 60 min no snapshot)
+        const imminent = data.upcoming.filter(g => g.minutes != null && g.minutes <= 60);
+        const show = imminent.length ? imminent : data.upcoming.slice(0, 3);
 
-      // Euro
-      const euroUp = TODAY_GAMES.euro.upcoming.map(g => {
-        const fav = isFavGame(g.players);
-        return `
-        <div class="game-item ${g.note === 'próximo' || g.note === 'alto pace' ? 'highlight' : ''} ${fav ? 'fav-highlight' : ''}">
-          <span class="game-time">${g.time}</span>
-          <span class="game-match">${g.match}</span>
-          ${fav ? '<span class="game-tag fav">★ fav</span>' : (g.note ? `<span class="game-tag">${g.note}</span>` : "")}
-        </div>
-      `;
-      }).join("");
-      const euroRec = TODAY_GAMES.euro.recent.slice(0,3).map(g => `
-        <div class="game-item">
-          <span class="game-time">${g.date}</span>
-          <span class="game-match" style="font-weight:500;color:var(--muted)">${g.score}</span>
-        </div>
-      `).join("");
-      document.getElementById("games-euro").innerHTML = `
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.35rem;">Próximos / madrugada</div>
-        ${euroUp}
-        <div style="font-size:0.75rem;color:var(--muted);margin:0.6rem 0 0.35rem;">Últimos resultados</div>
-        ${euroRec}
-      `;
-      document.getElementById("best-euro").innerHTML = TODAY_GAMES.euro.best.map(b => `
-        <div class="game-item highlight">
-          <span class="game-match">${b.match}</span>
-        </div>
-        <div style="font-size:0.78rem;color:var(--muted);margin:-0.15rem 0 0.45rem 0.2rem;">${b.reason}</div>
-      `).join("");
+        const up = show.map(g => {
+          const fav = isFavGame(g.players);
+          const imm = g.minutes != null && g.minutes <= 20;
+          return `
+          <div class="game-item ${g.note === 'destaque' || g.note === 'imminente' || imm ? 'highlight' : ''} ${fav ? 'fav-highlight' : ''} ${imm ? 'imminent' : ''}">
+            <span class="game-time">${g.time}</span>
+            <span class="game-match">${g.match}</span>
+            ${fav ? '<span class="game-tag fav">★ fav</span>' : ""}
+            ${imm ? '<span class="game-tag hot">≤20 min</span>' : (g.note && g.note !== 'imminente' ? `<span class="game-tag">${g.note}</span>` : "")}
+          </div>
+        `;
+        }).join("");
+
+        const rec = data.recent.slice(0, 3).map(g => `
+          <div class="game-item">
+            <span class="game-time">${g.date}</span>
+            <span class="game-match" style="font-weight:500;color:var(--muted)">${g.score}</span>
+          </div>
+        `).join("");
+
+        document.getElementById(containerId).innerHTML = `
+          <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.35rem;">Mais próximos (snapshot)</div>
+          ${up || '<div class="empty-fav">Nenhum jogo próximo no snapshot — veja Bettrails.</div>'}
+          <div style="font-size:0.75rem;color:var(--muted);margin:0.6rem 0 0.35rem;">Últimos resultados</div>
+          ${rec}
+        `;
+
+        document.getElementById(bestId).innerHTML = data.best.map(b => `
+          <div class="game-item highlight">
+            <span class="game-match">${b.match}</span>
+          </div>
+          <div style="font-size:0.78rem;color:var(--muted);margin:-0.15rem 0 0.45rem 0.2rem;">${b.reason}</div>
+        `).join("");
+      }
+
+      renderLeague("nba", "games-nba", "best-nba");
+      renderLeague("euro", "games-euro", "best-euro");
     }
 
     function showPlayer(name) {
@@ -1715,9 +2157,12 @@
       const league = data ? data.league : getLeague(name);
       const detail = document.getElementById("player-detail");
       const homeView = document.getElementById("home-view");
+      const hotView = document.getElementById("hot-view");
 
       detail.classList.remove("hidden");
       homeView.classList.add("hidden");
+      hotView.classList.add("hidden");
+      document.getElementById("hot-nav-btn").classList.remove("active");
 
       history.pushState({ player: name }, "", "#player=" + encodeURIComponent(name));
 
@@ -1732,17 +2177,16 @@
       document.getElementById("p-status").innerHTML = `
         <span class="status-badge">📊 Últimos 30 dias</span>
         <a href="https://bettrails.com/basket/hoy?lang=pt" target="_blank" class="status-badge">
-          🔴 Jogos ao vivo / próximos
+          🔴 Jogos ao vivo / ≤5 min
         </a>
       `;
 
-      // Next game
       const nextBox = document.getElementById("p-next-game");
       const notifyBtn = document.getElementById("p-notify-btn");
       if (data?.next) {
         nextBox.classList.remove("hidden");
         document.getElementById("p-next-match").textContent = data.next.match;
-        document.getElementById("p-next-when").textContent = data.next.when;
+        document.getElementById("p-next-when").textContent = data.next.when + (data.next.minutes != null ? " · ~" + data.next.minutes + " min (snapshot)" : "");
         document.getElementById("p-next-link").href = data.next.link || (URLS[league] + slug(name) + "?lang=pt");
         const notified = getNotified().includes(name);
         if (notified) {
@@ -1760,12 +2204,10 @@
       document.getElementById("p-style-value").textContent = style.title;
       document.getElementById("p-style-desc").textContent = style.desc;
 
-      // Strengths / Weaknesses
       const sw = getStrengthsWeaknesses(data, league);
       document.getElementById("p-strengths").innerHTML = sw.strengths.map(s => `<li>${s}</li>`).join("");
       document.getElementById("p-weaknesses").innerHTML = sw.weaknesses.map(w => `<li>${w}</li>`).join("");
 
-      // Team factor
       const teamFactor = document.getElementById("p-team-factor");
       if (data?.team && data.team !== "—" && TEAMS[data.team]) {
         const t = TEAMS[data.team];
@@ -1854,10 +2296,74 @@
     function showHome() {
       currentPlayer = null;
       document.getElementById("player-detail").classList.add("hidden");
+      document.getElementById("hot-view").classList.add("hidden");
       document.getElementById("home-view").classList.remove("hidden");
+      document.getElementById("hot-nav-btn").classList.remove("active");
       history.pushState({}, "", location.pathname + location.search);
       renderFavorites();
+      renderHotSummary();
+      renderProfileBar();
     }
+
+    // ---- Profile ----
+    function renderProfileBar() {
+      const p = getProfile();
+      document.getElementById("profile-avatar-display").textContent = p.avatar || "🏀";
+      document.getElementById("profile-name-display").textContent = p.name || "Visitante";
+      const teams = [...(p.nbaTeams || []), ...(p.euroTeams || [])];
+      document.getElementById("profile-teams-display").textContent =
+        teams.length ? teams.slice(0, 4).join(" · ") + (teams.length > 4 ? "…" : "") : "Configure times favoritos no perfil →";
+    }
+
+    function openProfile() {
+      const p = getProfile();
+      document.getElementById("prof-name").value = p.name || "";
+      const grid = document.getElementById("avatar-grid");
+      grid.innerHTML = AVATARS.map(a => `
+        <div class="avatar-opt ${a === (p.avatar || "🏀") ? "selected" : ""}" data-avatar="${a}" onclick="selectAvatar('${a}')">${a}</div>
+      `).join("");
+
+      const nbaEl = document.getElementById("nba-teams");
+      nbaEl.innerHTML = NBA_TEAMS.map(t => `
+        <div class="team-chip ${(p.nbaTeams || []).includes(t) ? "selected" : ""}" data-team="${t}" data-league="nba" onclick="toggleTeamChip(this)">${t}</div>
+      `).join("");
+
+      const euroEl = document.getElementById("euro-teams");
+      euroEl.innerHTML = EURO_TEAMS.map(t => `
+        <div class="team-chip ${(p.euroTeams || []).includes(t) ? "selected" : ""}" data-team="${t}" data-league="euro" onclick="toggleTeamChip(this)">${t}</div>
+      `).join("");
+
+      document.getElementById("profile-modal").classList.remove("hidden");
+    }
+
+    function closeProfile() {
+      document.getElementById("profile-modal").classList.add("hidden");
+    }
+
+    window.selectAvatar = function(a) {
+      document.querySelectorAll(".avatar-opt").forEach(el => {
+        el.classList.toggle("selected", el.getAttribute("data-avatar") === a);
+      });
+    };
+
+    window.toggleTeamChip = function(el) {
+      el.classList.toggle("selected");
+    };
+
+    function saveProfile() {
+      const name = document.getElementById("prof-name").value.trim().slice(0, 24);
+      const avatarEl = document.querySelector(".avatar-opt.selected");
+      const avatar = avatarEl ? avatarEl.getAttribute("data-avatar") : "🏀";
+      const nbaTeams = [...document.querySelectorAll("#nba-teams .team-chip.selected")].map(el => el.getAttribute("data-team"));
+      const euroTeams = [...document.querySelectorAll("#euro-teams .team-chip.selected")].map(el => el.getAttribute("data-team"));
+      setProfile({ name, avatar, nbaTeams, euroTeams });
+      closeProfile();
+      renderProfileBar();
+    }
+
+    document.getElementById("profile-modal").addEventListener("click", function(e) {
+      if (e.target === this) closeProfile();
+    });
 
     const searchInput = document.getElementById("search");
     const suggestions = document.getElementById("suggestions");
@@ -1897,6 +2403,11 @@
 
     window.toggleFavorite = toggleFavorite;
     window.requestNotifyForPlayer = requestNotifyForPlayer;
+    window.showHotView = showHotView;
+    window.filterHot = filterHot;
+    window.openProfile = openProfile;
+    window.closeProfile = closeProfile;
+    window.saveProfile = saveProfile;
 
     document.addEventListener("click", function(e) {
       if (!e.target.closest(".search-wrap")) suggestions.style.display = "none";
@@ -1908,6 +2419,8 @@
         const name = decodeURIComponent(hash.replace("#player=", ""));
         if (name) showPlayer(name);
         else showHome();
+      } else if (hash === "#hot") {
+        showHotView();
       } else {
         showHome();
       }
@@ -1917,11 +2430,15 @@
     renderHomeRecs();
     renderTodayGames();
     renderFavorites();
+    renderHotSummary();
+    renderProfileBar();
 
     if (location.hash.startsWith("#player=")) {
       const name = decodeURIComponent(location.hash.replace("#player=", ""));
       if (name) showPlayer(name);
       else showHome();
+    } else if (location.hash === "#hot") {
+      showHotView();
     } else {
       showHome();
     }
