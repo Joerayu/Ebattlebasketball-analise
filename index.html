@@ -22,9 +22,7 @@
       --blue: #60a5fa;
       --orange: #fb923c;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg);
@@ -32,7 +30,6 @@
       line-height: 1.55;
       min-height: 100vh;
     }
-
     header {
       background: var(--bg2);
       border-bottom: 1px solid var(--border);
@@ -41,7 +38,6 @@
       top: 0;
       z-index: 100;
     }
-
     .header-inner {
       max-width: 1140px;
       margin: 0 auto;
@@ -51,7 +47,6 @@
       align-items: center;
       justify-content: space-between;
     }
-
     .logo {
       display: flex;
       align-items: center;
@@ -60,46 +55,18 @@
       text-decoration: none;
       color: inherit;
     }
-
     .logo-icon {
-      width: 36px;
-      height: 36px;
+      width: 36px; height: 36px;
       border: 1.5px solid var(--accent-border);
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       font-size: 1.1rem;
       background: var(--accent-soft);
     }
-
-    .logo h1 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.02em;
-    }
-    .logo span {
-      font-size: 0.65rem;
-      color: var(--muted);
-      display: block;
-      letter-spacing: 0.05em;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .search-wrap {
-      flex: 1;
-      min-width: 200px;
-      max-width: 360px;
-      position: relative;
-    }
-
+    .logo h1 { font-size: 1.1rem; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; }
+    .logo span { font-size: 0.65rem; color: var(--muted); display: block; letter-spacing: 0.05em; }
+    .header-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .search-wrap { flex: 1; min-width: 200px; max-width: 360px; position: relative; }
     .search-wrap input {
       width: 100%;
       background: var(--card);
@@ -111,26 +78,18 @@
       outline: none;
       transition: 0.2s;
     }
-    .search-wrap input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px var(--accent-soft);
-    }
+    .search-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
     .search-wrap input::placeholder { color: var(--muted); }
-
     .search-wrap::before {
       content: "⌕";
       position: absolute;
-      left: 0.9rem;
-      top: 50%;
+      left: 0.9rem; top: 50%;
       transform: translateY(-50%);
       color: var(--muted);
       font-size: 1.05rem;
     }
-
     #suggestions {
-      position: absolute;
-      top: 108%;
-      left: 0; right: 0;
+      position: absolute; top: 108%; left: 0; right: 0;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -150,1006 +109,562 @@
       color: var(--text);
       transition: 0.15s;
     }
-    #suggestions div:hover {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
+    #suggestions div:hover { background: var(--accent-soft); color: var(--accent); }
     #suggestions div:last-child { border-bottom: none; }
-
     .league-tag {
-      font-size: 0.6rem;
-      padding: 0.12rem 0.4rem;
-      border-radius: 4px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-size: 0.6rem; padding: 0.12rem 0.4rem; border-radius: 4px;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
     }
     .tag-nba { background: rgba(74,222,128,0.12); color: var(--accent); border: 1px solid var(--accent-border); }
     .tag-euro { background: rgba(96,165,250,0.12); color: var(--blue); border: 1px solid rgba(96,165,250,0.25); }
     .tag-ggl { background: rgba(234,179,8,0.12); color: var(--yellow); border: 1px solid rgba(234,179,8,0.25); }
-
     .icon-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 1.15rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: 0.2s;
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      width: 40px; height: 40px; border-radius: 10px; cursor: pointer; font-size: 1.15rem;
+      display: inline-flex; align-items: center; justify-content: center; transition: 0.2s;
     }
     .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
     .icon-btn.active { border-color: var(--yellow); color: var(--yellow); background: rgba(234,179,8,0.1); }
-
-    main {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 1.35rem 1.15rem 2.5rem;
-    }
-
+    main { max-width: 1140px; margin: 0 auto; padding: 1.35rem 1.15rem 2.5rem; }
     .note-bar {
-      background: rgba(234,179,8,0.07);
-      border: 1px solid rgba(234,179,8,0.2);
-      border-radius: 10px;
-      padding: 0.75rem 1rem;
-      font-size: 0.82rem;
-      color: #c9a84a;
-      margin-bottom: 1.35rem;
+      background: rgba(234,179,8,0.07); border: 1px solid rgba(234,179,8,0.2);
+      border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.82rem; color: #c9a84a; margin-bottom: 1.35rem;
     }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
-    }
-    .hero-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem 1.1rem;
-    }
-    .hero-card h3 {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--muted);
-      margin-bottom: 0.3rem;
-    }
-    .hero-card .val {
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-    .hero-card .sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 0.15rem;
-    }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.35rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .section-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.85rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-    .section-title span {
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .rec-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 0.85rem;
-    }
-
+    .hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem; }
+    .hero-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; }
+    .hero-card h3 { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-bottom: 0.3rem; }
+    .hero-card .val { font-size: 1.55rem; font-weight: 700; color: var(--accent); }
+    .hero-card .sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.35rem; margin-bottom: 1.25rem; }
+    .section-title { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .section-title span { font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+    .rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.85rem; }
     .rec-card {
-      background: var(--card2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem 1.1rem;
-      cursor: pointer;
-      transition: 0.18s;
-      position: relative;
+      background: var(--card2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1rem 1.1rem; cursor: pointer; transition: 0.18s; position: relative;
     }
-    .rec-card:hover {
-      border-color: var(--accent-border);
-      background: rgba(74,222,128,0.04);
-    }
-    .rec-card.negative:hover {
-      border-color: rgba(248,113,113,0.35);
-      background: rgba(248,113,113,0.04);
-    }
-
-    .rec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 0.55rem;
-      gap: 0.5rem;
-    }
-    .rec-name {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
+    .rec-card:hover { border-color: var(--accent-border); background: rgba(74,222,128,0.04); }
+    .rec-card.negative:hover { border-color: rgba(248,113,113,0.35); background: rgba(248,113,113,0.04); }
+    .rec-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.55rem; gap: 0.5rem; }
+    .rec-name { font-size: 1.1rem; font-weight: 700; color: var(--accent); }
     .rec-card.negative .rec-name { color: var(--red); }
-    .rec-badge {
-      font-size: 0.65rem;
-      font-weight: 700;
-      padding: 0.2rem 0.45rem;
-      border-radius: 5px;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .badge-good {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-    }
-    .badge-bad {
-      background: rgba(248,113,113,0.12);
-      color: var(--red);
-      border: 1px solid rgba(248,113,113,0.28);
-    }
-    .badge-hot {
-      background: rgba(251,146,60,0.15);
-      color: var(--orange);
-      border: 1px solid rgba(251,146,60,0.35);
-    }
-    .badge-blowout {
-      background: rgba(74,222,128,0.15);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-    }
-
-    .rec-meta {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-    }
-    .rec-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 0.55rem;
-      font-size: 0.82rem;
-    }
+    .rec-badge { font-size: 0.65rem; font-weight: 700; padding: 0.2rem 0.45rem; border-radius: 5px; text-transform: uppercase; white-space: nowrap; }
+    .badge-good { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .badge-bad { background: rgba(248,113,113,0.12); color: var(--red); border: 1px solid rgba(248,113,113,0.28); }
+    .rec-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; }
+    .rec-stats { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.55rem; font-size: 0.82rem; }
     .rec-stats strong { color: var(--text); }
-    .rec-reason {
-      font-size: 0.84rem;
-      color: var(--muted);
-      line-height: 1.45;
-      border-top: 1px solid var(--border);
-      padding-top: 0.55rem;
-      margin-top: 0.35rem;
-    }
-    .rec-form {
-      display: flex;
-      gap: 4px;
-      margin-top: 0.55rem;
-    }
-    .form-mini {
-      width: 22px; height: 22px;
-      border-radius: 4px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.65rem; font-weight: 700;
-    }
-    .form-mini.W {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-    }
-    .form-mini.L {
-      background: rgba(248,113,113,0.12);
-      color: var(--red);
-      border: 1px solid rgba(248,113,113,0.25);
-    }
-
+    .rec-reason { font-size: 0.84rem; color: var(--muted); line-height: 1.45; border-top: 1px solid var(--border); padding-top: 0.55rem; margin-top: 0.35rem; }
+    .rec-form { display: flex; gap: 4px; margin-top: 0.55rem; }
+    .form-mini { width: 22px; height: 22px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; }
+    .form-mini.W { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .form-mini.L { background: rgba(248,113,113,0.12); color: var(--red); border: 1px solid rgba(248,113,113,0.25); }
     .fav-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 1.15rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: 0.2s;
-      flex-shrink: 0;
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      width: 38px; height: 38px; border-radius: 8px; cursor: pointer; font-size: 1.15rem;
+      display: inline-flex; align-items: center; justify-content: center; transition: 0.2s; flex-shrink: 0;
     }
     .fav-btn:hover { border-color: var(--yellow); color: var(--yellow); }
-    .fav-btn.active {
-      background: rgba(234,179,8,0.12);
-      border-color: rgba(234,179,8,0.4);
-      color: var(--yellow);
-    }
-
+    .fav-btn.active { background: rgba(234,179,8,0.12); border-color: rgba(234,179,8,0.4); color: var(--yellow); }
     .fav-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--card2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.45rem 0.75rem;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: 0.15s;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--card2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.45rem 0.75rem; font-size: 0.88rem; cursor: pointer; transition: 0.15s;
     }
     .fav-chip:hover { border-color: var(--accent-border); color: var(--accent); }
     .fav-chip .star { color: var(--yellow); }
-
     .alert-banner {
-      background: rgba(96,165,250,0.1);
-      border: 1px solid rgba(96,165,250,0.3);
-      border-radius: 10px;
-      padding: 0.85rem 1rem;
-      margin-bottom: 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      align-items: center;
-      font-size: 0.88rem;
+      background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.3);
+      border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 1rem;
+      display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; font-size: 0.88rem;
     }
     .alert-banner strong { color: var(--blue); }
     .alert-banner .soon {
-      background: rgba(96,165,250,0.15);
-      color: var(--blue);
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 0.15rem 0.4rem;
-      border-radius: 4px;
-      text-transform: uppercase;
+      background: rgba(96,165,250,0.15); color: var(--blue); font-size: 0.7rem; font-weight: 700;
+      padding: 0.15rem 0.4rem; border-radius: 4px; text-transform: uppercase;
     }
-
     .hot-banner {
-      background: rgba(251,146,60,0.1);
-      border: 1px solid rgba(251,146,60,0.35);
-      border-radius: 10px;
-      padding: 0.85rem 1rem;
-      margin-bottom: 0.75rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      align-items: center;
-      font-size: 0.88rem;
+      background: rgba(251,146,60,0.1); border: 1px solid rgba(251,146,60,0.35);
+      border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.75rem;
+      display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; font-size: 0.88rem;
     }
-    .hot-banner.losing {
-      background: rgba(248,113,113,0.1);
-      border-color: rgba(248,113,113,0.35);
-    }
-    .hot-banner.blowout {
-      background: rgba(74,222,128,0.1);
-      border-color: rgba(74,222,128,0.35);
-    }
+    .hot-banner.losing { background: rgba(248,113,113,0.1); border-color: rgba(248,113,113,0.35); }
+    .hot-banner.blowout { background: rgba(74,222,128,0.1); border-color: rgba(74,222,128,0.35); }
     .hot-banner strong { color: var(--orange); }
     .hot-banner.losing strong { color: var(--red); }
     .hot-banner.blowout strong { color: var(--accent); }
-
-    .sw-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.85rem;
-      margin-bottom: 1.25rem;
-    }
-    @media (max-width: 560px) {
-      .sw-grid { grid-template-columns: 1fr; }
-    }
-    .sw-box {
-      background: var(--card2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.95rem 1rem;
-    }
-    .sw-box h4 {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.55rem;
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
+    .sw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-bottom: 1.25rem; }
+    @media (max-width: 560px) { .sw-grid { grid-template-columns: 1fr; } }
+    .sw-box { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 0.95rem 1rem; }
+    .sw-box h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.55rem; display: flex; align-items: center; gap: 0.35rem; }
     .sw-box.strong h4 { color: var(--accent); }
     .sw-box.weak h4 { color: var(--red); }
-    .sw-list {
-      list-style: none;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-    .sw-list li {
-      padding: 0.28rem 0;
-      border-bottom: 1px solid rgba(46,54,68,0.6);
-      display: flex;
-      gap: 0.4rem;
-    }
+    .sw-list { list-style: none; font-size: 0.86rem; color: var(--muted); }
+    .sw-list li { padding: 0.28rem 0; border-bottom: 1px solid rgba(46,54,68,0.6); display: flex; gap: 0.4rem; }
     .sw-list li:last-child { border-bottom: none; }
-    .sw-list li::before {
-      content: "•";
-      font-weight: 700;
-    }
+    .sw-list li::before { content: "•"; font-weight: 700; }
     .sw-box.strong .sw-list li::before { color: var(--accent); }
     .sw-box.weak .sw-list li::before { color: var(--red); }
-
-    .team-factor {
-      background: var(--card2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.1rem;
-      margin-bottom: 1.25rem;
-    }
-    .team-factor h4 {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--blue);
-      margin-bottom: 0.5rem;
-    }
-    .team-factor .team-name {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.35rem;
-    }
-    .team-factor .team-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 0.45rem;
-    }
+    .team-factor { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1.25rem; }
+    .team-factor h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blue); margin-bottom: 0.5rem; }
+    .team-factor .team-name { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 0.35rem; }
+    .team-factor .team-stats { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.45rem; }
     .team-factor .team-stats strong { color: var(--text); }
-    .team-factor .team-note {
-      font-size: 0.84rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
+    .team-factor .team-note { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
     .next-game-box {
-      background: rgba(96,165,250,0.08);
-      border: 1px solid rgba(96,165,250,0.28);
-      border-radius: 10px;
-      padding: 0.95rem 1.1rem;
-      margin-bottom: 1.25rem;
+      background: rgba(96,165,250,0.08); border: 1px solid rgba(96,165,250,0.28);
+      border-radius: 10px; padding: 0.95rem 1.1rem; margin-bottom: 1.25rem;
     }
-    .next-game-box .label {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--blue);
-      font-weight: 700;
-      margin-bottom: 0.3rem;
-    }
-    .next-game-box .match {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .next-game-box .when {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-top: 0.2rem;
-    }
-    .next-game-box .actions {
-      margin-top: 0.65rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .games-today {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-    @media (max-width: 720px) {
-      .games-today { grid-template-columns: 1fr; }
-    }
-
-    .league-block h4 {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      margin-bottom: 0.55rem;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
+    .next-game-box .label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--blue); font-weight: 700; margin-bottom: 0.3rem; }
+    .next-game-box .match { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+    .next-game-box .when { font-size: 0.86rem; color: var(--muted); margin-top: 0.2rem; }
+    .next-game-box .actions { margin-top: 0.65rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .games-today { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 720px) { .games-today { grid-template-columns: 1fr; } }
+    .league-block h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.55rem; display: flex; align-items: center; gap: 0.4rem; }
     .game-item {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      background: var(--card2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.55rem 0.75rem;
-      font-size: 0.86rem;
-      margin-bottom: 0.4rem;
-      transition: 0.15s;
+      display: flex; align-items: center; gap: 0.6rem;
+      background: var(--card2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.55rem 0.75rem; font-size: 0.86rem; margin-bottom: 0.4rem; transition: 0.15s;
     }
     .game-item:hover { border-color: var(--accent-border); }
-    .game-item.highlight {
-      border-color: var(--accent-border);
-      background: var(--accent-soft);
-    }
-    .game-item.fav-highlight {
-      border-color: rgba(234,179,8,0.4);
-      background: rgba(234,179,8,0.08);
-    }
-    .game-item.imminent {
-      border-color: rgba(251,146,60,0.45);
-      background: rgba(251,146,60,0.1);
-    }
-    .game-time {
-      font-size: 0.72rem;
-      color: var(--muted);
-      min-width: 48px;
-    }
-    .game-match {
-      flex: 1;
-      font-weight: 600;
-    }
-    .game-tag {
-      font-size: 0.62rem;
-      padding: 0.12rem 0.35rem;
-      border-radius: 4px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 700;
-    }
-    .game-tag.fav {
-      background: rgba(234,179,8,0.15);
-      color: var(--yellow);
-    }
-    .game-tag.hot {
-      background: rgba(251,146,60,0.2);
-      color: var(--orange);
-    }
-
-    .best-picks {
-      margin-top: 0.85rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border);
-    }
-    .best-picks h5 {
-      font-size: 0.78rem;
-      color: var(--accent);
-      margin-bottom: 0.45rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
+    .game-item.highlight { border-color: var(--accent-border); background: var(--accent-soft); }
+    .game-item.fav-highlight { border-color: rgba(234,179,8,0.4); background: rgba(234,179,8,0.08); }
+    .game-item.imminent { border-color: rgba(251,146,60,0.45); background: rgba(251,146,60,0.1); }
+    .game-time { font-size: 0.72rem; color: var(--muted); min-width: 48px; }
+    .game-match { flex: 1; font-weight: 600; }
+    .game-tag { font-size: 0.62rem; padding: 0.12rem 0.35rem; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .game-tag.fav { background: rgba(234,179,8,0.15); color: var(--yellow); }
+    .game-tag.hot { background: rgba(251,146,60,0.2); color: var(--orange); }
+    .best-picks { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
+    .best-picks h5 { font-size: 0.78rem; color: var(--accent); margin-bottom: 0.45rem; text-transform: uppercase; letter-spacing: 0.04em; }
     .player-header {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      align-items: flex-start;
-      justify-content: space-between;
-      margin-bottom: 1.35rem;
-      padding-bottom: 1.1rem;
-      border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; justify-content: space-between;
+      margin-bottom: 1.35rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--border);
     }
-    .player-name-row {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
-    .player-name-big {
-      font-size: 1.75rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--accent);
-    }
-    .player-meta {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-top: 0.25rem;
-    }
-    .player-meta a {
-      color: var(--accent);
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .status-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin: 0.7rem 0 0.2rem;
-    }
+    .player-name-row { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .player-name-big { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; color: var(--accent); }
+    .player-meta { color: var(--muted); font-size: 0.88rem; margin-top: 0.25rem; }
+    .player-meta a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .status-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.7rem 0 0.2rem; }
     .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.32rem 0.7rem;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-      text-decoration: none;
-      transition: 0.2s;
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.32rem 0.7rem; border-radius: 6px;
+      font-size: 0.75rem; font-weight: 600; background: var(--accent-soft); color: var(--accent);
+      border: 1px solid var(--accent-border); text-decoration: none; transition: 0.2s;
     }
     .status-badge:hover { background: rgba(74,222,128,0.18); }
-
-    .style-box {
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      border-radius: 10px;
-      padding: 0.95rem 1.1rem;
-      margin-bottom: 1.25rem;
-    }
-    .style-box .title {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-    }
-    .style-box .value {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-    .style-box .desc {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-top: 0.25rem;
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 0.65rem;
-      margin-bottom: 1.35rem;
-    }
-    .stat-box {
-      background: var(--card2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.9rem 0.7rem;
-      text-align: center;
-      transition: 0.15s;
-    }
+    .style-box { background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 10px; padding: 0.95rem 1.1rem; margin-bottom: 1.25rem; }
+    .style-box .title { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 700; margin-bottom: 0.25rem; }
+    .style-box .value { font-size: 1.15rem; font-weight: 700; color: var(--accent); }
+    .style-box .desc { font-size: 0.86rem; color: var(--muted); margin-top: 0.25rem; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.65rem; margin-bottom: 1.35rem; }
+    .stat-box { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 0.7rem; text-align: center; transition: 0.15s; }
     .stat-box:hover { border-color: var(--accent-border); }
-    .stat-box .label {
-      font-size: 0.65rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-weight: 600;
-    }
-    .stat-box .number {
-      font-size: 1.4rem;
-      font-weight: 700;
-      margin-top: 0.2rem;
-      color: var(--text);
-    }
+    .stat-box .label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+    .stat-box .number { font-size: 1.4rem; font-weight: 700; margin-top: 0.2rem; color: var(--text); }
     .stat-box .number.green { color: var(--accent); }
     .stat-box .number.red { color: var(--red); }
     .stat-box .number.yellow { color: var(--yellow); }
     .stat-box .sub { font-size: 0.7rem; color: var(--muted); margin-top: 0.1rem; }
-
-    .section-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-    .section-label::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, var(--border), transparent);
-    }
-
-    .form-row {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-      margin: 0.55rem 0 1.1rem;
-    }
-    .form-pill {
-      width: 26px; height: 26px;
-      border-radius: 5px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.7rem; font-weight: 700;
-    }
-    .form-pill.W {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-    }
-    .form-pill.L {
-      background: rgba(248,113,113,0.12);
-      color: var(--red);
-      border: 1px solid rgba(248,113,113,0.25);
-    }
-
+    .section-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 0.5rem; font-weight: 700; display: flex; align-items: center; gap: 0.45rem; }
+    .section-label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
+    .form-row { display: flex; gap: 5px; flex-wrap: wrap; margin: 0.55rem 0 1.1rem; }
+    .form-pill { width: 26px; height: 26px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; }
+    .form-pill.W { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .form-pill.L { background: rgba(248,113,113,0.12); color: var(--red); border: 1px solid rgba(248,113,113,0.25); }
     .games-list { display: flex; flex-direction: column; gap: 0.35rem; }
-    .game-row {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      background: var(--card2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.55rem 0.8rem;
-      font-size: 0.88rem;
-      transition: 0.15s;
-    }
+    .game-row { display: flex; align-items: center; gap: 0.7rem; background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 0.55rem 0.8rem; font-size: 0.88rem; transition: 0.15s; }
     .game-row:hover { border-color: var(--accent-border); }
-    .game-result {
-      width: 24px; height: 24px;
-      border-radius: 5px;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 0.7rem;
-      flex-shrink: 0;
-    }
-    .game-result.W {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-    }
-    .game-result.L {
-      background: rgba(248,113,113,0.12);
-      color: var(--red);
-      border: 1px solid rgba(248,113,113,0.25);
-    }
+    .game-result { width: 24px; height: 24px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.7rem; flex-shrink: 0; }
+    .game-result.W { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .game-result.L { background: rgba(248,113,113,0.12); color: var(--red); border: 1px solid rgba(248,113,113,0.25); }
     .game-score { font-weight: 600; min-width: 68px; }
     .game-opp { flex: 1; color: var(--muted); }
     .game-date { font-size: 0.75rem; color: var(--muted); }
-
     .opponents { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .opp-chip {
-      background: var(--card2);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.35rem 0.65rem;
-      font-size: 0.82rem;
-      transition: 0.15s;
-    }
+    .opp-chip { background: var(--card2); border: 1px solid var(--border); border-radius: 6px; padding: 0.35rem 0.65rem; font-size: 0.82rem; transition: 0.15s; }
     .opp-chip:hover { border-color: var(--accent-border); color: var(--accent); }
     .opp-chip span { color: var(--muted); font-size: 0.7rem; margin-left: 0.3rem; }
-
-    .insight {
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      border-radius: 10px;
-      padding: 0.95rem 1.05rem;
-      font-size: 0.88rem;
-      margin-top: 1.15rem;
-      line-height: 1.5;
-    }
+    .insight { background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 10px; padding: 0.95rem 1.05rem; font-size: 0.88rem; margin-top: 1.15rem; line-height: 1.5; }
     .insight strong { color: var(--accent); }
-
     .btn-primary {
-      background: transparent;
-      color: var(--accent);
-      padding: 0.5rem 1.05rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 600;
-      border: 1px solid var(--accent);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: 0.2s;
+      background: transparent; color: var(--accent); padding: 0.5rem 1.05rem; border-radius: 8px;
+      text-decoration: none; font-size: 0.84rem; font-weight: 600; border: 1px solid var(--accent);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; transition: 0.2s;
     }
     .btn-primary:hover { background: var(--accent-soft); }
-
     .btn-secondary {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 0.38rem 0.8rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.78rem;
-      font-weight: 600;
-      transition: 0.2s;
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      padding: 0.38rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.78rem; font-weight: 600; transition: 0.2s;
     }
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
     .btn-notify {
-      background: transparent;
-      border: 1px solid rgba(96,165,250,0.4);
-      color: var(--blue);
-      padding: 0.4rem 0.85rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.8rem;
-      font-weight: 600;
-      transition: 0.2s;
+      background: transparent; border: 1px solid rgba(96,165,250,0.4); color: var(--blue);
+      padding: 0.4rem 0.85rem; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 600; transition: 0.2s;
     }
-    .btn-notify:hover {
-      background: rgba(96,165,250,0.12);
-    }
-    .btn-notify.done {
-      border-color: var(--border);
-      color: var(--muted);
-      cursor: default;
-    }
-
+    .btn-notify:hover { background: rgba(96,165,250,0.12); }
+    .btn-notify.done { border-color: var(--border); color: var(--muted); cursor: default; }
     .player-chip {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.5rem 0.75rem;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: 0.15s;
-      text-align: left;
-      color: var(--text);
+      background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.75rem;
+      font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: 0.15s; text-align: left; color: var(--text);
     }
-    .player-chip:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
+    .player-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
     footer {
-      text-align: center;
-      padding: 1.75rem 1rem;
-      color: var(--muted);
-      font-size: 0.74rem;
-      border-top: 1px solid var(--border);
-      margin-top: 1.5rem;
-      background: var(--bg2);
+      text-align: center; padding: 1.75rem 1rem; color: var(--muted); font-size: 0.74rem;
+      border-top: 1px solid var(--border); margin-top: 1.5rem; background: var(--bg2);
     }
     footer a { color: var(--accent); font-weight: 600; text-decoration: none; }
-
     .hidden { display: none !important; }
-
-    .quick-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      justify-content: center;
-      margin-top: 1.1rem;
-    }
-
-    .empty-fav {
-      font-size: 0.88rem;
-      color: var(--muted);
-      padding: 0.5rem 0;
-    }
-
-    /* Profile / Settings modal */
+    .quick-links { display: flex; flex-wrap: wrap; gap: 0.45rem; justify-content: center; margin-top: 1.1rem; }
+    .empty-fav { font-size: 0.88rem; color: var(--muted); padding: 0.5rem 0; }
     .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.65);
-      z-index: 200;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 200;
+      display: flex; align-items: center; justify-content: center; padding: 1rem;
     }
     .modal {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 520px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 1.4rem;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 1.4rem;
     }
-    .modal h2 {
-      font-size: 1.2rem;
-      color: var(--accent);
-      margin-bottom: 0.35rem;
-    }
-    .modal .sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 1.1rem;
-    }
-    .modal label {
-      display: block;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      margin-bottom: 0.4rem;
-      margin-top: 1rem;
-    }
+    .modal h2 { font-size: 1.2rem; color: var(--accent); margin-bottom: 0.35rem; }
+    .modal .sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.1rem; }
+    .modal label { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.4rem; margin-top: 1rem; }
     .modal input[type="text"] {
-      width: 100%;
-      background: var(--card2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.6rem 0.85rem;
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
+      width: 100%; background: var(--card2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.6rem 0.85rem; color: var(--text); font-size: 0.95rem; outline: none;
     }
     .modal input:focus { border-color: var(--accent); }
-
-    .avatar-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0.5rem;
-    }
+    .avatar-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
     .avatar-opt {
-      aspect-ratio: 1;
-      border-radius: 12px;
-      border: 2px solid var(--border);
-      background: var(--card2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
-      cursor: pointer;
-      transition: 0.15s;
+      aspect-ratio: 1; border-radius: 12px; border: 2px solid var(--border); background: var(--card2);
+      display: flex; align-items: center; justify-content: center; font-size: 1.6rem; cursor: pointer; transition: 0.15s;
     }
     .avatar-opt:hover { border-color: var(--accent-border); }
-    .avatar-opt.selected {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      box-shadow: 0 0 0 2px var(--accent-soft);
-    }
-
-    .team-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      max-height: 140px;
-      overflow-y: auto;
-      padding: 0.2rem 0;
-    }
+    .avatar-opt.selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .team-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; max-height: 140px; overflow-y: auto; padding: 0.2rem 0; }
     .team-chip {
-      font-size: 0.75rem;
-      padding: 0.35rem 0.6rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--card2);
-      color: var(--muted);
-      cursor: pointer;
-      transition: 0.15s;
+      font-size: 0.75rem; padding: 0.35rem 0.6rem; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--card2); color: var(--muted); cursor: pointer; transition: 0.15s;
     }
     .team-chip:hover { border-color: var(--accent-border); color: var(--text); }
-    .team-chip.selected {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 0.6rem;
-      margin-top: 1.4rem;
-      justify-content: flex-end;
-    }
-
+    .team-chip.selected { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); font-weight: 600; }
+    .modal-actions { display: flex; gap: 0.6rem; margin-top: 1.4rem; justify-content: flex-end; }
     .profile-bar {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      background: var(--card2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.7rem 1rem;
-      margin-bottom: 1.25rem;
+      display: flex; align-items: center; gap: 0.65rem;
+      background: var(--card2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 0.7rem 1rem; margin-bottom: 1.25rem;
     }
     .profile-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
+      width: 42px; height: 42px; border-radius: 10px; background: var(--accent-soft);
+      border: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
     }
     .profile-info { flex: 1; min-width: 0; }
     .profile-info .name { font-weight: 700; font-size: 0.95rem; }
     .profile-info .teams { font-size: 0.75rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .nav-tabs {
-      display: flex;
-      gap: 0.4rem;
-      margin-bottom: 1.1rem;
-      flex-wrap: wrap;
-    }
+    .nav-tabs { display: flex; gap: 0.4rem; margin-bottom: 1.1rem; flex-wrap: wrap; }
     .nav-tab {
-      background: var(--card2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 0.45rem 0.9rem;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s;
+      background: var(--card2); border: 1px solid var(--border); color: var(--muted);
+      padding: 0.45rem 0.9rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: 0.15s;
     }
     .nav-tab:hover { border-color: var(--accent-border); color: var(--text); }
-    .nav-tab.active {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
-    }
-
-    .live-note {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 0.75rem;
-      padding-top: 0.65rem;
-      border-top: 1px solid var(--border);
-    }
+    .nav-tab.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+    .live-note { font-size: 0.78rem; color: var(--muted); margin-top: 0.75rem; padding-top: 0.65rem; border-top: 1px solid var(--border); }
     .live-note a { color: var(--accent); font-weight: 600; text-decoration: none; }
-
-    .hot-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 0.75rem;
-    }
+    .hot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; }
     .hot-card {
-      background: var(--card2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem;
-      cursor: pointer;
-      transition: 0.18s;
+      background: var(--card2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1rem; cursor: pointer; transition: 0.18s;
     }
     .hot-card:hover { border-color: rgba(251,146,60,0.4); }
     .hot-card.losing { border-color: rgba(248,113,113,0.3); }
     .hot-card.blowout { border-color: rgba(74,222,128,0.3); }
-    .hot-card .status {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-bottom: 0.35rem;
-    }
+    .hot-card .status { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.35rem; }
     .hot-card.losing .status { color: var(--red); }
     .hot-card.blowout .status { color: var(--accent); }
     .hot-card .player { font-size: 1.15rem; font-weight: 700; color: var(--text); }
     .hot-card .detail { font-size: 0.84rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* Large profile avatar top-right */
+    /* Floating hot-alert FAB (bottom-right, stable on mobile) */
+    .profile-corner {
+      position: fixed;
+      bottom: 24px;
+      right: 16px;
+      top: auto;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .profile-corner-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-border);
+      background: linear-gradient(145deg, #1c2029, #2a3140);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .profile-corner-avatar:hover {
+      border-color: var(--accent);
+    }
+    .profile-corner-name {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--muted);
+      max-width: 80px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: rgba(18,20,26,0.85);
+      padding: 0.15rem 0.4rem;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .profile-corner.hot-alert .profile-corner-avatar {
+      border-color: #fb923c;
+      box-shadow:
+        0 0 0 3px rgba(251,146,60,0.35),
+        0 0 22px rgba(251,146,60,0.55),
+        0 8px 24px rgba(0,0,0,0.45);
+      animation: hot-jump 1.1s ease-in-out infinite, hot-glow 1.6s ease-in-out infinite;
+    }
+    .profile-corner.hot-alert .profile-corner-name {
+      color: #fb923c;
+    }
+    .profile-corner.hot-alert .hot-flame {
+      display: block;
+    }
+    .hot-flame {
+      display: none;
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.35rem;
+      filter: drop-shadow(0 0 6px rgba(251,146,60,0.9));
+      animation: flame-flicker 0.45s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .hot-badge-count {
+      display: none;
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 10px;
+      background: #fb923c;
+      color: #111;
+      font-size: 0.68rem;
+      font-weight: 800;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      z-index: 3;
+    }
+    .profile-corner.hot-alert .hot-badge-count {
+      display: flex;
+    }
+    @keyframes hot-jump {
+      0%, 100% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-10px) scale(1.06); }
+      55% { transform: translateY(-4px) scale(1.02); }
+    }
+    @keyframes hot-glow {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(251,146,60,0.3), 0 0 16px rgba(251,146,60,0.4), 0 8px 24px rgba(0,0,0,0.45); }
+      50% { box-shadow: 0 0 0 5px rgba(251,146,60,0.45), 0 0 28px rgba(251,146,60,0.7), 0 8px 24px rgba(0,0,0,0.45); }
+    }
+    @keyframes flame-flicker {
+      from { transform: translateX(-50%) scale(1) rotate(-4deg); opacity: 0.9; }
+      to { transform: translateX(-50%) scale(1.15) rotate(4deg); opacity: 1; }
+    }
+    @media (max-width: 480px) {
+      .profile-corner { bottom: 18px; right: 12px; }
+      .profile-corner-avatar { width: 58px; height: 58px; }
+    }
+    /* 3D basketball */
+    .ball-3d {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 28%, #f5a623 0%, #e67e22 35%, #c45f12 70%, #8b4513 100%);
+      box-shadow:
+        inset -6px -8px 14px rgba(0,0,0,0.35),
+        inset 4px 4px 10px rgba(255,220,150,0.35),
+        0 4px 12px rgba(0,0,0,0.4);
+      position: relative;
+    }
+    .ball-3d::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background:
+        linear-gradient(90deg, transparent 46%, rgba(40,20,5,0.55) 48%, rgba(40,20,5,0.55) 52%, transparent 54%),
+        linear-gradient(0deg, transparent 46%, rgba(40,20,5,0.45) 48%, rgba(40,20,5,0.45) 52%, transparent 54%);
+      opacity: 0.9;
+    }
+    .ball-3d::after {
+      content: "";
+      position: absolute;
+      top: 8%;
+      left: 18%;
+      width: 28%;
+      height: 22%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,240,200,0.55), transparent 70%);
+    }
+    /* Team crest badges */
+    .crest {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-align: center;
+      line-height: 1.15;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 4px 10px rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .crest.sm { width: 44px; height: 44px; font-size: 0.55rem; border-radius: 10px; }
+    .crest.lg { width: 64px; height: 64px; font-size: 0.7rem; }
+
+    /* Hot / Print cards */
+    .print-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 0.18rem 0.45rem;
+      border-radius: 5px;
+      text-transform: uppercase;
+      background: rgba(74,222,128,0.2);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .hot-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 0.18rem 0.45rem;
+      border-radius: 5px;
+      text-transform: uppercase;
+      background: rgba(251,146,60,0.2);
+      color: var(--orange);
+      border: 1px solid rgba(251,146,60,0.4);
+    }
+    .cold-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.18rem 0.45rem;
+      border-radius: 5px;
+      text-transform: uppercase;
+      background: rgba(96,165,250,0.12);
+      color: var(--blue);
+      border: 1px solid rgba(96,165,250,0.3);
+    }
+    .hot-match-card {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.65rem;
+      transition: 0.15s;
+    }
+    .hot-match-card.print {
+      border-color: rgba(74,222,128,0.4);
+      background: linear-gradient(135deg, rgba(74,222,128,0.08), var(--card2));
+    }
+    .hot-match-card.hot {
+      border-color: rgba(251,146,60,0.4);
+      background: linear-gradient(135deg, rgba(251,146,60,0.07), var(--card2));
+    }
+    .hot-match-card .match-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.4rem;
+    }
+    .hot-match-card .match-names {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .hot-match-card .fav-side {
+      color: var(--accent);
+    }
+    .hot-match-card .edge {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .hot-match-card .edge strong { color: var(--text); }
+    .hot-match-card .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.55rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .avatar-pick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 0.55rem;
+      max-height: 280px;
+      overflow-y: auto;
+      padding: 0.25rem 0;
+    }
+    .avatar-pick {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      cursor: pointer;
+      padding: 0.35rem;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      transition: 0.15s;
+    }
+    .avatar-pick:hover { border-color: var(--accent-border); background: rgba(74,222,128,0.05); }
+    .avatar-pick.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .avatar-pick span.label {
+      font-size: 0.58rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.2;
+      max-width: 64px;
+    }
+
   </style>
 </head>
 <body>
+  <div class="profile-corner" id="profile-corner" title="Jogos quentes / perfil">
+    <div class="profile-corner-avatar" id="profile-corner-avatar">
+      <span class="hot-flame" aria-hidden="true">🔥</span>
+      <div class="ball-3d" id="fab-avatar-inner"></div>
+      <span class="hot-badge-count" id="hot-badge-count">0</span>
+    </div>
+    <div class="profile-corner-name" id="profile-corner-name">Quentes</div>
+  </div>
+
   <header>
     <div class="header-inner">
       <a class="logo" href="#" onclick="goHome(); return false;">
@@ -1174,10 +689,10 @@
     <div class="note-bar">
       <strong>Aviso:</strong>
       Histórico completo e jogos ao vivo ficam no Bettrails (atualização ~5 min).
-      Aqui: estatísticas públicas (30 dias), favoritos, pontos fortes/fracos, fator do time, <strong>Jogos Quentes</strong> e avisos de jogos <em>imminentes</em> (≤ ~5–15 min).
+      Aqui: estatísticas públicas (30 dias), favoritos, pontos fortes/fracos, fator do time,
+      <strong>Jogos Quentes</strong> e avisos de jogos <em>imminentes</em>.
     </div>
 
-    <!-- HOME VIEW -->
     <div id="home-view">
       <div class="profile-bar" id="profile-bar">
         <div class="profile-avatar" id="profile-avatar-display">🏀</div>
@@ -1206,76 +721,49 @@
         </div>
       </div>
 
-      <!-- Favoritos + alertas -->
       <div class="panel" id="fav-panel">
-        <div class="section-title">
-          ⭐ Seus favoritos
-          <span>salvos neste dispositivo</span>
-        </div>
+        <div class="section-title">⭐ Seus favoritos <span>salvos neste dispositivo</span></div>
         <div id="fav-alerts"></div>
         <div id="fav-list" style="display:flex;flex-wrap:wrap;gap:0.5rem;"></div>
       </div>
 
-      <!-- Jogos Quentes (resumo) -->
       <div class="panel" id="hot-summary-panel">
-        <div class="section-title">
-          🔥 Jogos quentes
-          <span>favoritos em risco ou placar elástico</span>
-        </div>
+        <div class="section-title">🔥 Jogos quentes <span>favorito cobrindo handicap · print</span></div>
         <div id="hot-summary"></div>
-        <button class="btn-secondary" style="margin-top:0.75rem" onclick="showHotView()">Ver todos os jogos quentes →</button>
+        <button class="btn-secondary" style="margin-top:0.75rem" onclick="showHotView()">Ver jogos quentes agora e futuros →</button>
       </div>
 
-      <!-- Recomendações favoráveis -->
       <div class="panel">
-        <div class="section-title">
-          🔥 Placar elástico favorável
-          <span>maior margem + ritmo alto ou controle</span>
-        </div>
+        <div class="section-title">🔥 Placar elástico favorável <span>maior margem + ritmo alto ou controle</span></div>
         <div class="rec-grid" id="rec-good"></div>
       </div>
 
-      <!-- Recomendações desfavoráveis -->
       <div class="panel">
-        <div class="section-title">
-          ⚠️ Placar elástico alto, mas desfavorável
-          <span>ritmo alto + margem negativa ou win rate baixo</span>
-        </div>
+        <div class="section-title">⚠️ Placar elástico alto, mas desfavorável <span>ritmo alto + margem negativa ou win rate baixo</span></div>
         <div class="rec-grid" id="rec-bad"></div>
       </div>
 
-      <!-- Jogos de hoje — só os mais próximos -->
       <div class="panel">
-        <div class="section-title">
-          ⏱️ Próximos jogos (imminentes)
-          <span>foco em ≤ ~15 min · snapshot local</span>
-        </div>
+        <div class="section-title">⏱️ Próximos jogos (imminentes) <span>foco em ≤ ~15–60 min · snapshot local</span></div>
         <div class="games-today">
           <div class="league-block">
             <h4><span class="league-tag tag-nba">NBA</span> eSportsBattle NBA</h4>
             <div id="games-nba"></div>
-            <div class="best-picks">
-              <h5>Melhores jogos (NBA)</h5>
-              <div id="best-nba"></div>
-            </div>
+            <div class="best-picks"><h5>Melhores jogos (NBA)</h5><div id="best-nba"></div></div>
           </div>
           <div class="league-block">
             <h4><span class="league-tag tag-euro">EURO</span> eSportsBattle Euro</h4>
             <div id="games-euro"></div>
-            <div class="best-picks">
-              <h5>Melhores jogos (Euro)</h5>
-              <div id="best-euro"></div>
-            </div>
+            <div class="best-picks"><h5>Melhores jogos (Euro)</h5><div id="best-euro"></div></div>
           </div>
         </div>
         <p class="live-note">
-          Lista estática de referência. Para <strong>avisos ≤ 5 minutos</strong> e jogos ao vivo em tempo real:
+          Lista estática de referência. Para <strong>avisos ≤ 5 minutos</strong> e jogos ao vivo:
           <a href="https://bettrails.com/basket/hoy?lang=pt" target="_blank">Bettrails · Hoje</a>
           (atualização a cada ~5 min).
         </p>
       </div>
 
-      <!-- Atalhos -->
       <div class="panel" style="text-align:center;padding:1.8rem 1.3rem;">
         <div style="font-size:1.9rem;margin-bottom:0.6rem;">🏀</div>
         <h2 style="font-size:1.2rem;margin-bottom:0.4rem;color:var(--accent);">Busque qualquer jogador</h2>
@@ -1295,34 +783,37 @@
       </div>
     </div>
 
-    <!-- HOT GAMES VIEW -->
-    <div id="hot-view" class="hidden">
+        <div id="hot-view" class="hidden">
       <div class="panel">
         <button class="btn-secondary" onclick="goHome()" style="margin-bottom:0.8rem;">← Voltar</button>
-        <div class="section-title">
-          🔥 Jogos quentes
-          <span>favoritos perdendo ou com placar elástico</span>
-        </div>
+        <div class="section-title">🔥 Jogos quentes <span>favorito deve cobrir o handicap · print = quase certo</span></div>
         <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;">
-          Esta tela destaca seus favoritos em situações críticas. Como não há feed ao vivo nesta página,
-          usamos forma recente + próximos confrontos + simulação ilustrativa. Para placar ao vivo real,
-          abra o jogo no Bettrails.
+          <strong>Jogo quente</strong>: o favorito (melhor forma / margem / ranking) tende a cobrir o handicap típico
+          (ex.: −6 a −11). <strong>Print</strong>: gap enorme (ex.: Thanos vs zebra fraca) — cobertura muito provável.
+          Depende do <em>momento</em> dos jogadores (forma recente + números de 30 dias). Sem placar ao vivo nesta página —
+          use Bettrails para o jogo em andamento.
         </p>
         <div class="nav-tabs">
-          <button class="nav-tab active" data-hot-filter="all" onclick="filterHot('all')">Todos</button>
-          <button class="nav-tab" data-hot-filter="losing" onclick="filterHot('losing')">Perdendo</button>
-          <button class="nav-tab" data-hot-filter="blowout" onclick="filterHot('blowout')">Elástico a favor</button>
-          <button class="nav-tab" data-hot-filter="soon" onclick="filterHot('soon')">Em breve</button>
+          <button class="nav-tab active" data-hot-section="now" onclick="showHotSection('now')">🔥 Agora / imminentes</button>
+          <button class="nav-tab" data-hot-section="future" onclick="showHotSection('future')">📅 Futuros previstos</button>
+          <button class="nav-tab" data-hot-section="all" onclick="showHotSection('all')">Todos</button>
         </div>
-        <div class="hot-grid" id="hot-list"></div>
+        <div id="hot-now-block">
+          <div class="section-label">No momento / próximos minutos</div>
+          <div id="hot-list-now"></div>
+        </div>
+        <div id="hot-future-block" class="hidden">
+          <div class="section-label">Futuros (melhor vs pior do recorte)</div>
+          <div id="hot-list-future"></div>
+        </div>
         <p class="live-note">
-          Atualize no Bettrails para scores em tempo real:
-          <a href="https://bettrails.com/basket/hoy?lang=pt" target="_blank">Jogos de hoje</a>
+          Confirme forma do dia e handicap no
+          <a href="https://bettrails.com/basket/hoy?lang=pt" target="_blank">Bettrails · Hoje</a>
+          (atualização ~5 min).
         </p>
       </div>
     </div>
 
-    <!-- PLAYER DETAIL VIEW -->
     <div id="player-detail" class="panel hidden">
       <div class="player-header">
         <div>
@@ -1334,11 +825,8 @@
           <div class="player-meta" id="p-meta">—</div>
           <div class="status-bar" id="p-status"></div>
         </div>
-        <a id="p-link" href="#" target="_blank" class="btn-primary">
-          Ver no Bettrails →
-        </a>
+        <a id="p-link" href="#" target="_blank" class="btn-primary">Ver no Bettrails →</a>
       </div>
-
       <div class="next-game-box hidden" id="p-next-game">
         <div class="label">Próximo jogo</div>
         <div class="match" id="p-next-match">—</div>
@@ -1348,64 +836,44 @@
           <a id="p-next-link" href="#" target="_blank" class="btn-secondary" style="text-decoration:none;">Ver no Bettrails</a>
         </div>
       </div>
-
       <div class="style-box" id="p-style">
         <div class="title">Estilo de jogo</div>
         <div class="value" id="p-style-value">—</div>
         <div class="desc" id="p-style-desc">—</div>
       </div>
-
       <div class="sw-grid" id="p-sw">
-        <div class="sw-box strong">
-          <h4>✅ Pontos fortes</h4>
-          <ul class="sw-list" id="p-strengths"></ul>
-        </div>
-        <div class="sw-box weak">
-          <h4>⚠️ Pontos fracos</h4>
-          <ul class="sw-list" id="p-weaknesses"></ul>
-        </div>
+        <div class="sw-box strong"><h4>✅ Pontos fortes</h4><ul class="sw-list" id="p-strengths"></ul></div>
+        <div class="sw-box weak"><h4>⚠️ Pontos fracos</h4><ul class="sw-list" id="p-weaknesses"></ul></div>
       </div>
-
       <div class="team-factor hidden" id="p-team-factor">
         <h4>🏀 Fator do time</h4>
         <div class="team-name" id="p-team-name">—</div>
         <div class="team-stats" id="p-team-stats"></div>
         <div class="team-note" id="p-team-note"></div>
       </div>
-
       <div class="stats-row" id="p-stats"></div>
-
       <div class="section-label">Forma recente</div>
       <div class="form-row" id="p-form"></div>
-
       <div class="section-label">Jogos recentes</div>
       <div class="games-list" id="p-games"></div>
-
       <div class="section-label" style="margin-top:1.2rem">Oponentes frequentes</div>
       <div class="opponents" id="p-opps"></div>
-
       <div class="insight" id="p-insight"></div>
     </div>
   </main>
 
-  <!-- Profile Modal -->
   <div class="modal-overlay hidden" id="profile-modal">
     <div class="modal">
       <h2>Seu perfil</h2>
       <p class="sub">Preferências salvas só neste navegador. Times e avatar para personalizar a experiência.</p>
-
       <label>Nome / apelido</label>
       <input type="text" id="prof-name" placeholder="Como quer ser chamado" maxlength="24" />
-
-      <label>Avatar (estilo eBasketball / flashcard)</label>
-      <div class="avatar-grid" id="avatar-grid"></div>
-
+      <label>Avatar grande (bola 3D ou escudo de time NBA/Euro)</label>
+      <div id="avatar-grid" class="avatar-pick-grid"></div>
       <label>Times NBA preferidos</label>
       <div class="team-chips" id="nba-teams"></div>
-
       <label>Times EuroLeague preferidos</label>
       <div class="team-chips" id="euro-teams"></div>
-
       <div class="modal-actions">
         <button class="btn-secondary" onclick="closeProfile()">Cancelar</button>
         <button class="btn-primary" onclick="saveProfile()">Salvar perfil</button>
@@ -1420,6 +888,7 @@
   </footer>
 
   <script>
+
     const PLAYERS = {
       "HenCoc": {
         league: "nba", team: "Philadelphia 76ers", total_games: 1128,
@@ -1563,9 +1032,7 @@
         league: "euro", team: "—", total_games: null, level: 1677,
         win_pct: 49, scores: 66.1, concedes: 70.4, pace: 136.4, gp30: 197, rank: "4/24",
         form: ["L","L","W","W","L"],
-        recent: [
-          {r:"W", score:"74-66", opp:"Plinter", date:"09/12"}
-        ],
+        recent: [{r:"W", score:"74-66", opp:"Plinter", date:"09/12"}],
         top_opp: [],
         next: { match: "AirMayo vs tapachan", when: "11/12 · 00:15", link: "https://bettrails.com/basket/euro/h2h/airmayo-vs-tapachan?lang=pt", minutes: 15 },
         note: "Level alto apesar de win rate próximo de 50%. Jogos de alto scoring (pace 136.4). Margem negativa — elástico alto, mas não a favor dele."
@@ -1589,8 +1056,7 @@
         league: "ggl", team: "—", total_games: null, level: 1911,
         win_pct: 67, scores: 59.9, concedes: 55.9, pace: 115.8, gp30: 190, rank: "1/108+",
         form: ["W","W","L","W","L"],
-        recent: [], top_opp: [],
-        next: null,
+        recent: [], top_opp: [], next: null,
         note: "Líder da GG League por level. Margem +4.0. Muito consistente em um ambiente de menor scoring."
       },
       "BULLSEYE": {
@@ -1603,13 +1069,13 @@
     };
 
     const TEAMS = {
-      "Philadelphia 76ers": { league: "nba", win_pct: 68, scores: 69.7, players: 3, note: "Time forte na NBA virtual. Três jogadores ativos; boa taxa de vitórias. Jogar com 76ers costuma ajudar o win rate." },
-      "Brooklyn Nets": { league: "nba", win_pct: 80, scores: 74.1, players: 1, note: "Melhor win % entre times NBA com volume. CHIEFKEEF carrega o time com scoring alto." },
-      "Utah Jazz": { league: "nba", win_pct: 48, scores: 68.9, players: 2, note: "Time mediano. Não dá grande vantagem; resultado depende mais do jogador." },
-      "Atlanta Hawks": { league: "nba", win_pct: 39, scores: 70.5, players: 1, note: "Time fraco no ranking. Fator negativo: win % baixo do time pesa contra." },
-      "Virtus Bologna": { league: "euro", win_pct: 87, scores: 81.7, players: 1, note: "Melhor time da Euro neste período. Thanos praticamente define o ranking do time — fator extremamente positivo." },
-      "Olympiacos": { league: "euro", win_pct: 53, scores: 65.2, players: 3, note: "Time sólido no meio da tabela. kouroukou se destaca dentro do elenco." },
-      "Bayern Munich": { league: "euro", win_pct: 14, scores: 61.7, players: 1, note: "Pior time da Euro neste recorte. Fator fortemente negativo — o time sofre muito e raramente vence." }
+      "Philadelphia 76ers": { league: "nba", win_pct: 68, scores: 69.7, players: 3, note: "Time forte na NBA virtual. Três jogadores ativos; boa taxa de vitórias." },
+      "Brooklyn Nets": { league: "nba", win_pct: 80, scores: 74.1, players: 1, note: "Melhor win % entre times NBA com volume. CHIEFKEEF carrega o time." },
+      "Utah Jazz": { league: "nba", win_pct: 48, scores: 68.9, players: 2, note: "Time mediano. Resultado depende mais do jogador." },
+      "Atlanta Hawks": { league: "nba", win_pct: 39, scores: 70.5, players: 1, note: "Time fraco no ranking. Fator negativo." },
+      "Virtus Bologna": { league: "euro", win_pct: 87, scores: 81.7, players: 1, note: "Melhor time da Euro neste período. Thanos define o ranking." },
+      "Olympiacos": { league: "euro", win_pct: 53, scores: 65.2, players: 3, note: "Time sólido. kouroukou se destaca." },
+      "Bayern Munich": { league: "euro", win_pct: 14, scores: 61.7, players: 1, note: "Pior time da Euro neste recorte. Fator fortemente negativo." }
     };
 
     const LISTS = {
@@ -1626,7 +1092,6 @@
 
     const LEAGUE_AVG_PACE = { nba: 133.2, euro: 129.8, ggl: 110.5 };
 
-    // Snapshot focado em jogos imminentes (não daqui a 10h)
     const TODAY_GAMES = {
       nba: {
         upcoming: [
@@ -1664,24 +1129,103 @@
       }
     };
 
-    // Avatars temáticos eBasketball / flashcard / desenho
-    const AVATARS = ["🏀","🔥","⭐","🏆","💪","🎯","⚡","🛡️","👑","🐺","🐉","🦁","🎨","🃏","📊","🕹️","✨","🚀","💎","🧩"];
 
-    const NBA_TEAMS = [
-      "Atlanta Hawks","Boston Celtics","Brooklyn Nets","Charlotte Hornets","Chicago Bulls",
-      "Cleveland Cavaliers","Dallas Mavericks","Denver Nuggets","Detroit Pistons","Golden State Warriors",
-      "Houston Rockets","Indiana Pacers","LA Clippers","Los Angeles Lakers","Memphis Grizzlies",
-      "Miami Heat","Milwaukee Bucks","Minnesota Timberwolves","New Orleans Pelicans","New York Knicks",
-      "Oklahoma City Thunder","Orlando Magic","Philadelphia 76ers","Phoenix Suns","Portland Trail Blazers",
-      "Sacramento Kings","San Antonio Spurs","Toronto Raptors","Utah Jazz","Washington Wizards"
+    // Realistic profile options: 3D ball + team crests
+    const AVATAR_PRESETS = [
+      { id: "ball3d", label: "Bola 3D", type: "ball" },
+      { id: "flame", label: "Fogo", type: "emoji", emoji: "🔥" },
+      { id: "trophy", label: "Troféu", type: "emoji", emoji: "🏆" },
+      { id: "star", label: "Estrela", type: "emoji", emoji: "⭐" },
+      { id: "crown", label: "Coroa", type: "emoji", emoji: "👑" },
+      { id: "bolt", label: "Raio", type: "emoji", emoji: "⚡" },
+      { id: "shield", label: "Escudo", type: "emoji", emoji: "🛡️" },
+      { id: "wolf", label: "Lobo", type: "emoji", emoji: "🐺" },
+      { id: "lion", label: "Leão", type: "emoji", emoji: "🦁" },
+      { id: "dragon", label: "Dragão", type: "emoji", emoji: "🐉" }
     ];
 
-    const EURO_TEAMS = [
-      "Anadolu Efes","AS Monaco","Baskonia","Bayern Munich","Crvena Zvezda",
-      "Fenerbahçe","Maccabi Tel Aviv","Olympiacos","Panathinaikos","Partizan",
-      "Real Madrid","Virtus Bologna","Barcelona","ALBA Berlin","Žalgiris",
-      "Olimpia Milano","Valencia","ASVEL","Hapoel Tel Aviv","Dubai Basketball"
-    ];
+    // All NBA + Euro crests (abbr + colors)
+    const TEAM_CRESTS = {
+      // NBA
+      "Atlanta Hawks": { abbr: "ATL", c1: "#E03A3E", c2: "#C1D32F" },
+      "Boston Celtics": { abbr: "BOS", c1: "#007A33", c2: "#BA9653" },
+      "Brooklyn Nets": { abbr: "BKN", c1: "#000000", c2: "#FFFFFF" },
+      "Charlotte Hornets": { abbr: "CHA", c1: "#1D1160", c2: "#00788C" },
+      "Chicago Bulls": { abbr: "CHI", c1: "#CE1141", c2: "#000000" },
+      "Cleveland Cavaliers": { abbr: "CLE", c1: "#860038", c2: "#FDBB30" },
+      "Dallas Mavericks": { abbr: "DAL", c1: "#00538C", c2: "#002B5E" },
+      "Denver Nuggets": { abbr: "DEN", c1: "#0E2240", c2: "#FEC524" },
+      "Detroit Pistons": { abbr: "DET", c1: "#C8102E", c2: "#1D42BA" },
+      "Golden State Warriors": { abbr: "GSW", c1: "#1D428A", c2: "#FFC72C" },
+      "Houston Rockets": { abbr: "HOU", c1: "#CE1141", c2: "#000000" },
+      "Indiana Pacers": { abbr: "IND", c1: "#002D62", c2: "#FDBB30" },
+      "LA Clippers": { abbr: "LAC", c1: "#C8102E", c2: "#1D428A" },
+      "Los Angeles Lakers": { abbr: "LAL", c1: "#552583", c2: "#FDB927" },
+      "Memphis Grizzlies": { abbr: "MEM", c1: "#5D76A9", c2: "#12173F" },
+      "Miami Heat": { abbr: "MIA", c1: "#98002E", c2: "#F9A01B" },
+      "Milwaukee Bucks": { abbr: "MIL", c1: "#00471B", c2: "#EEE1C6" },
+      "Minnesota Timberwolves": { abbr: "MIN", c1: "#0C2340", c2: "#236192" },
+      "New Orleans Pelicans": { abbr: "NOP", c1: "#0C2340", c2: "#C8102E" },
+      "New York Knicks": { abbr: "NYK", c1: "#006BB6", c2: "#F58426" },
+      "Oklahoma City Thunder": { abbr: "OKC", c1: "#007AC1", c2: "#EF3B24" },
+      "Orlando Magic": { abbr: "ORL", c1: "#0077C0", c2: "#C4CED4" },
+      "Philadelphia 76ers": { abbr: "PHI", c1: "#006BB6", c2: "#ED174C" },
+      "Phoenix Suns": { abbr: "PHX", c1: "#1D1160", c2: "#E56020" },
+      "Portland Trail Blazers": { abbr: "POR", c1: "#E03A3E", c2: "#000000" },
+      "Sacramento Kings": { abbr: "SAC", c1: "#5A2D81", c2: "#63727A" },
+      "San Antonio Spurs": { abbr: "SAS", c1: "#C4CED4", c2: "#000000" },
+      "Toronto Raptors": { abbr: "TOR", c1: "#CE1141", c2: "#000000" },
+      "Utah Jazz": { abbr: "UTA", c1: "#002B5C", c2: "#00471B" },
+      "Washington Wizards": { abbr: "WAS", c1: "#002B5C", c2: "#E31837" },
+      // EuroLeague (virtual roster)
+      "Anadolu Efes": { abbr: "EFS", c1: "#0033A0", c2: "#FFFFFF" },
+      "AS Monaco": { abbr: "ASM", c1: "#E30613", c2: "#FFFFFF" },
+      "Baskonia": { abbr: "BAS", c1: "#003DA5", c2: "#E31837" },
+      "Bayern Munich": { abbr: "BAY", c1: "#DC052D", c2: "#FFFFFF" },
+      "Crvena Zvezda": { abbr: "ZVE", c1: "#C8102E", c2: "#FFFFFF" },
+      "Fenerbahçe": { abbr: "FEN", c1: "#FFED00", c2: "#00205B" },
+      "Maccabi Tel Aviv": { abbr: "MTA", c1: "#FFD100", c2: "#0033A0" },
+      "Olympiacos": { abbr: "OLY", c1: "#D40000", c2: "#FFFFFF" },
+      "Panathinaikos": { abbr: "PAO", c1: "#006633", c2: "#FFFFFF" },
+      "Partizan": { abbr: "PAR", c1: "#000000", c2: "#FFFFFF" },
+      "Real Madrid": { abbr: "RMB", c1: "#FFFFFF", c2: "#00529F" },
+      "Virtus Bologna": { abbr: "VIR", c1: "#000000", c2: "#FFFFFF" },
+      "Barcelona": { abbr: "FCB", c1: "#A50044", c2: "#004D98" },
+      "ALBA Berlin": { abbr: "ALB", c1: "#FFCC00", c2: "#003DA5" },
+      "Žalgiris": { abbr: "ZAL", c1: "#006633", c2: "#FFFFFF" },
+      "Olimpia Milano": { abbr: "MIL", c1: "#E30613", c2: "#FFFFFF" },
+      "Valencia": { abbr: "VAL", c1: "#FF6600", c2: "#000000" },
+      "ASVEL": { abbr: "ASV", c1: "#000000", c2: "#FFFFFF" },
+      "Hapoel Tel Aviv": { abbr: "HTA", c1: "#E30613", c2: "#FFFFFF" },
+      "Dubai Basketball": { abbr: "DUB", c1: "#C9A227", c2: "#0A1628" }
+    };
+
+    const NBA_TEAMS = Object.keys(TEAM_CRESTS).filter(t => !["Anadolu Efes","AS Monaco","Baskonia","Bayern Munich","Crvena Zvezda","Fenerbahçe","Maccabi Tel Aviv","Olympiacos","Panathinaikos","Partizan","Real Madrid","Virtus Bologna","Barcelona","ALBA Berlin","Žalgiris","Olimpia Milano","Valencia","ASVEL","Hapoel Tel Aviv","Dubai Basketball"].includes(t));
+    const EURO_TEAMS = ["Anadolu Efes","AS Monaco","Baskonia","Bayern Munich","Crvena Zvezda","Fenerbahçe","Maccabi Tel Aviv","Olympiacos","Panathinaikos","Partizan","Real Madrid","Virtus Bologna","Barcelona","ALBA Berlin","Žalgiris","Olimpia Milano","Valencia","ASVEL","Hapoel Tel Aviv","Dubai Basketball"];
+
+    // Predicted hot matchups (print / hot) based on strength gap — updated with ranking snapshot
+    const HOT_MATCHUPS = {
+      now: [
+        { league: "nba", a: "HenCoc", b: "zer0", when: "00:15 · imminente", minutes: 15, link: "https://bettrails.com/basket/nba/h2h/hencoc-vs-zer0?lang=pt" },
+        { league: "nba", a: "HenCoc", b: "MaaaS1K", when: "00:50", minutes: 50, link: "https://bettrails.com/basket/nba/h2h/hencoc-vs-maaas1k?lang=pt" },
+        { league: "nba", a: "Sakaido", b: "MaaaS1K", when: "00:15 · imminente", minutes: 15, link: "https://bettrails.com/basket/nba/h2h/maaas1k-vs-sakaido?lang=pt" },
+        { league: "euro", a: "kouroukou", b: "HolyPurp", when: "00:30", minutes: 30, link: "https://bettrails.com/basket/euro/h2h/holypurp-vs-kouroukou?lang=pt" },
+        { league: "euro", a: "Thanos", b: "tapachan", when: "01:05", minutes: 65, link: "https://bettrails.com/basket/euro/h2h/tapachan-vs-thanos?lang=pt" },
+        { league: "euro", a: "Thanos", b: "HolyPurp", when: "recente form · forte", minutes: 90, link: "https://bettrails.com/basket/euro/h2h/holypurp-vs-thanos?lang=pt" }
+      ],
+      future: [
+        { league: "euro", a: "Thanos", b: "Tomstar", when: "quando cruzarem", minutes: 999, link: "https://bettrails.com/basket/euro/jugador/thanos?lang=pt", reason: "Print clássico: nível 1 vs fundo de tabela" },
+        { league: "euro", a: "Thanos", b: "AirMayo", when: "quando cruzarem", minutes: 999, link: "https://bettrails.com/basket/euro/h2h/airmayo-vs-thanos?lang=pt", reason: "Margem Thanos +19 vs margem negativa AirMayo" },
+        { league: "euro", a: "kouroukou", b: "Tomstar", when: "quando cruzarem", minutes: 999, link: "https://bettrails.com/basket/euro/jugador/kouroukou?lang=pt", reason: "2º da Euro vs pior win% da liga" },
+        { league: "euro", a: "Shustryak", b: "Tomstar", when: "quando cruzarem", minutes: 999, link: "https://bettrails.com/basket/euro/jugador/shustryak?lang=pt", reason: "Controle + eficiência vs margem −15" },
+        { league: "nba", a: "HenCoc", b: "Jovke", when: "quando cruzarem", minutes: 999, link: "https://bettrails.com/basket/nba/jugador/hencoc?lang=pt", reason: "Win 84% vs fase ruim / win baixo" },
+        { league: "nba", a: "HenCoc", b: "Dzojo", when: "quando cruzarem", minutes: 999, link: "https://bettrails.com/basket/nba/jugador/hencoc?lang=pt", reason: "Controle de ritmo vs pace alto sem margem" },
+        { league: "nba", a: "CHIEFKEEF", b: "Jovke", when: "quando cruzarem", minutes: 999, link: "https://bettrails.com/basket/nba/jugador/chiefkeef?lang=pt", reason: "Alto volume ofensivo vs zebra em má fase" },
+        { league: "nba", a: "Chime", b: "Jovke", when: "quando cruzarem", minutes: 999, link: "https://bettrails.com/basket/nba/jugador/chime?lang=pt", reason: "Win 81% estável vs ranking baixo" },
+        { league: "euro", a: "Josh", b: "Tomstar", when: "quando cruzarem", minutes: 999, link: "https://bettrails.com/basket/euro/jugador/josh?lang=pt", reason: "Win 75% + margem sólida vs Bayern/Tomstar" },
+        { league: "ggl", a: "TAAPZ", b: "BULLSEYE", when: "quando cruzarem", minutes: 999, link: "https://bettrails.com/basket/ggl/jugador/taapz?lang=pt", reason: "Líder GGL por level vs equilibrado" }
+      ]
+    };
 
     let currentPlayer = null;
     let hotFilter = "all";
@@ -1698,10 +1242,10 @@
     function getProfile() {
       try {
         return JSON.parse(localStorage.getItem(PROFILE_KEY) || "null") || {
-          name: "", avatar: "🏀", nbaTeams: [], euroTeams: []
+          name: "", avatarId: "ball3d", nbaTeams: [], euroTeams: []
         };
       } catch {
-        return { name: "", avatar: "🏀", nbaTeams: [], euroTeams: [] };
+        return { name: "", avatarId: "ball3d", nbaTeams: [], euroTeams: [] };
       }
     }
     function setProfile(p) { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); }
@@ -1743,12 +1287,10 @@
       const data = PLAYERS[name];
       const next = data?.next;
       const btn = document.getElementById("p-notify-btn");
-
       if (!("Notification" in window)) {
         alert("Seu navegador não suporta notificações. Use o Bettrails para alertas ao vivo (≤5 min).");
         return;
       }
-
       Notification.requestPermission().then(perm => {
         if (perm === "granted") {
           let list = getNotified();
@@ -1794,19 +1336,18 @@
       const margin = data.scores - data.concedes;
       const pace = data.pace;
       const avgPace = LEAGUE_AVG_PACE[league] || 130;
-
       if (margin >= 8 && pace < avgPace - 5) {
-        return { title: "Controle + Eficiência", desc: "Ganha com margem alta e jogos de scoring mais baixo. Estilo de controle e defesa sólida." };
+        return { title: "Controle + Eficiência", desc: "Ganha com margem alta e jogos de scoring mais baixo." };
       } else if (margin >= 8 && pace >= avgPace + 5) {
-        return { title: "Dominante Ofensivo", desc: "Marca muitos pontos, vence com folga e joga em ritmo alto. Estilo agressivo e dominante." };
+        return { title: "Dominante Ofensivo", desc: "Marca muitos pontos, vence com folga e joga em ritmo alto." };
       } else if (margin >= 4) {
-        return { title: "Vencedor Consistente", desc: "Mantém margem positiva de forma consistente. Bom equilíbrio entre ataque e defesa." };
+        return { title: "Vencedor Consistente", desc: "Mantém margem positiva de forma consistente." };
       } else if (margin > -2 && margin < 4) {
         return { title: "Equilibrado", desc: "Jogos apertados. Diferença pequena entre pontos marcados e sofridos." };
       } else if (margin <= -4 && pace > avgPace) {
-        return { title: "Alto Scoring / Volátil", desc: "Jogos de muitos pontos, mas sofre bastante. Estilo aberto e de alto risco." };
+        return { title: "Alto Scoring / Volátil", desc: "Jogos de muitos pontos, mas sofre bastante." };
       } else if (data.concedes < (avgPace / 2 - 5)) {
-        return { title: "Defensivo", desc: "Foco em limitar o ataque adversário. Concede poucos pontos." };
+        return { title: "Defensivo", desc: "Foco em limitar o ataque adversário." };
       }
       return { title: "Em desenvolvimento", desc: "Números ainda em construção ou fase irregular." };
     }
@@ -1822,29 +1363,23 @@
       }
       const margin = data.scores - data.concedes;
       const avgPace = LEAGUE_AVG_PACE[league] || 130;
-
       if (data.win_pct >= 70) strengths.push("Win rate alto (" + data.win_pct + "%) — vence com frequência");
       else if (data.win_pct >= 55) strengths.push("Win rate sólido (" + data.win_pct + "%)");
       else if (data.win_pct < 40) weaknesses.push("Win rate baixo (" + data.win_pct + "%) — perde a maioria");
-
       if (margin >= 8) strengths.push("Margem forte (+" + margin.toFixed(1) + ") — costuma vencer com folga");
       else if (margin >= 3) strengths.push("Margem positiva (+" + margin.toFixed(1) + ")");
       else if (margin <= -5) weaknesses.push("Margem negativa (" + margin.toFixed(1) + ") — sofre mais do que marca");
       else if (margin < 0) weaknesses.push("Margem levemente negativa");
-
       if (data.concedes <= avgPace / 2 - 3) strengths.push("Defesa forte — concede poucos pontos (" + data.concedes + ")");
       else if (data.concedes >= avgPace / 2 + 5) weaknesses.push("Defesa frágil — concede muitos pontos (" + data.concedes + ")");
-
       if (data.scores >= (avgPace / 2 + 8)) strengths.push("Alto poder de scoring (" + data.scores + " pts/jogo)");
       else if (data.scores <= avgPace / 2 - 5) weaknesses.push("Scoring baixo para a média da liga");
-
       if (data.pace >= avgPace + 8) {
         strengths.push("Pace alto (" + data.pace + ") — jogos elásticos / over");
         if (margin < 2) weaknesses.push("Ritmo alto sem margem — volatilidade contra ele");
       } else if (data.pace <= avgPace - 8) {
         strengths.push("Pace baixo (" + data.pace + ") — controle e under possível");
       }
-
       if (data.level && data.level >= 1800) strengths.push("Level alto (" + data.level + ") no ranking da liga");
       if (data.rank && (data.rank.startsWith("1/") || data.rank.startsWith("2/") || data.rank.startsWith("3/"))) {
         strengths.push("Top do ranking (" + data.rank + ")");
@@ -1852,14 +1387,11 @@
       if (data.rank && (data.rank.includes("/24") || data.rank.includes("/32")) && parseInt(data.rank) >= 20) {
         weaknesses.push("Ranking baixo (" + data.rank + ")");
       }
-
       const recentL = (data.form || []).filter(r => r === "L").length;
       if (recentL >= 6) weaknesses.push("Forma recente ruim (" + recentL + " derrotas nos últimos jogos)");
       else if ((data.form || []).slice(0,5).every(r => r === "W")) strengths.push("Sequência recente de vitórias");
-
       if (!strengths.length) strengths.push("Perfil equilibrado — sem destaque extremo");
       if (!weaknesses.length) weaknesses.push("Sem ponto fraco claro nos números atuais");
-
       return { strengths, weaknesses };
     }
 
@@ -1868,124 +1400,149 @@
       return +(p.scores - p.concedes).toFixed(1);
     }
 
-    // ---- Hot games logic (favoritos + forma + próximos) ----
-    function buildHotItems() {
-      const favs = getFavorites();
-      const items = [];
 
-      favs.forEach(name => {
-        const p = PLAYERS[name];
-        if (!p) {
-          items.push({
-            name, type: "soon", status: "Monitorar",
-            detail: "Dados parciais. Abra no Bettrails para status ao vivo.",
-            link: URLS[getLeague(name)] + slug(name) + "?lang=pt"
-          });
-          return;
-        }
-
-        const recentL = (p.form || []).slice(0, 4).filter(r => r === "L").length;
-        const margin = marginOf(p);
-
-        if (p.next && (p.next.minutes == null || p.next.minutes <= 40)) {
-          items.push({
-            name, type: "soon", status: "Em breve · " + (p.next.when || ""),
-            detail: p.next.match + " — prepare o alerta no Bettrails (≤5 min).",
-            link: p.next.link || (URLS[p.league] + slug(name) + "?lang=pt")
-          });
-        }
-
-        // Ilustrativo: forma ruim = "em risco / perdendo tendência"
-        if (recentL >= 3 || (p.win_pct != null && p.win_pct < 40)) {
-          items.push({
-            name, type: "losing", status: "Tendência negativa",
-            detail: recentL + " derrotas recentes · margem " + (margin > 0 ? "+" : "") + margin + ". Favorito sob pressão — confira ao vivo no Bettrails.",
-            link: URLS[p.league] + slug(name) + "?lang=pt"
-          });
-        }
-
-        // Placar elástico a favor
-        if (margin >= 8 && p.pace >= (LEAGUE_AVG_PACE[p.league] || 130) - 2) {
-          items.push({
-            name, type: "blowout", status: "Elástico a favor",
-            detail: "Margem +" + margin + " · pace " + p.pace + ". Quando joga, costuma abrir vantagem grande.",
-            link: URLS[p.league] + slug(name) + "?lang=pt"
-          });
-        } else if (margin >= 10) {
-          items.push({
-            name, type: "blowout", status: "Dominante",
-            detail: "Margem +" + margin + ". Placar elástico costuma sair a favor deste jogador.",
-            link: URLS[p.league] + slug(name) + "?lang=pt"
-          });
-        }
-      });
-
-      // Se não há favoritos, mostrar exemplos educativos
-      if (!favs.length) {
-        items.push({
-          name: "HenCoc", type: "blowout", status: "Exemplo · Elástico a favor",
-          detail: "Favorite jogadores para ver alertas reais de risco ou domínio aqui.",
-          link: URLS.nba + "hencoc?lang=pt"
-        });
-        items.push({
-          name: "Tomstar", type: "losing", status: "Exemplo · Tendência negativa",
-          detail: "Win 14% e margem -15. Quando favoritado, apareceria como jogo quente de risco.",
-          link: URLS.euro + "tomstar?lang=pt"
-        });
+    function playerStrength(name) {
+      const p = PLAYERS[name];
+      if (!p || p.win_pct == null) return { score: 40, margin: 0, formScore: 0, label: "parcial" };
+      const margin = (p.scores || 0) - (p.concedes || 0);
+      const form = p.form || [];
+      const recentW = form.slice(0, 5).filter(r => r === "W").length;
+      const formScore = recentW * 4;
+      let rankBoost = 0;
+      if (p.rank) {
+        const n = parseInt(String(p.rank).split("/")[0], 10);
+        if (n === 1) rankBoost = 18;
+        else if (n === 2) rankBoost = 12;
+        else if (n === 3) rankBoost = 8;
+        else if (n <= 5) rankBoost = 5;
+        else if (n >= 20) rankBoost = -10;
       }
+      const score = (p.win_pct || 50) * 0.55 + margin * 2.2 + formScore + rankBoost + (p.level ? Math.min(12, (p.level - 1500) / 40) : 0);
+      return { score, margin, formScore, label: p.win_pct + "% · m " + (margin > 0 ? "+" : "") + margin.toFixed(1) };
+    }
 
-      return items;
+    function classifyMatchup(a, b) {
+      const sa = playerStrength(a);
+      const sb = playerStrength(b);
+      let fav = a, dog = b, favS = sa, dogS = sb;
+      if (sb.score > sa.score) { fav = b; dog = a; favS = sb; dogS = sa; }
+      const gap = favS.score - dogS.score;
+      const expectedCover = Math.max(3, Math.min(18, Math.round(favS.margin - dogS.margin + gap / 8)));
+      let tier = "cold";
+      if (gap >= 28 || (favS.margin >= 12 && gap >= 18)) tier = "print";
+      else if (gap >= 14 || (favS.margin >= 7 && gap >= 10)) tier = "hot";
+      else if (gap >= 8) tier = "lean";
+      return { fav, dog, gap, expectedCover, tier, favS, dogS };
+    }
+
+    function buildHotFromList(list) {
+      return list.map(m => {
+        const c = classifyMatchup(m.a, m.b);
+        const reason = m.reason || (
+          c.tier === "print"
+            ? "Gap grande (" + c.gap.toFixed(0) + "). Favorito " + c.fav + " deve cobrir handicap típico (~−" + c.expectedCover + ")."
+            : c.tier === "hot"
+            ? "Momento favorece " + c.fav + " (" + c.favS.label + ") vs " + c.dog + " (" + c.dogS.label + "). Tendência a cobrir ~−" + c.expectedCover + "."
+            : "Leve vantagem de " + c.fav + ". Pode ser jogo frio se a forma do dia inverter."
+        );
+        return {
+          ...m,
+          ...c,
+          reason,
+          when: m.when,
+          minutes: m.minutes
+        };
+      }).filter(x => x.tier === "print" || x.tier === "hot" || x.tier === "lean")
+        .sort((a, b) => {
+          const order = { print: 0, hot: 1, lean: 2, cold: 3 };
+          return (order[a.tier] - order[b.tier]) || (b.gap - a.gap);
+        });
+    }
+
+    function renderHotCard(it) {
+      const badge = it.tier === "print"
+        ? '<span class="print-badge">PRINT</span>'
+        : it.tier === "hot"
+        ? '<span class="hot-badge">QUENTE</span>'
+        : '<span class="cold-badge">LEAN</span>';
+      const cls = it.tier === "print" ? "print" : it.tier === "hot" ? "hot" : "";
+      return `
+        <div class="hot-match-card ${cls}">
+          <div class="match-line">
+            <div class="match-names">
+              <span class="fav-side">${it.fav}</span> vs ${it.dog}
+            </div>
+            ${badge}
+          </div>
+          <div class="edge">${it.reason}</div>
+          <div class="meta-row">
+            <span>⭐ Fav: <strong>${it.fav}</strong> (${it.favS.label})</span>
+            <span>Handicap est.: <strong>−${it.expectedCover}</strong></span>
+            <span>${it.when || ""}</span>
+            <a href="${it.link}" target="_blank" class="btn-secondary" style="text-decoration:none;margin-left:auto">Bettrails</a>
+          </div>
+        </div>
+      `;
     }
 
     function renderHotSummary() {
       const el = document.getElementById("hot-summary");
-      const items = buildHotItems().slice(0, 4);
-      if (!items.length) {
-        el.innerHTML = '<p class="empty-fav">Favorite jogadores para ver jogos quentes (perdendo ou elástico a favor).</p>';
+      const now = buildHotFromList(HOT_MATCHUPS.now).slice(0, 4);
+      if (!now.length) {
+        el.innerHTML = '<p class="empty-fav">Sem jogos quentes no snapshot — veja a lista completa 🔥.</p>';
         return;
       }
-      el.innerHTML = items.map(it => {
-        const cls = it.type === "losing" ? "losing" : it.type === "blowout" ? "blowout" : "";
+      updateHotFab();
+      el.innerHTML = now.map(it => {
+        const cls = it.tier === "print" ? "blowout" : it.tier === "hot" ? "" : "";
+        const tag = it.tier === "print" ? "PRINT" : it.tier === "hot" ? "QUENTE" : "LEAN";
         return `
           <div class="hot-banner ${cls}">
-            <strong>${it.name}</strong>
-            <span>${it.status}</span>
-            <span style="color:var(--muted);font-size:0.82rem">${it.detail.slice(0,80)}${it.detail.length>80?"…":""}</span>
-            <button class="btn-secondary" style="margin-left:auto" onclick="selectPlayer('${it.name}')">Ver</button>
+            <strong>${it.fav} vs ${it.dog}</strong>
+            <span>${tag}</span>
+            <span style="color:var(--muted);font-size:0.82rem">cobre ~−${it.expectedCover} · ${it.when || ""}</span>
+            <button class="btn-secondary" style="margin-left:auto" onclick="showHotView()">Ver</button>
           </div>
         `;
       }).join("");
     }
 
-    function renderHotList() {
-      const el = document.getElementById("hot-list");
-      let items = buildHotItems();
-      if (hotFilter !== "all") items = items.filter(i => i.type === hotFilter);
-      if (!items.length) {
-        el.innerHTML = '<p class="empty-fav">Nenhum item neste filtro. Favorite mais jogadores ou troque o filtro.</p>';
-        return;
+    function renderHotLists() {
+      updateHotFab();
+      const nowItems = buildHotFromList(HOT_MATCHUPS.now);
+      const futItems = buildHotFromList(HOT_MATCHUPS.future);
+      const nowEl = document.getElementById("hot-list-now");
+      const futEl = document.getElementById("hot-list-future");
+      if (nowEl) {
+        nowEl.innerHTML = nowItems.length
+          ? nowItems.map(renderHotCard).join("")
+          : '<p class="empty-fav">Nenhum confronto quente imminente no snapshot.</p>';
       }
-      el.innerHTML = items.map(it => {
-        const cls = it.type === "losing" ? "losing" : it.type === "blowout" ? "blowout" : "";
-        return `
-          <div class="hot-card ${cls}" onclick="selectPlayer('${it.name}')">
-            <div class="status">${it.status}</div>
-            <div class="player">${it.name}</div>
-            <div class="detail">${it.detail}</div>
-            <div style="margin-top:0.55rem">
-              <a href="${it.link}" target="_blank" class="btn-secondary" style="text-decoration:none" onclick="event.stopPropagation()">Bettrails</a>
-            </div>
-          </div>
-        `;
-      }).join("");
+      if (futEl) {
+        futEl.innerHTML = futItems.length
+          ? futItems.map(renderHotCard).join("")
+          : '<p class="empty-fav">Sem previsões futuras no momento.</p>';
+      }
     }
 
-    function filterHot(f) {
-      hotFilter = f;
-      document.querySelectorAll("[data-hot-filter]").forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-hot-filter") === f);
+    let hotSection = "now";
+    function showHotSection(sec) {
+      hotSection = sec;
+      document.querySelectorAll("[data-hot-section]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-hot-section") === sec);
       });
-      renderHotList();
+      const nowB = document.getElementById("hot-now-block");
+      const futB = document.getElementById("hot-future-block");
+      if (sec === "now") {
+        nowB.classList.remove("hidden");
+        futB.classList.add("hidden");
+      } else if (sec === "future") {
+        nowB.classList.add("hidden");
+        futB.classList.remove("hidden");
+      } else {
+        nowB.classList.remove("hidden");
+        futB.classList.remove("hidden");
+      }
     }
 
     function showHotView() {
@@ -1993,7 +1550,8 @@
       document.getElementById("player-detail").classList.add("hidden");
       document.getElementById("hot-view").classList.remove("hidden");
       document.getElementById("hot-nav-btn").classList.add("active");
-      renderHotList();
+      renderHotLists();
+      showHotSection(hotSection || "now");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -2001,17 +1559,14 @@
       const favs = getFavorites();
       const listEl = document.getElementById("fav-list");
       const alertsEl = document.getElementById("fav-alerts");
-
       if (!favs.length) {
         listEl.innerHTML = '<p class="empty-fav">Nenhum favorito ainda. Abra um jogador e toque em ☆ para salvar.</p>';
         alertsEl.innerHTML = "";
         return;
       }
-
       listEl.innerHTML = favs.map(name => {
         return `<div class="fav-chip" onclick="selectPlayer('${name}')"><span class="star">★</span> ${name}</div>`;
       }).join("");
-
       const alerts = [];
       favs.forEach(name => {
         const p = PLAYERS[name];
@@ -2019,7 +1574,6 @@
           alerts.push({ name, match: p.next.match, when: p.next.when });
         }
       });
-
       if (alerts.length) {
         alertsEl.innerHTML = alerts.map(a => `
           <div class="alert-banner">
@@ -2042,14 +1596,12 @@
         { name: "kouroukou", reason: "Margem +11.1, defesa sólida (58.7 sofridos). 2º da Euro. Consistente e eficiente." },
         { name: "Shustryak", reason: "Win 79%, margem +9.3 e pace baixo (121). Controle + eficiência puro." }
       ];
-
       const bad = [
         { name: "Tomstar", reason: "Pace 138.4 (alto) mas margem -15 e win 14%. Placar elástico quase sempre desfavorável. Bom para over de pontos." },
         { name: "AirMayo", reason: "Pace 136.4 e level alto, porém margem negativa e win ~49%. Jogos abertos, resultado incerto." },
         { name: "Dzojo", reason: "Pace 142.1 (muito alto) com margem levemente negativa. Volatilidade alta, pouco favorável a ele." },
         { name: "Jovke", reason: "Pace 136+ e fase ruim (win baixo). Concede mais do que marca. Elástico alto e desfavorável." }
       ];
-
       const goodEl = document.getElementById("rec-good");
       goodEl.innerHTML = good.map(item => {
         const p = PLAYERS[item.name];
@@ -2073,7 +1625,6 @@
           </div>
         `;
       }).join("");
-
       const badEl = document.getElementById("rec-bad");
       badEl.innerHTML = bad.map(item => {
         const p = PLAYERS[item.name];
@@ -2101,17 +1652,13 @@
 
     function renderTodayGames() {
       const favs = getFavorites();
-
       function isFavGame(players) {
         return players && players.some(p => favs.includes(p));
       }
-
       function renderLeague(key, containerId, bestId) {
         const data = TODAY_GAMES[key];
-        // Prioriza jogos imminentes (≤ 60 min no snapshot)
         const imminent = data.upcoming.filter(g => g.minutes != null && g.minutes <= 60);
         const show = imminent.length ? imminent : data.upcoming.slice(0, 3);
-
         const up = show.map(g => {
           const fav = isFavGame(g.players);
           const imm = g.minutes != null && g.minutes <= 20;
@@ -2124,21 +1671,18 @@
           </div>
         `;
         }).join("");
-
         const rec = data.recent.slice(0, 3).map(g => `
           <div class="game-item">
             <span class="game-time">${g.date}</span>
             <span class="game-match" style="font-weight:500;color:var(--muted)">${g.score}</span>
           </div>
         `).join("");
-
         document.getElementById(containerId).innerHTML = `
           <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.35rem;">Mais próximos (snapshot)</div>
           ${up || '<div class="empty-fav">Nenhum jogo próximo no snapshot — veja Bettrails.</div>'}
           <div style="font-size:0.75rem;color:var(--muted);margin:0.6rem 0 0.35rem;">Últimos resultados</div>
           ${rec}
         `;
-
         document.getElementById(bestId).innerHTML = data.best.map(b => `
           <div class="game-item highlight">
             <span class="game-match">${b.match}</span>
@@ -2146,7 +1690,6 @@
           <div style="font-size:0.78rem;color:var(--muted);margin:-0.15rem 0 0.45rem 0.2rem;">${b.reason}</div>
         `).join("");
       }
-
       renderLeague("nba", "games-nba", "best-nba");
       renderLeague("euro", "games-euro", "best-euro");
     }
@@ -2155,32 +1698,21 @@
       currentPlayer = name;
       const data = PLAYERS[name];
       const league = data ? data.league : getLeague(name);
-      const detail = document.getElementById("player-detail");
-      const homeView = document.getElementById("home-view");
-      const hotView = document.getElementById("hot-view");
-
-      detail.classList.remove("hidden");
-      homeView.classList.add("hidden");
-      hotView.classList.add("hidden");
+      document.getElementById("player-detail").classList.remove("hidden");
+      document.getElementById("home-view").classList.add("hidden");
+      document.getElementById("hot-view").classList.add("hidden");
       document.getElementById("hot-nav-btn").classList.remove("active");
-
       history.pushState({ player: name }, "", "#player=" + encodeURIComponent(name));
-
       document.getElementById("p-name").textContent = name;
       updateFavButton(name);
-
       const team = data?.team || "—";
       const total = data?.total_games ? data.total_games.toLocaleString("pt-BR") + " jogos na carreira" : "Dados parciais (últimos 30 dias)";
       document.getElementById("p-meta").innerHTML = league.toUpperCase() + " · " + team + " · " + total + ' · <a href="' + URLS[league] + slug(name) + '?lang=pt" target="_blank">perfil completo</a>';
       document.getElementById("p-link").href = URLS[league] + slug(name) + "?lang=pt";
-
       document.getElementById("p-status").innerHTML = `
         <span class="status-badge">📊 Últimos 30 dias</span>
-        <a href="https://bettrails.com/basket/hoy?lang=pt" target="_blank" class="status-badge">
-          🔴 Jogos ao vivo / ≤5 min
-        </a>
+        <a href="https://bettrails.com/basket/hoy?lang=pt" target="_blank" class="status-badge">🔴 Jogos ao vivo / ≤5 min</a>
       `;
-
       const nextBox = document.getElementById("p-next-game");
       const notifyBtn = document.getElementById("p-notify-btn");
       if (data?.next) {
@@ -2199,15 +1731,12 @@
       } else {
         nextBox.classList.add("hidden");
       }
-
       const style = getPlayStyle(data, league);
       document.getElementById("p-style-value").textContent = style.title;
       document.getElementById("p-style-desc").textContent = style.desc;
-
       const sw = getStrengthsWeaknesses(data, league);
       document.getElementById("p-strengths").innerHTML = sw.strengths.map(s => `<li>${s}</li>`).join("");
       document.getElementById("p-weaknesses").innerHTML = sw.weaknesses.map(w => `<li>${w}</li>`).join("");
-
       const teamFactor = document.getElementById("p-team-factor");
       if (data?.team && data.team !== "—" && TEAMS[data.team]) {
         const t = TEAMS[data.team];
@@ -2222,11 +1751,9 @@
       } else {
         teamFactor.classList.add("hidden");
       }
-
       const margin = data ? (data.scores - data.concedes).toFixed(1) : "—";
       const marginClass = data ? (data.scores - data.concedes > 0 ? "green" : data.scores - data.concedes < 0 ? "red" : "yellow") : "";
       const winClass = data ? (data.win_pct >= 60 ? "green" : data.win_pct >= 45 ? "yellow" : "red") : "";
-
       let statsHtml = "";
       if (data) {
         statsHtml = `
@@ -2242,19 +1769,16 @@
           <div class="stat-box" style="grid-column:1/-1">
             <div class="label">Dados detalhados</div>
             <div class="number" style="font-size:1rem;margin-top:0.5rem;color:var(--muted)">Estatísticas completas no Bettrails</div>
-            <div class="sub" style="margin-top:0.5rem">Clique em "Ver no Bettrails" para win %, médias, forma e histórico.</div>
           </div>
         `;
       }
       document.getElementById("p-stats").innerHTML = statsHtml;
-
       const formEl = document.getElementById("p-form");
       if (data?.form?.length) {
         formEl.innerHTML = data.form.map(r => `<div class="form-pill ${r}">${r}</div>`).join("");
       } else {
         formEl.innerHTML = '<span style="color:var(--muted);font-size:0.88rem">Forma no Bettrails</span>';
       }
-
       const gamesEl = document.getElementById("p-games");
       if (data?.recent?.length) {
         gamesEl.innerHTML = data.recent.map(g => `
@@ -2268,14 +1792,12 @@
       } else {
         gamesEl.innerHTML = '<div style="color:var(--muted);font-size:0.88rem">Jogos recentes no Bettrails</div>';
       }
-
       const oppsEl = document.getElementById("p-opps");
       if (data?.top_opp?.length) {
         oppsEl.innerHTML = data.top_opp.map(o => `<div class="opp-chip">${o.name}<span>${o.meetings} jogos</span></div>`).join("");
       } else {
         oppsEl.innerHTML = '<span style="color:var(--muted);font-size:0.88rem">Oponentes no Bettrails</span>';
       }
-
       const insight = document.getElementById("p-insight");
       if (data?.note) {
         insight.innerHTML = `
@@ -2284,12 +1806,8 @@
           (total ${data.pace}). Margem de <strong>${margin > 0 ? "+" : ""}${margin}</strong> pts por jogo.
         `;
       } else {
-        insight.innerHTML = `
-          <strong>Perfil parcial:</strong> Dados completos ainda não embutidos.
-          Use <strong>Ver no Bettrails</strong> para estatísticas oficiais, forma e próximos jogos.
-        `;
+        insight.innerHTML = `<strong>Perfil parcial:</strong> Use <strong>Ver no Bettrails</strong> para estatísticas oficiais.`;
       }
-
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -2305,65 +1823,190 @@
       renderProfileBar();
     }
 
-    // ---- Profile ----
+
+    function crestHTML(team, sizeClass) {
+      const c = TEAM_CRESTS[team];
+      if (!c) return '<div class="crest ' + (sizeClass||'') + '" style="background:#333">' + (team||'?').slice(0,3) + '</div>';
+      const bg = 'linear-gradient(145deg, ' + c.c1 + ', ' + c.c2 + ')';
+      const color = (c.c1 === '#FFFFFF' || c.c1 === '#FFED00' || c.c1 === '#FFD100' || c.c1 === '#FFCC00' || c.c1 === '#C4CED4') ? '#111' : '#fff';
+      return '<div class="crest ' + (sizeClass||'') + '" style="background:' + bg + ';color:' + color + '">' + c.abbr + '</div>';
+    }
+
+    function avatarHTML(avatarId, sizeClass) {
+      if (!avatarId || avatarId === 'ball3d') {
+        const sz = sizeClass === 'lg' ? 'width:48px;height:48px' : sizeClass === 'sm' ? 'width:36px;height:36px' : 'width:44px;height:44px';
+        return '<div class="ball-3d" style="' + sz + '"></div>';
+      }
+      if (TEAM_CRESTS[avatarId]) return crestHTML(avatarId, sizeClass || 'sm');
+      const preset = AVATAR_PRESETS.find(a => a.id === avatarId);
+      if (preset && preset.type === 'emoji') {
+        return '<span style="font-size:' + (sizeClass === 'lg' ? '1.7rem' : '1.4rem') + '">' + preset.emoji + '</span>';
+      }
+      return '<div class="ball-3d" style="width:44px;height:44px"></div>';
+    }
+
     function renderProfileBar() {
       const p = getProfile();
-      document.getElementById("profile-avatar-display").textContent = p.avatar || "🏀";
-      document.getElementById("profile-name-display").textContent = p.name || "Visitante";
+      const avatarId = p.avatarId || p.avatar || 'ball3d';
+      const inner = document.getElementById('fab-avatar-inner');
+      // keep flame + badge; only swap center content
+      const cornerAvatar = document.getElementById('profile-corner-avatar');
+      if (cornerAvatar) {
+        // rebuild center without removing flame/badge structure
+        let center = cornerAvatar.querySelector('.ball-3d, .crest, span[style]');
+        // remove old center visuals except flame and badge
+        Array.from(cornerAvatar.children).forEach(ch => {
+          if (!ch.classList.contains('hot-flame') && !ch.classList.contains('hot-badge-count')) {
+            ch.remove();
+          }
+        });
+        const temp = document.createElement('div');
+        temp.innerHTML = avatarHTML(avatarId, 'lg');
+        const node = temp.firstChild;
+        if (node) {
+          // insert before badge
+          const badge = cornerAvatar.querySelector('.hot-badge-count');
+          if (badge) cornerAvatar.insertBefore(node, badge);
+          else cornerAvatar.appendChild(node);
+        }
+      }
+      const cornerName = document.getElementById('profile-corner-name');
+      if (cornerName) {
+        // name shown when not hot; updateHotFab may override label
+        if (!document.getElementById('profile-corner').classList.contains('hot-alert')) {
+          cornerName.textContent = p.name || 'Perfil';
+        }
+      }
+      const display = document.getElementById('profile-avatar-display');
+      if (display) display.innerHTML = avatarHTML(avatarId, 'sm');
+      const nameEl = document.getElementById('profile-name-display');
+      if (nameEl) nameEl.textContent = p.name || 'Visitante';
       const teams = [...(p.nbaTeams || []), ...(p.euroTeams || [])];
-      document.getElementById("profile-teams-display").textContent =
-        teams.length ? teams.slice(0, 4).join(" · ") + (teams.length > 4 ? "…" : "") : "Configure times favoritos no perfil →";
+      const teamsEl = document.getElementById('profile-teams-display');
+      if (teamsEl) {
+        teamsEl.textContent = teams.length
+          ? teams.slice(0, 4).join(' · ') + (teams.length > 4 ? '…' : '')
+          : 'Configure times favoritos no perfil →';
+      }
+      updateHotFab();
+    }
+
+    function updateHotFab() {
+      const corner = document.getElementById('profile-corner');
+      const badge = document.getElementById('hot-badge-count');
+      const nameEl = document.getElementById('profile-corner-name');
+      if (!corner) return;
+      const nowItems = buildHotFromList(HOT_MATCHUPS.now).filter(x => x.tier === 'print' || x.tier === 'hot');
+      const count = nowItems.length;
+      if (count > 0) {
+        corner.classList.add('hot-alert');
+        if (badge) badge.textContent = String(count);
+        if (nameEl) nameEl.textContent = count === 1 ? '1 quente' : count + ' quentes';
+        corner.title = 'Há ' + count + ' jogo(s) quente(s) agora — toque para ver';
+      } else {
+        corner.classList.remove('hot-alert');
+        if (badge) badge.textContent = '0';
+        const p = getProfile();
+        if (nameEl) nameEl.textContent = p.name || 'Perfil';
+        corner.title = 'Sem jogos quentes no momento · toque longo ou use 👤 para perfil';
+      }
     }
 
     function openProfile() {
       const p = getProfile();
-      document.getElementById("prof-name").value = p.name || "";
-      const grid = document.getElementById("avatar-grid");
-      grid.innerHTML = AVATARS.map(a => `
-        <div class="avatar-opt ${a === (p.avatar || "🏀") ? "selected" : ""}" data-avatar="${a}" onclick="selectAvatar('${a}')">${a}</div>
-      `).join("");
+      document.getElementById('prof-name').value = p.name || '';
+      const current = p.avatarId || p.avatar || 'ball3d';
+      const grid = document.getElementById('avatar-grid');
+      let picks = '';
+      AVATAR_PRESETS.forEach(a => {
+        const inner = a.type === 'ball'
+          ? '<div class="ball-3d" style="width:44px;height:44px"></div>'
+          : '<span style="font-size:1.6rem">' + a.emoji + '</span>';
+        picks += '<div class="avatar-pick' + (current === a.id ? ' selected' : '') + '" data-avatar="' + a.id + '">' + inner + '<span class="label">' + a.label + '</span></div>';
+      });
+      Object.keys(TEAM_CRESTS).forEach(team => {
+        const esc = team.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+        picks += '<div class="avatar-pick' + (current === team ? ' selected' : '') + '" data-avatar="' + esc + '">' + crestHTML(team, 'sm') + '<span class="label">' + esc + '</span></div>';
+      });
+      grid.innerHTML = picks;
+      grid.className = 'avatar-pick-grid';
 
-      const nbaEl = document.getElementById("nba-teams");
-      nbaEl.innerHTML = NBA_TEAMS.map(t => `
-        <div class="team-chip ${(p.nbaTeams || []).includes(t) ? "selected" : ""}" data-team="${t}" data-league="nba" onclick="toggleTeamChip(this)">${t}</div>
-      `).join("");
+      // event delegation — no inline onclick (fixes save + special chars)
+      grid.onclick = function(e) {
+        const pick = e.target.closest('.avatar-pick');
+        if (!pick) return;
+        grid.querySelectorAll('.avatar-pick').forEach(x => x.classList.remove('selected'));
+        pick.classList.add('selected');
+      };
 
-      const euroEl = document.getElementById("euro-teams");
-      euroEl.innerHTML = EURO_TEAMS.map(t => `
-        <div class="team-chip ${(p.euroTeams || []).includes(t) ? "selected" : ""}" data-team="${t}" data-league="euro" onclick="toggleTeamChip(this)">${t}</div>
-      `).join("");
+      const nbaEl = document.getElementById('nba-teams');
+      nbaEl.innerHTML = NBA_TEAMS.map(t =>
+        '<div class="team-chip' + ((p.nbaTeams || []).includes(t) ? ' selected' : '') + '" data-team="' + t + '">' + t + '</div>'
+      ).join('');
+      nbaEl.onclick = function(e) {
+        const chip = e.target.closest('.team-chip');
+        if (chip) chip.classList.toggle('selected');
+      };
 
-      document.getElementById("profile-modal").classList.remove("hidden");
+      const euroEl = document.getElementById('euro-teams');
+      euroEl.innerHTML = EURO_TEAMS.map(t =>
+        '<div class="team-chip' + ((p.euroTeams || []).includes(t) ? ' selected' : '') + '" data-team="' + t + '">' + t + '</div>'
+      ).join('');
+      euroEl.onclick = function(e) {
+        const chip = e.target.closest('.team-chip');
+        if (chip) chip.classList.toggle('selected');
+      };
+
+      document.getElementById('profile-modal').classList.remove('hidden');
     }
 
     function closeProfile() {
-      document.getElementById("profile-modal").classList.add("hidden");
+      document.getElementById('profile-modal').classList.add('hidden');
     }
 
-    window.selectAvatar = function(a) {
-      document.querySelectorAll(".avatar-opt").forEach(el => {
-        el.classList.toggle("selected", el.getAttribute("data-avatar") === a);
-      });
-    };
-
-    window.toggleTeamChip = function(el) {
-      el.classList.toggle("selected");
-    };
-
     function saveProfile() {
-      const name = document.getElementById("prof-name").value.trim().slice(0, 24);
-      const avatarEl = document.querySelector(".avatar-opt.selected");
-      const avatar = avatarEl ? avatarEl.getAttribute("data-avatar") : "🏀";
-      const nbaTeams = [...document.querySelectorAll("#nba-teams .team-chip.selected")].map(el => el.getAttribute("data-team"));
-      const euroTeams = [...document.querySelectorAll("#euro-teams .team-chip.selected")].map(el => el.getAttribute("data-team"));
-      setProfile({ name, avatar, nbaTeams, euroTeams });
+      const name = document.getElementById('prof-name').value.trim().slice(0, 24);
+      const sel = document.querySelector('#avatar-grid .avatar-pick.selected');
+      let avatarId = sel ? sel.getAttribute('data-avatar') : 'ball3d';
+      if (avatarId) avatarId = avatarId.replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<');
+      const nbaTeams = [...document.querySelectorAll('#nba-teams .team-chip.selected')].map(el => el.getAttribute('data-team'));
+      const euroTeams = [...document.querySelectorAll('#euro-teams .team-chip.selected')].map(el => el.getAttribute('data-team'));
+      setProfile({ name, avatarId, nbaTeams, euroTeams });
       closeProfile();
       renderProfileBar();
     }
 
-    document.getElementById("profile-modal").addEventListener("click", function(e) {
+    window.toggleTeamChip = function(el) {
+      if (el) el.classList.toggle('selected');
+    };
+
+    document.getElementById('profile-modal').addEventListener('click', function(e) {
       if (e.target === this) closeProfile();
     });
+
+    // FAB: click = jogos quentes; long-press (~500ms) = perfil
+    (function setupFab() {
+      const corner = document.getElementById('profile-corner');
+      if (!corner) return;
+      let timer = null;
+      let long = false;
+      corner.addEventListener('pointerdown', function(e) {
+        long = false;
+        timer = setTimeout(function() {
+          long = true;
+          openProfile();
+        }, 520);
+      });
+      corner.addEventListener('pointerup', function(e) {
+        clearTimeout(timer);
+        if (!long) {
+          showHotView();
+        }
+      });
+      corner.addEventListener('pointerleave', function() { clearTimeout(timer); });
+      corner.addEventListener('pointercancel', function() { clearTimeout(timer); });
+    })();
+
 
     const searchInput = document.getElementById("search");
     const suggestions = document.getElementById("suggestions");
@@ -2404,6 +2047,7 @@
     window.toggleFavorite = toggleFavorite;
     window.requestNotifyForPlayer = requestNotifyForPlayer;
     window.showHotView = showHotView;
+    window.showHotSection = showHotSection;
     window.filterHot = filterHot;
     window.openProfile = openProfile;
     window.closeProfile = closeProfile;
@@ -2426,7 +2070,6 @@
       }
     });
 
-    // Init
     renderHomeRecs();
     renderTodayGames();
     renderFavorites();
