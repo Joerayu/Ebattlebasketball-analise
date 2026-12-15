@@ -430,53 +430,74 @@
       pointer-events: none;
     }
     .profile-corner.hot-alert .profile-corner-avatar {
-      border-color: transparent;
-      animation: hot-jump 1.1s ease-in-out infinite;
+      border: 2px solid rgba(255, 200, 100, 0.5);
+      animation: hot-jump 1.2s ease-in-out infinite;
+      overflow: visible;
+      box-shadow:
+        0 0 8px 2px rgba(255, 210, 100, 0.7),
+        0 0 20px 6px rgba(255, 140, 30, 0.5),
+        0 0 40px 14px rgba(255, 80, 0, 0.28),
+        0 0 64px 24px rgba(255, 40, 0, 0.12);
     }
     .profile-corner.hot-alert .profile-corner-name {
       color: #fb923c;
     }
-    /* Flame ring around the icon */
+    /* Halo externo difuso (corona) */
     .profile-corner.hot-alert .profile-corner-avatar::before {
       content: "";
       position: absolute;
-      inset: -8px;
+      inset: -26px;
       border-radius: 50%;
-      background: conic-gradient(
-        from 0deg,
-        #ff6b00, #ffcc00, #ff3d00, #ffb300, #ff6b00, #ff9500, #ff3d00, #ffcc00, #ff6b00
-      );
       z-index: 0;
-      animation: flame-spin 2.2s linear infinite;
-      filter: blur(0.5px);
-      opacity: 0.95;
+      pointer-events: none;
+      background:
+        radial-gradient(circle,
+          transparent 36%,
+          rgba(255, 230, 140, 0.55) 44%,
+          rgba(255, 150, 30, 0.4) 55%,
+          rgba(255, 70, 0, 0.18) 68%,
+          transparent 78%);
+      filter: blur(3px);
+      animation: solar-breathe 1.5s ease-in-out infinite alternate;
     }
+    /* Proeminências irregulares (plasma) — elipses suaves, sem raios */
     .profile-corner.hot-alert .profile-corner-avatar::after {
       content: "";
       position: absolute;
-      inset: -14px;
+      inset: -30px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,120,0,0.55) 0%, rgba(255,60,0,0.25) 45%, transparent 70%);
-      z-index: -1;
-      animation: flame-pulse 1.2s ease-in-out infinite;
+      z-index: 0;
       pointer-events: none;
+      background:
+        radial-gradient(ellipse 28% 55% at 6% 42%, rgba(255, 90, 10, 0.9) 0%, transparent 70%),
+        radial-gradient(ellipse 26% 50% at 94% 48%, rgba(255, 70, 0, 0.85) 0%, transparent 70%),
+        radial-gradient(ellipse 48% 24% at 48% 4%, rgba(255, 160, 40, 0.8) 0%, transparent 72%),
+        radial-gradient(ellipse 42% 22% at 52% 97%, rgba(255, 80, 0, 0.75) 0%, transparent 70%),
+        radial-gradient(ellipse 22% 40% at 15% 15%, rgba(255, 120, 20, 0.7) 0%, transparent 68%),
+        radial-gradient(ellipse 20% 38% at 88% 82%, rgba(255, 60, 0, 0.7) 0%, transparent 68%),
+        radial-gradient(ellipse 18% 36% at 80% 18%, rgba(255, 140, 30, 0.55) 0%, transparent 65%),
+        radial-gradient(ellipse 18% 34% at 22% 88%, rgba(255, 50, 0, 0.55) 0%, transparent 65%);
+      filter: blur(2px) saturate(1.35);
+      animation: plasma-drift 8s linear infinite, solar-breathe 1.3s ease-in-out infinite alternate;
+      opacity: 0.95;
     }
     .profile-corner.hot-alert .profile-corner-avatar > *:not(.hot-flame):not(.hot-badge-count) {
       position: relative;
-      z-index: 2;
+      z-index: 3;
     }
     .hot-flame {
       display: none;
       position: absolute;
-      inset: -6px;
+      inset: -36px;
       border-radius: 50%;
       pointer-events: none;
-      z-index: 1;
-      box-shadow:
-        0 0 12px 4px rgba(255,100,0,0.7),
-        0 0 24px 8px rgba(255,60,0,0.45),
-        inset 0 0 12px rgba(255,180,0,0.35);
-      animation: flame-pulse 0.9s ease-in-out infinite alternate;
+      z-index: 0;
+      background: radial-gradient(circle,
+        rgba(255, 220, 120, 0.2) 0%,
+        rgba(255, 120, 20, 0.12) 45%,
+        transparent 70%);
+      filter: blur(8px);
+      animation: solar-breathe 1.8s ease-in-out infinite alternate;
     }
     .profile-corner.hot-alert .hot-flame {
       display: block;
@@ -490,39 +511,43 @@
       height: 20px;
       padding: 0 5px;
       border-radius: 10px;
-      background: #fb923c;
+      background: linear-gradient(180deg, #ffc040, #ff5a00);
       color: #111;
       font-size: 0.68rem;
       font-weight: 800;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      box-shadow: 0 2px 10px rgba(255, 80, 0, 0.6);
       z-index: 5;
     }
     .profile-corner.hot-alert .hot-badge-count {
       display: flex;
     }
-    .profile-corner.hot-alert.urgent .profile-corner-avatar::before {
-      animation-duration: 1.1s;
-      filter: blur(0.2px) saturate(1.3);
-    }
-    .profile-corner.hot-alert.urgent .hot-flame {
+    .profile-corner.hot-alert.urgent .profile-corner-avatar {
       box-shadow:
-        0 0 16px 6px rgba(255,80,0,0.85),
-        0 0 32px 12px rgba(255,40,0,0.5),
-        inset 0 0 14px rgba(255,200,0,0.45);
+        0 0 12px 3px rgba(255, 220, 100, 0.85),
+        0 0 28px 10px rgba(255, 120, 20, 0.55),
+        0 0 52px 20px rgba(255, 50, 0, 0.3);
+    }
+    .profile-corner.hot-alert.urgent .profile-corner-avatar::before {
+      filter: blur(2.5px) brightness(1.15);
+      animation-duration: 0.8s;
+    }
+    .profile-corner.hot-alert.urgent .profile-corner-avatar::after {
+      filter: blur(1.5px) saturate(1.5) brightness(1.1);
+      animation-duration: 4s, 0.7s;
     }
     @keyframes hot-jump {
       0%, 100% { transform: translateY(0) scale(1); }
-      35% { transform: translateY(-8px) scale(1.05); }
-      55% { transform: translateY(-3px) scale(1.02); }
+      35% { transform: translateY(-7px) scale(1.04); }
+      55% { transform: translateY(-2px) scale(1.02); }
     }
-    @keyframes flame-spin {
+    @keyframes plasma-drift {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-    @keyframes flame-pulse {
-      from { opacity: 0.75; transform: scale(0.96); }
+    @keyframes solar-breathe {
+      from { opacity: 0.7; transform: scale(0.95); }
       to { opacity: 1; transform: scale(1.06); }
     }
     .time-tag-short {
@@ -1194,10 +1219,10 @@
     const TODAY_GAMES = {
       nba: {
         upcoming: [
-          { time: "00:15", match: "MaaaS1K vs Sakaido", players: ["MaaaS1K","Sakaido"], note: "imminente", minutes: 15 },
-          { time: "00:15", match: "zer0 vs HenCoc", players: ["zer0","HenCoc"], note: "destaque", minutes: 15 },
-          { time: "00:50", match: "MaaaS1K vs HenCoc", players: ["MaaaS1K","HenCoc"], note: "", minutes: 50 },
-          { time: "00:50", match: "Jerowxme vs Sakaido", players: ["Jerowxme","Sakaido"], note: "", minutes: 50 }
+          { time: "19:25", match: "MaaaS1K vs Sakaido", players: ["MaaaS1K","Sakaido"], note: "noite", minutes: 0 },
+          { time: "19:10", match: "zer0 vs HenCoc", players: ["zer0","HenCoc"], note: "noite", minutes: 0 },
+          { time: "20:00", match: "MaaaS1K vs HenCoc", players: ["MaaaS1K","HenCoc"], note: "noite", minutes: 0 },
+          { time: "20:20", match: "Jerowxme vs Sakaido", players: ["Jerowxme","Sakaido"], note: "noite", minutes: 0 }
         ],
         recent: [
           { score: "HenCoc 57-46 zer0", date: "10/12" },
@@ -1360,15 +1385,15 @@
     // O relógio local subtrai o tempo decorrido e atualiza as listas.
     const HOT_MATCHUPS = {
       scheduled: [
-        { league: "nba", a: "HenCoc", b: "zer0", startOffsetMin: 4, link: "https://bettrails.com/basket/nba/h2h/hencoc-vs-zer0?lang=pt" },
-        { league: "nba", a: "Sakaido", b: "MaaaS1K", startOffsetMin: 5, link: "https://bettrails.com/basket/nba/h2h/maaas1k-vs-sakaido?lang=pt" },
-        { league: "nba", a: "HenCoc", b: "MaaaS1K", startOffsetMin: 18, link: "https://bettrails.com/basket/nba/h2h/hencoc-vs-maaas1k?lang=pt" },
-        { league: "nba", a: "Sakaido", b: "Jerowxme", startOffsetMin: 22, link: "https://bettrails.com/basket/nba/h2h/jerowxme-vs-sakaido?lang=pt" },
-        { league: "euro", a: "kouroukou", b: "HolyPurp", startOffsetMin: 12, link: "https://bettrails.com/basket/euro/h2h/holypurp-vs-kouroukou?lang=pt" },
-        { league: "euro", a: "AirMayo", b: "tapachan", startOffsetMin: 8, link: "https://bettrails.com/basket/euro/h2h/airmayo-vs-tapachan?lang=pt" },
-        { league: "euro", a: "Thanos", b: "tapachan", startOffsetMin: 35, link: "https://bettrails.com/basket/euro/h2h/tapachan-vs-thanos?lang=pt" },
-        { league: "euro", a: "Thanos", b: "HolyPurp", startOffsetMin: 48, link: "https://bettrails.com/basket/euro/h2h/holypurp-vs-thanos?lang=pt" },
-        { league: "nba", a: "CHIEFKEEF", b: "Jovke", startOffsetMin: 55, link: "https://bettrails.com/basket/nba/jugador/chiefkeef?lang=pt" }
+        { league: "nba", a: "HenCoc", b: "zer0", startAtMin: 1150, link: "https://bettrails.com/basket/nba/h2h/hencoc-vs-zer0?lang=pt" },
+        { league: "nba", a: "Sakaido", b: "MaaaS1K", startAtMin: 1165, link: "https://bettrails.com/basket/nba/h2h/maaas1k-vs-sakaido?lang=pt" },
+        { league: "nba", a: "HenCoc", b: "MaaaS1K", startAtMin: 1180, link: "https://bettrails.com/basket/nba/h2h/hencoc-vs-maaas1k?lang=pt" },
+        { league: "nba", a: "Sakaido", b: "Jerowxme", startAtMin: 1200, link: "https://bettrails.com/basket/nba/h2h/jerowxme-vs-sakaido?lang=pt" },
+        { league: "euro", a: "kouroukou", b: "HolyPurp", startAtMin: 1220, link: "https://bettrails.com/basket/euro/h2h/holypurp-vs-kouroukou?lang=pt" },
+        { league: "euro", a: "AirMayo", b: "tapachan", startAtMin: 1245, link: "https://bettrails.com/basket/euro/h2h/airmayo-vs-tapachan?lang=pt" },
+        { league: "euro", a: "Thanos", b: "tapachan", startAtMin: 1270, link: "https://bettrails.com/basket/euro/h2h/tapachan-vs-thanos?lang=pt" },
+        { league: "euro", a: "Thanos", b: "HolyPurp", startAtMin: 1295, link: "https://bettrails.com/basket/euro/h2h/holypurp-vs-thanos?lang=pt" },
+        { league: "nba", a: "CHIEFKEEF", b: "Jovke", startAtMin: 1320, link: "https://bettrails.com/basket/nba/jugador/chiefkeef?lang=pt" }
       ],
       future: [
         { league: "euro", a: "Thanos", b: "Tomstar", startOffsetMin: 999, link: "https://bettrails.com/basket/euro/jugador/thanos?lang=pt", reason: "Print clássico: nível 1 vs fundo de tabela" },
@@ -1595,28 +1620,57 @@
       return { fav, dog, gap, expectedCover, tier, favS, dogS };
     }
 
-        // Ciclo de ~90 min a partir da meia-noite local → lista "ao vivo" o dia todo
-    const CYCLE_MIN = 90;
-    function remainingMin(m) {
-      if (m.startOffsetMin == null || m.startOffsetMin >= 900) return 999;
+        // Horários reais do dia (fuso local do celular).
+    // eSportsBattle costuma concentrar jogos à noite (BRT ~19h–02h).
+    // startAtMin = minutos desde 00:00 (ex.: 19:30 → 1170).
+    const NIGHT_START = 19 * 60;      // 19:00
+    const NIGHT_END = 2 * 60;         // 02:00 (madrugada)
+    function minutesOfDay() {
       const now = new Date();
-      const minOfDay = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
-      const phase = minOfDay % CYCLE_MIN;
-      // offset relativo ao ciclo; se já passou, vai para o próximo ciclo
-      let rem = m.startOffsetMin - phase;
-      if (rem < -2) rem += CYCLE_MIN; // já começou há pouco → some; senão reaparece no próximo ciclo
+      return now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+    }
+    function remainingMin(m) {
+      // futuros sem horário fechado
+      if (m.startAtMin == null && (m.startOffsetMin == null || m.startOffsetMin >= 900)) return 999;
+      const target = (m.startAtMin != null) ? m.startAtMin : m.startOffsetMin;
+      const nowM = minutesOfDay();
+      let rem = target - nowM;
+      // se o jogo já passou há mais de 20 min → próxima ocorrência (amanhã)
+      if (rem < -20) rem += 24 * 60;
       return rem;
+    }
+    function formatClock(minOfDay) {
+      let m = ((Math.round(minOfDay) % (24 * 60)) + 24 * 60) % (24 * 60);
+      const h = Math.floor(m / 60);
+      const mm = m % 60;
+      return String(h).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
     }
     function elapsedMinutes() {
       // mantido para compat; remainingMin não depende mais só do load
       return (Date.now() - PAGE_LOAD_TS) / 60000;
     }
 
-    function formatRemaining(rem) {
-      if (rem <= 0) return "começou / ao vivo";
-      if (rem < 1) return "<1 min";
-      if (rem <= 5) return Math.ceil(rem) + " min";
-      return Math.round(rem) + " min";
+    function formatRemaining(rem, m) {
+      if (rem <= 0) return "AO VIVO";
+      if (rem < 1) {
+        const sec = Math.max(1, Math.ceil(rem * 60));
+        return sec + "s";
+      }
+      if (rem <= 5) {
+        const mm = Math.floor(rem);
+        const s = Math.floor((rem - mm) * 60);
+        return mm + "m " + String(s).padStart(2, "0") + "s";
+      }
+      if (rem <= 60) return Math.round(rem) + " min";
+      // mais de 1h: mostra horário do tip-off
+      if (m && (m.startAtMin != null || (m.startOffsetMin != null && m.startOffsetMin < 900))) {
+        const target = m.startAtMin != null ? m.startAtMin : m.startOffsetMin;
+        const h = Math.floor(rem / 60);
+        return "hoje " + formatClock(target) + " (em " + h + "h)";
+      }
+      const h = Math.floor(rem / 60);
+      const mm = Math.round(rem % 60);
+      return "em " + h + "h " + mm + "min";
     }
 
     function enrichMatch(m) {
@@ -1633,14 +1687,19 @@
     }
 
     function getLiveHotBuckets() {
-      const scheduled = HOT_MATCHUPS.scheduled.map(enrichMatch)
-        .filter(x => (x.tier === "print" || x.tier === "hot" || x.tier === "lean") && x.remaining > 0 && x.remaining <= 60);
-      const short = scheduled.filter(x => x.remaining <= 5).sort((a,b) => a.remaining - b.remaining);
-      const long = scheduled.filter(x => x.remaining > 5 && x.remaining <= 60).sort((a,b) => a.remaining - b.remaining);
-      const future = HOT_MATCHUPS.future.map(enrichMatch)
+      const allSched = HOT_MATCHUPS.scheduled.map(enrichMatch)
+        .filter(x => (x.tier === "print" || x.tier === "hot" || x.tier === "lean") && x.remaining > -5);
+      // curto: ≤5 min (só de verdade perto do tip-off)
+      const short = allSched.filter(x => x.remaining > 0 && x.remaining <= 5).sort((a,b) => a.remaining - b.remaining);
+      // longo: 6–60 min
+      const long = allSched.filter(x => x.remaining > 5 && x.remaining <= 60).sort((a,b) => a.remaining - b.remaining);
+      // noite / mais tarde: >60 min com horário marcado + previsões sem horário
+      const tonight = allSched.filter(x => x.remaining > 60).sort((a,b) => a.remaining - b.remaining);
+      const futurePred = HOT_MATCHUPS.future.map(enrichMatch)
         .filter(x => x.tier === "print" || x.tier === "hot" || x.tier === "lean")
         .sort((a,b) => (a.tier === "print" ? 0 : 1) - (b.tier === "print" ? 0 : 1) || b.gap - a.gap);
-      return { short, long, future, scheduled };
+      const future = tonight.concat(futurePred);
+      return { short, long, future, scheduled: allSched };
     }
 
     function renderHotCard(it) {
@@ -1652,8 +1711,9 @@
       const cls = it.tier === "print" ? "print" : it.tier === "hot" ? "hot" : "";
       let timeTag = "";
       if (it.remaining != null && it.remaining < 900) {
-        if (it.remaining <= 5) timeTag = '<span class="time-tag-short">≤5 min · ' + formatRemaining(it.remaining) + '</span>';
-        else if (it.remaining <= 60) timeTag = '<span class="time-tag-long">6–60 min · ' + formatRemaining(it.remaining) + '</span>';
+        if (it.remaining <= 5) timeTag = '<span class="time-tag-short">≤5 min · ' + formatRemaining(it.remaining, it) + '</span>';
+        else if (it.remaining <= 60) timeTag = '<span class="time-tag-long">6–60 min · ' + formatRemaining(it.remaining, it) + '</span>';
+        else timeTag = '<span class="time-tag-long">NOITE · ' + formatRemaining(it.remaining, it) + '</span>';
       }
       return `
         <div class="hot-match-card ${cls}" style="cursor:pointer" onclick="openH2H('${it.a}','${it.b}','${it.link||''}')">
@@ -1708,12 +1768,12 @@
       if (shortEl) {
         shortEl.innerHTML = short.length
           ? short.map(renderHotCard).join("")
-          : '<p class="empty-fav">Nenhum quente com ≤5 min neste momento. (De 6 min em diante não entra nesta lista.)</p>';
+          : '<p class="empty-fav">Nenhum quente com ≤5 min agora. De dia a lista costuma ficar vazia — os jogos pesados são à noite.</p>';
       }
       if (longEl) {
         longEl.innerHTML = long.length
           ? long.map(renderHotCard).join("")
-          : '<p class="empty-fav">Nenhum quente entre 6 e 60 min no snapshot atual.</p>';
+          : '<p class="empty-fav">Nenhum quente entre 6 e 60 min agora. Veja a aba Futuros / noite.</p>';
       }
       if (futEl) {
         futEl.innerHTML = future.length
@@ -1721,7 +1781,7 @@
           : '<p class="empty-fav">Sem previsões futuras.</p>';
       }
       if (clock) {
-        clock.textContent = "Lista atualizada automaticamente · decorridos " + Math.floor(elapsedMinutes()) + " min desde o carregamento da página.";
+        var now = new Date(); clock.textContent = "Horário local " + String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0") + " · jogos quentes concentram à noite (≈19h–02h). Lista atualiza a cada 3s.";
       }
     }
 
@@ -1796,24 +1856,25 @@
             box.classList.add("hidden");
           } else if (rem != null) {
             document.getElementById("p-next-when").textContent =
-              (rem <= 5 ? "⚡ ≤5 min · " : "🕐 ") + formatRemaining(rem) + " · " + (data.next.when || "");
+              (rem <= 5 ? "⚡ ≤5 min · " : "🕐 ") + formatRemaining(rem, m) + " · " + (data.next.when || "");
           }
         }
       }
     }
 
-    // Tick: a cada 20s atualiza quentes, FAB e perfil do jogador aberto
+        // Tick rápido: 3s para sensação ao vivo (contagem regressiva e troca de buckets)
     setInterval(function() {
-      renderHotSummary();
+      try { updateHotFab(); } catch (e) {}
+      try { renderHotSummary(); } catch (e) {}
       if (!document.getElementById("hot-view").classList.contains("hidden")) {
-        renderHotLists();
+        try { renderHotLists(); } catch (e) {}
       }
-      refreshPlayerNextIfOpen();
-      // também atualiza lista "jogos de hoje" se ainda na home
+      try { refreshPlayerNextIfOpen(); } catch (e) {}
       if (!document.getElementById("home-view").classList.contains("hidden")) {
         try { renderTodayGamesLive(); } catch (e) {}
       }
-    }, 20000);
+      try { renderHomeRecs && renderHomeRecs(); } catch (e) {}
+    }, 3000);
 
     function renderFavorites() {
       const favs = getFavorites();
